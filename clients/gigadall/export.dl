@@ -1,0 +1,75 @@
+// GigaDall export client.
+//
+// Runs the finished Gigahorse decompilation together with the DYELS type
+// engine and writes the native relations the Gigadall fact store reads. Every
+// relation keeps its Gigahorse name and signature; this client declares no
+// relations of its own. Storage constructs are exported verbatim (ADT columns
+// render as `$Constant(0x1)`, `$Mapping([...])`, ...) and the Gigadall Python
+// side normalizes them into canonical storage ids.
+
+// Base TAC schema + reconstructed decompiler relations
+#include "../../clientlib/decompiler_imports.dl"
+
+// Data-flow / control-dependence machinery (DependsOn, DataFlows, Controls, ...)
+#include "../../clientlib/flows.dl"
+
+// Memory + storage modeling (StorageVariableInfo, StorageLoad/Store, types)
+#include "../../clientlib/guards.dl"
+#include "../../clientlib/memory_modeling/memory_modeling.dl"
+
+// dyels artifact type inference (clients/dyels/types.dl): Mapping_KeyType
+// producers + inter-procedural VarHasType — needs memory modeling first
+#include "../dyels/types.dl"
+
+/**
+ * Functions, selectors and signature text
+ */
+.output PublicFunctionId
+.output IsFunction
+.output IsPublicFunction
+
+/**
+ * Statements: owning function, block, opcode, original EVM text
+ */
+.output Statement_Function
+.output Statement_Block
+.output Statement_Opcode
+.output Statement_OriginalStatement
+.output Statement_OriginalStatementList
+
+/**
+ * Variable uses/defs by operand index; constant values
+ */
+.output Statement_Uses
+.output Statement_Defines
+.output Variable_Value
+
+/**
+ * Direct and transitive data flow, control dependence. The flow libraries
+ * expose these under clientlib macro names over component relations; the
+ * file names keep the names clients write in their rules.
+ */
+.output dependencyAnalysis.Flows(IO="file", filename="DependsOn.csv", delimiter="\t")
+.output standardflowanalysis.GlobalFlows(IO="file", filename="DataFlows.csv", delimiter="\t")
+.output ControlsWith
+
+/**
+ * Storage variables with root slot and packed byte range; loads and stores
+ * keyed by verbatim storage construct
+ */
+.output StorageVariableInfo
+.output StorageLoad
+.output StorageStore
+
+/**
+ * Recovered storage types keyed by verbatim storage construct (root slot is
+ * its innermost $Constant)
+ */
+.output StorageVariable_Type
+.output Mapping_KeyType
+.output DataStructure_ValueOrElementType
+.output DataStructure_Type
+.output DataStructureValueIsStruct
+.output StructToString
+
+#include "storage_facts.dl"
