@@ -1,0 +1,482 @@
+/**
+ * B3 -- conventional edge-sensitive pruned SSA over the functional CFG (plan §7).
+ *
+ * Built from the same block-local stack transfer facts as FunctionalStackAnalysis
+ * (lastFunctional.IRLocalStackContents / FunctionalStatement_Uses_Local, the IRBlock
+ * stack deltas, LocalBlockEdge and the call/return interface), but with a *unique
+ * current definition* per (block, slot) instead of the union of all reaching
+ * candidates:
+ *
+ *   - merge blocks (two or more incoming LocalBlockEdges, or a function entry that
+ *     is the target of an edge) get one PHI per live-in slot (pruned SSA);
+ *   - every incoming edge gets an explicit binding SSAPhiIncoming(phi, pred, value);
+ *     the function-entry edge of a loop-header entry is labelled "ENTRY";
+ *   - single-predecessor blocks inherit exactly one definition; merge results keep
+ *     their identity through pass-through slots (no candidate sets are propagated);
+ *   - formals are the entry definitions; DUP/SWAP are already folded into the
+ *     block-local transfer; call results are the fresh return variables.
+ *
+ * Nothing else in the engine changes: FunctionalBlockInputContents, PHILocation and
+ * the TAC_* relations are left as they are (SSA_* is a parallel, edge-labelled IR).
+ * Integrity relations (expected empty on a consistent CFG): SSAEntryAmbiguous,
+ * SSAExitAmbiguous, SSAPhiMissingIncoming, SSAUseUnresolved,
+ * SSAEntryNotInInputContents (a B3 definition that the engine's own reaching
+ * definitions do not contain).
+ *
+ * Values carry the TAC names (SSANameIn): a statement variable is named by its
+ * defining block *in the block's clone context* (the convention of the TAC export,
+ * decompiler_output.dl Case 2: the definition that lies in the same IRFunction as
+ * the block the value flows out of), formals by their base name, PHIs as
+ * <block>_<slot> like PHILocation.  A variable id is shared by all clones of its
+ * defining block, so the context-free Variable_String would name one value three
+ * times (SSANameAmbiguous reports the remaining cases).
+ *
+ * The slot domain of a block entry (SSAInSlot) is the union of the predecessors'
+ * exit slots whether named or only indexed; liveness and the untouched-slot transfer
+ * need every slot, not only the ones that are still a symbolic stack index.
+ */
+.decl SSAVarName(var: Variable, block: IRBlock, name: symbol)
+SSAVarName(var, defBlock, name) :-
+  lastFunctional.FunctionalStatement_Defines(defstmt, var, _),
+  IRStatement_Block(defstmt, defBlock),
+  lastFunctional.Variable_Block_String(var, defBlock, name).
+.decl SSANameIn(var: Variable, block: IRBlock, name: symbol)
+SSANameIn(var, b, name) :- IRInFunction(b, fun), SSAVarName(var, defBlock, name), IRInFunction(defBlock, fun).
+SSANameIn(var, b, name) :-
+  IRInFunction(b, _), lastFunctional.FunctionArgument(_, _, var), lastFunctional.Variable_String(var, name).
+
+/** Merge blocks: two or more incoming LocalBlockEdges, or a function entry with an incoming edge. */
+.decl SSAPredCount(block: IRBlock, n: number)
+SSAPredCount(b, n) :- LocalBlockEdge(_, b), n = count : LocalBlockEdge(_, b).
+.decl SSAMergeBlock(block: IRBlock)
+SSAMergeBlock(b) :- SSAPredCount(b, n), n >= 2.
+SSAMergeBlock(entry) :- IRFunctionEntry(entry), LocalBlockEdge(_, entry).
+
+/**
+ * Slot domains and the block-local transfer (the same two rules as
+ * BeforeFunctionCallFunctionalBlockOutputContents): output slot k of a block is
+ * (a) a value pushed in the block, or (b) the untouched input slot i shifted by
+ * the block's net stack delta.  The input slot domain is derived from the entry
+ * (formals) and the predecessors' exit slots, not from FunctionalBlockInputContents.
+ */
+.decl SSAInSlot(block: IRBlock, index: StackIndex)
+SSAInSlot(entry, n) :-
+  IRFunctionEntry(entry), IRInFunction(entry, func), lastFunctional.FunctionArgument(func, n, _).
+SSAInSlot(next, k) :- SSAExitAny(from, k), LocalBlockEdge(from, next).
+
+.decl SSAOutSlot(block: IRBlock, out: StackIndex, in: StackIndex)
+// (the input slot must belong to the block's own entry domain, see SSAOutAny)
+SSAOutSlot(b, k, as(i, StackIndex)) :-
+  IRBasicBlock_Tail(b, s), lastFunctional.IRLocalStackContents(s, k, i), CheckIsStackIndex(i), SSAInSlot(b, i).
+SSAOutSlot(b, as(index + delta, StackIndex), index) :-
+  SSAInSlot(b, index), IRBlockPopDelta(b, popLen), IRBlockStackDelta(b, delta),
+  index >= popLen, index + delta <= MAX_STACK_HEIGHT.
+
+/**
+ * Every output slot of the transfer, named or only indexed (the slot domain of the successor).
+ * Only real sources count: a pushed variable/constant, an input slot of the block's own domain,
+ * or an untouched input slot shifted by the delta.  The block-local stack contents initialise
+ * the block head with popDelta + 2 symbolic slots (local_components.dl,
+ * BeforeLocalStackContents), so a tail row may name an input slot the block does not have
+ * (entry height 12, popDelta 11 -> symbolic slots 0..12); such a slot is no value the
+ * successor can see and must not extend the successor's entry domain.
+ */
+.decl SSAOutAny(block: IRBlock, out: StackIndex)
+SSAOutAny(b, k) :- IRBasicBlock_Tail(b, s), lastFunctional.IRLocalStackContents(s, k, var), CheckIsVariable(var).
+SSAOutAny(b, k) :-
+  IRBasicBlock_Tail(b, s), lastFunctional.IRLocalStackContents(s, k, i), CheckIsStackIndex(i), SSAInSlot(b, i).
+SSAOutAny(b, k) :- SSAOutSlot(b, k, _).
+
+/** Exit slots: normal flow = out slots; call return = return args + out slots from n_in on, shifted.
+ *  SSAExitAny is the exit domain the successors' entry domain is built from (SSAInSlot) and is
+ *  exported as SSA_ExitSlot.csv. */
+.decl SSAExitAny(block: IRBlock, index: StackIndex)
+SSAExitAny(b, k) :- SSAOutAny(b, k), LocalBlockEdge(b, _), !IRFunctionCallReturn(b, _, _).
+SSAExitAny(b, n) :- lastFunctional.FunctionCallReturnArgument(b, n, _).
+SSAExitAny(b, as(k + n_out - n_in, StackIndex)) :-
+  SSAOutAny(b, k), IRFunctionCallReturn(b, func, _),
+  NumberOfFunctionArguments(func, n_in), NumberOfFunctionReturnArguments(func, n_out), k >= n_in.
+
+/** Live-in slots: used in the block, or passed through to a live-in slot of a successor.
+ *  A use of an input slot outside the block's entry domain (SSAUseUnresolved) is not a live value. */
+.decl SSALiveIn(block: IRBlock, index: StackIndex)
+SSALiveIn(b, as(i, StackIndex)) :-
+  IRStatement_Block(stmt, b), lastFunctional.FunctionalStatement_Uses_Local(stmt, i, _), CheckIsStackIndex(i),
+  SSAInSlot(b, i), !DeadBlock(b).
+SSALiveIn(b, i) :-
+  SSAOutSlot(b, k, i), LocalBlockEdge(b, next), IRBlockEdge(b, next), SSALiveIn(next, k).
+SSALiveIn(b, i) :-
+  SSAOutSlot(b, k, i), IRFunctionCallReturn(b, func, ret), LocalBlockEdge(b, ret),
+  NumberOfFunctionArguments(func, n_in), NumberOfFunctionReturnArguments(func, n_out),
+  k >= n_in, r = k + n_out - n_in, SSALiveIn(ret, r).
+
+/**
+ * Raw SSA (stratum 1, pure positive recursion): every PHI keeps its own name.
+ * SSAResolvesTo (stratum 2) is computed over it, copies are folded (strata 2b-2e, E1), and the
+ * resolved SSA (stratum 3) substitutes trivial PHIs and copies by the binding they resolve to.
+ */
+.decl SSAEntry0(block: IRBlock, index: StackIndex, name: symbol)
+.decl SSAExit0(block: IRBlock, index: StackIndex, name: symbol)
+.decl SSAOut0(block: IRBlock, index: StackIndex, name: symbol)
+.decl SSAPhi(block: IRBlock, index: StackIndex, phi: symbol)
+
+// Output of a block: pushed variables, pushed input slots, untouched inputs shifted by the net delta.
+SSAOut0(b, k, name) :-
+  IRBasicBlock_Tail(b, s), lastFunctional.IRLocalStackContents(s, k, var), CheckIsVariable(var),
+  SSANameIn(as(var, Variable), b, name).
+SSAOut0(b, k, name) :-
+  IRBasicBlock_Tail(b, s), lastFunctional.IRLocalStackContents(s, k, i), CheckIsStackIndex(i),
+  SSAEntry0(b, as(i, StackIndex), name).
+SSAOut0(b, as(index + delta, StackIndex), name) :-
+  SSAEntry0(b, index, name), IRBlockPopDelta(b, popLen), IRBlockStackDelta(b, delta),
+  index >= popLen, index + delta <= MAX_STACK_HEIGHT.
+
+// Exit: normal flow (IRBlockEdge) or after the call returns (return variables, remaining slots shifted).
+SSAExit0(b, k, name) :- SSAOut0(b, k, name), LocalBlockEdge(b, next), IRBlockEdge(b, next).
+SSAExit0(b, n, name) :- lastFunctional.FunctionCallReturnArgument(b, n, var), SSAVarName(var, b, name).
+SSAExit0(b, as(k + n_out - n_in, StackIndex), name) :-
+  SSAOut0(b, k, name), IRFunctionCallReturn(b, func, _),
+  NumberOfFunctionArguments(func, n_in), NumberOfFunctionReturnArguments(func, n_out), k >= n_in.
+
+/** Formals with their names (the ENTRY bindings of a loop-header entry). */
+.decl SSAFormal(block: IRBlock, index: StackIndex, name: symbol)
+SSAFormal(entry, n, name) :-
+  IRFunctionEntry(entry), IRInFunction(entry, func), lastFunctional.FunctionArgument(func, n, var),
+  lastFunctional.Variable_String(var, name).
+
+// Entry: formals (non-merge entry), one PHI per live-in slot of a merge block, inheritance otherwise.
+SSAEntry0(entry, n, name) :- SSAFormal(entry, n, name), !SSAMergeBlock(entry).
+SSAPhi(b, i, cat(cat(b, "_"), @number_to_hex(i))) :- SSAMergeBlock(b), SSALiveIn(b, i).
+SSAEntry0(b, i, phi) :- SSAPhi(b, i, phi).
+SSAEntry0(b, i, name) :- LocalBlockEdge(p, b), !SSAMergeBlock(b), SSAExit0(p, i, name).
+
+/** Explicit binding per incoming edge; the function-entry edge is "ENTRY". */
+.decl SSAPhiIncoming0(phi: symbol, pred: symbol, name: symbol)
+SSAPhiIncoming0(phi, p, name) :- SSAPhi(b, i, phi), LocalBlockEdge(p, b), SSAExit0(p, i, name).
+SSAPhiIncoming0(phi, "ENTRY", name) :- SSAPhi(entry, i, phi), SSAFormal(entry, i, name).
+
+/** Uses of input slots resolved to their unique SSA definition, and local uses / definitions with names. */
+.decl SSAUse(stmt: IRStatement, in: StackIndex, operand: StackIndex, name: symbol)
+SSAUse(stmt, i, n, name) :-
+  lastFunctional.FunctionalStatement_Uses_Local(stmt, i, n), CheckIsStackIndex(i),
+  IRStatement_Block(stmt, b), SSAEntry(b, i, name).
+.decl SSALocalUse(stmt: IRStatement, var: Variable, operand: StackIndex, name: symbol)
+SSALocalUse(stmt, var, n, name) :-
+  lastFunctional.FunctionalStatement_Uses_Local(stmt, var, n), CheckIsVariable(var),
+  IRStatement_Block(stmt, defBlock), lastFunctional.Variable_Block_String(var, defBlock, name).
+.decl SSADef(stmt: IRStatement, var: Variable, operand: number, name: symbol)
+SSADef(stmt, var, n, name) :-
+  lastFunctional.FunctionalStatement_Defines(stmt, var, n),
+  IRStatement_Block(stmt, defBlock), lastFunctional.Variable_Block_String(var, defBlock, name).
+
+/** Call arguments and return values by name (out slots 0..n-1 of the call / return block). */
+.decl SSACallArg(block: IRBlock, index: StackIndex, name: symbol)
+SSACallArg(b, n, name) :-
+  IRFunctionCall(b, func), NumberOfFunctionArguments(func, n_in), n < n_in, SSAOut(b, n, name).
+.decl SSAReturnValue(func: IRBlock, index: StackIndex, name: symbol)
+SSAReturnValue(func, n, name) :-
+  IRFunction_Return(func, retBlock), NumberOfFunctionReturnArguments(func, n_out), n < n_out,
+  SSAOut(retBlock, n, name).
+
+/**
+ * Trivial PHIs (stratum 2): ignoring the PHI's own name (x = PHI(a, x) is a), a single
+ * binding remains; the PHI resolves to it, directly or through a chain of trivial PHIs
+ * that ends at a non-PHI.  Cycles without a base value derive nothing and stay PHIs.
+ */
+.decl SSANonSelfIncoming(phi: symbol, name: symbol)
+SSANonSelfIncoming(phi, name) :- SSAPhiIncoming0(phi, _, name), name != phi.
+.decl SSANonSelfIncomingCount(phi: symbol, n: number)
+SSANonSelfIncomingCount(phi, n) :- SSANonSelfIncoming(phi, _), n = count : SSANonSelfIncoming(phi, _).
+.decl SSAResolvesTo(phi: symbol, name: symbol)
+SSAResolvesTo(phi, name) :-
+  SSANonSelfIncoming(phi, name), SSANonSelfIncomingCount(phi, 1), !SSAPhi(_, _, name).
+SSAResolvesTo(phi, name) :-
+  SSANonSelfIncoming(phi, other), SSANonSelfIncomingCount(phi, 1), SSAResolvesTo(other, name).
+.decl SSAKeepPhi(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi(b, i, phi) :- SSAPhi(b, i, phi), !SSAResolvesTo(phi, _).
+
+/** Resolved names of stratum 2 (identity unless the name is a trivial PHI). */
+.decl SSAResolved0(from: symbol, to: symbol)
+SSAResolved0(phi, name) :- SSAResolvesTo(phi, name).
+// identity for every name that is not a trivial PHI, wherever it appears (a value whose only
+// occurrence is a block output -- a return value, a consumed call argument -- has no SSAEntry0/Exit0 row)
+SSAResolved0(x, x) :- SSAEntry0(_, _, x), !SSAResolvesTo(x, _).
+SSAResolved0(x, x) :- SSAExit0(_, _, x), !SSAResolvesTo(x, _).
+SSAResolved0(x, x) :- SSAOut0(_, _, x), !SSAResolvesTo(x, _).
+SSAResolved0(x, x) :- SSAFormal(_, _, x), !SSAResolvesTo(x, _).
+
+/** A PHI with an edge that provides no exit value (engine height inconsistency); never folded as a copy. */
+.decl SSAPhiIncomplete(block: IRBlock, index: StackIndex)
+SSAPhiIncomplete(b, i) :- SSAPhi(b, i, _), LocalBlockEdge(p, b), !SSAExit0(p, i, _).
+SSAPhiIncomplete(entry, i) :- SSAPhi(entry, i, _), IRFunctionEntry(entry), !SSAFormal(entry, i, _).
+
+/**
+ * Copy PHIs to a fixpoint (iterative-2 M1; supersedes the two fixed levels of E1).  Level k repeats the E1 test --
+ * a kept PHI whose resolved non-self incoming values are all one name is a copy of that name; chains of copies are
+ * followed to a base value; cycles without a base value derive nothing -- under the resolution after level k-1,
+ * where a base that folds at a later level is followed (SSAResLevel).  Level k is round k-2 of the offline
+ * worklist fold (11-30 ``p0c/b3i_build.py``); K levels are run and SSAFoldTruncated lists a PHI that would still
+ * fold at level K+1 (expected empty: the offline fold needed at most 4 rounds).
+ */
+.decl SSAResLevel0(from: symbol, to: symbol)
+SSAResLevel0(x, y) :- SSAResolved0(x, y).
+.decl SSACopy1NonSelf(phi: symbol, name: symbol)
+SSACopy1NonSelf(phi, name) :-
+  SSAKeepPhi(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel0(x, name), name != phi.
+.decl SSACopy1NonSelfCount(phi: symbol, n: number)
+SSACopy1NonSelfCount(phi, n) :- SSACopy1NonSelf(phi, _), n = count : SSACopy1NonSelf(phi, _).
+.decl SSACopy1Of(phi: symbol, target: symbol)
+SSACopy1Of(phi, target) :- SSACopy1NonSelf(phi, target), SSACopy1NonSelfCount(phi, 1).
+.decl SSACopy1ResolvesTo(phi: symbol, name: symbol)
+SSACopy1ResolvesTo(phi, name) :- SSACopy1Of(phi, name), !SSACopy1Of(name, _).
+SSACopy1ResolvesTo(phi, name) :- SSACopy1Of(phi, other), SSACopy1ResolvesTo(other, name).
+.decl SSAKeepPhi1(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi1(b, i, phi) :- SSAKeepPhi(b, i, phi), !SSACopy1ResolvesTo(phi, _).
+.decl SSAResLevel1(from: symbol, to: symbol)
+SSAResLevel1(x, z) :- SSAResLevel0(x, y), SSACopy1ResolvesTo(y, z).
+SSAResLevel1(x, z) :- SSAResLevel0(x, z), !SSACopy1ResolvesTo(z, _).
+.decl SSACopy2NonSelf(phi: symbol, name: symbol)
+SSACopy2NonSelf(phi, name) :-
+  SSAKeepPhi1(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel1(x, name), name != phi.
+.decl SSACopy2NonSelfCount(phi: symbol, n: number)
+SSACopy2NonSelfCount(phi, n) :- SSACopy2NonSelf(phi, _), n = count : SSACopy2NonSelf(phi, _).
+.decl SSACopy2Of(phi: symbol, target: symbol)
+SSACopy2Of(phi, target) :- SSACopy2NonSelf(phi, target), SSACopy2NonSelfCount(phi, 1).
+.decl SSACopy2ResolvesTo(phi: symbol, name: symbol)
+SSACopy2ResolvesTo(phi, name) :- SSACopy2Of(phi, name), !SSACopy2Of(name, _).
+SSACopy2ResolvesTo(phi, name) :- SSACopy2Of(phi, other), SSACopy2ResolvesTo(other, name).
+.decl SSAKeepPhi2(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi2(b, i, phi) :- SSAKeepPhi1(b, i, phi), !SSACopy2ResolvesTo(phi, _).
+.decl SSAResLevel2(from: symbol, to: symbol)
+SSAResLevel2(x, z) :- SSAResLevel1(x, y), SSACopy2ResolvesTo(y, z).
+SSAResLevel2(x, z) :- SSAResLevel1(x, z), !SSACopy2ResolvesTo(z, _).
+.decl SSACopy3NonSelf(phi: symbol, name: symbol)
+SSACopy3NonSelf(phi, name) :-
+  SSAKeepPhi2(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel2(x, name), name != phi.
+.decl SSACopy3NonSelfCount(phi: symbol, n: number)
+SSACopy3NonSelfCount(phi, n) :- SSACopy3NonSelf(phi, _), n = count : SSACopy3NonSelf(phi, _).
+.decl SSACopy3Of(phi: symbol, target: symbol)
+SSACopy3Of(phi, target) :- SSACopy3NonSelf(phi, target), SSACopy3NonSelfCount(phi, 1).
+.decl SSACopy3ResolvesTo(phi: symbol, name: symbol)
+SSACopy3ResolvesTo(phi, name) :- SSACopy3Of(phi, name), !SSACopy3Of(name, _).
+SSACopy3ResolvesTo(phi, name) :- SSACopy3Of(phi, other), SSACopy3ResolvesTo(other, name).
+.decl SSAKeepPhi3(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi3(b, i, phi) :- SSAKeepPhi2(b, i, phi), !SSACopy3ResolvesTo(phi, _).
+.decl SSAResLevel3(from: symbol, to: symbol)
+SSAResLevel3(x, z) :- SSAResLevel2(x, y), SSACopy3ResolvesTo(y, z).
+SSAResLevel3(x, z) :- SSAResLevel2(x, z), !SSACopy3ResolvesTo(z, _).
+.decl SSACopy4NonSelf(phi: symbol, name: symbol)
+SSACopy4NonSelf(phi, name) :-
+  SSAKeepPhi3(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel3(x, name), name != phi.
+.decl SSACopy4NonSelfCount(phi: symbol, n: number)
+SSACopy4NonSelfCount(phi, n) :- SSACopy4NonSelf(phi, _), n = count : SSACopy4NonSelf(phi, _).
+.decl SSACopy4Of(phi: symbol, target: symbol)
+SSACopy4Of(phi, target) :- SSACopy4NonSelf(phi, target), SSACopy4NonSelfCount(phi, 1).
+.decl SSACopy4ResolvesTo(phi: symbol, name: symbol)
+SSACopy4ResolvesTo(phi, name) :- SSACopy4Of(phi, name), !SSACopy4Of(name, _).
+SSACopy4ResolvesTo(phi, name) :- SSACopy4Of(phi, other), SSACopy4ResolvesTo(other, name).
+.decl SSAKeepPhi4(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi4(b, i, phi) :- SSAKeepPhi3(b, i, phi), !SSACopy4ResolvesTo(phi, _).
+.decl SSAResLevel4(from: symbol, to: symbol)
+SSAResLevel4(x, z) :- SSAResLevel3(x, y), SSACopy4ResolvesTo(y, z).
+SSAResLevel4(x, z) :- SSAResLevel3(x, z), !SSACopy4ResolvesTo(z, _).
+.decl SSACopy5NonSelf(phi: symbol, name: symbol)
+SSACopy5NonSelf(phi, name) :-
+  SSAKeepPhi4(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel4(x, name), name != phi.
+.decl SSACopy5NonSelfCount(phi: symbol, n: number)
+SSACopy5NonSelfCount(phi, n) :- SSACopy5NonSelf(phi, _), n = count : SSACopy5NonSelf(phi, _).
+.decl SSACopy5Of(phi: symbol, target: symbol)
+SSACopy5Of(phi, target) :- SSACopy5NonSelf(phi, target), SSACopy5NonSelfCount(phi, 1).
+.decl SSACopy5ResolvesTo(phi: symbol, name: symbol)
+SSACopy5ResolvesTo(phi, name) :- SSACopy5Of(phi, name), !SSACopy5Of(name, _).
+SSACopy5ResolvesTo(phi, name) :- SSACopy5Of(phi, other), SSACopy5ResolvesTo(other, name).
+.decl SSAKeepPhi5(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi5(b, i, phi) :- SSAKeepPhi4(b, i, phi), !SSACopy5ResolvesTo(phi, _).
+.decl SSAResLevel5(from: symbol, to: symbol)
+SSAResLevel5(x, z) :- SSAResLevel4(x, y), SSACopy5ResolvesTo(y, z).
+SSAResLevel5(x, z) :- SSAResLevel4(x, z), !SSACopy5ResolvesTo(z, _).
+.decl SSACopy6NonSelf(phi: symbol, name: symbol)
+SSACopy6NonSelf(phi, name) :-
+  SSAKeepPhi5(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel5(x, name), name != phi.
+.decl SSACopy6NonSelfCount(phi: symbol, n: number)
+SSACopy6NonSelfCount(phi, n) :- SSACopy6NonSelf(phi, _), n = count : SSACopy6NonSelf(phi, _).
+.decl SSACopy6Of(phi: symbol, target: symbol)
+SSACopy6Of(phi, target) :- SSACopy6NonSelf(phi, target), SSACopy6NonSelfCount(phi, 1).
+.decl SSACopy6ResolvesTo(phi: symbol, name: symbol)
+SSACopy6ResolvesTo(phi, name) :- SSACopy6Of(phi, name), !SSACopy6Of(name, _).
+SSACopy6ResolvesTo(phi, name) :- SSACopy6Of(phi, other), SSACopy6ResolvesTo(other, name).
+.decl SSAKeepPhi6(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi6(b, i, phi) :- SSAKeepPhi5(b, i, phi), !SSACopy6ResolvesTo(phi, _).
+.decl SSAResLevel6(from: symbol, to: symbol)
+SSAResLevel6(x, z) :- SSAResLevel5(x, y), SSACopy6ResolvesTo(y, z).
+SSAResLevel6(x, z) :- SSAResLevel5(x, z), !SSACopy6ResolvesTo(z, _).
+.decl SSACopy7NonSelf(phi: symbol, name: symbol)
+SSACopy7NonSelf(phi, name) :-
+  SSAKeepPhi6(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel6(x, name), name != phi.
+.decl SSACopy7NonSelfCount(phi: symbol, n: number)
+SSACopy7NonSelfCount(phi, n) :- SSACopy7NonSelf(phi, _), n = count : SSACopy7NonSelf(phi, _).
+.decl SSACopy7Of(phi: symbol, target: symbol)
+SSACopy7Of(phi, target) :- SSACopy7NonSelf(phi, target), SSACopy7NonSelfCount(phi, 1).
+.decl SSACopy7ResolvesTo(phi: symbol, name: symbol)
+SSACopy7ResolvesTo(phi, name) :- SSACopy7Of(phi, name), !SSACopy7Of(name, _).
+SSACopy7ResolvesTo(phi, name) :- SSACopy7Of(phi, other), SSACopy7ResolvesTo(other, name).
+.decl SSAKeepPhi7(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi7(b, i, phi) :- SSAKeepPhi6(b, i, phi), !SSACopy7ResolvesTo(phi, _).
+.decl SSAResLevel7(from: symbol, to: symbol)
+SSAResLevel7(x, z) :- SSAResLevel6(x, y), SSACopy7ResolvesTo(y, z).
+SSAResLevel7(x, z) :- SSAResLevel6(x, z), !SSACopy7ResolvesTo(z, _).
+.decl SSACopy8NonSelf(phi: symbol, name: symbol)
+SSACopy8NonSelf(phi, name) :-
+  SSAKeepPhi7(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel7(x, name), name != phi.
+.decl SSACopy8NonSelfCount(phi: symbol, n: number)
+SSACopy8NonSelfCount(phi, n) :- SSACopy8NonSelf(phi, _), n = count : SSACopy8NonSelf(phi, _).
+.decl SSACopy8Of(phi: symbol, target: symbol)
+SSACopy8Of(phi, target) :- SSACopy8NonSelf(phi, target), SSACopy8NonSelfCount(phi, 1).
+.decl SSACopy8ResolvesTo(phi: symbol, name: symbol)
+SSACopy8ResolvesTo(phi, name) :- SSACopy8Of(phi, name), !SSACopy8Of(name, _).
+SSACopy8ResolvesTo(phi, name) :- SSACopy8Of(phi, other), SSACopy8ResolvesTo(other, name).
+.decl SSAKeepPhi8(block: IRBlock, index: StackIndex, phi: symbol)
+SSAKeepPhi8(b, i, phi) :- SSAKeepPhi7(b, i, phi), !SSACopy8ResolvesTo(phi, _).
+.decl SSAResLevel8(from: symbol, to: symbol)
+SSAResLevel8(x, z) :- SSAResLevel7(x, y), SSACopy8ResolvesTo(y, z).
+SSAResLevel8(x, z) :- SSAResLevel7(x, z), !SSACopy8ResolvesTo(z, _).
+.decl SSACopy9NonSelf(phi: symbol, name: symbol)
+SSACopy9NonSelf(phi, name) :-
+  SSAKeepPhi8(b, i, phi), !SSAPhiIncomplete(b, i), SSAPhiIncoming0(phi, _, x), x != phi,
+  SSAResLevel8(x, name), name != phi.
+.decl SSACopy9NonSelfCount(phi: symbol, n: number)
+SSACopy9NonSelfCount(phi, n) :- SSACopy9NonSelf(phi, _), n = count : SSACopy9NonSelf(phi, _).
+.decl SSACopy9Of(phi: symbol, target: symbol)
+SSACopy9Of(phi, target) :- SSACopy9NonSelf(phi, target), SSACopy9NonSelfCount(phi, 1).
+.decl SSAFoldTruncated(phi: symbol)
+SSAFoldTruncated(phi) :- SSACopy9NonSelf(phi, _), SSACopy9NonSelfCount(phi, 1).
+/** Resolved SSA: the resolution after level 8 (identity for every name that never folds). */
+.decl SSAResolved(from: symbol, to: symbol)
+SSAResolved(x, z) :- SSAResLevel8(x, z).
+
+.decl SSAEntry(block: IRBlock, index: StackIndex, name: symbol)
+.decl SSAExit(block: IRBlock, index: StackIndex, name: symbol)
+.decl SSAOut(block: IRBlock, index: StackIndex, name: symbol)
+.decl SSAPhiIncoming(phi: symbol, pred: symbol, name: symbol)
+.decl SSAPhiLevel(phi: symbol, level: number)
+.decl SSACopyOf(phi: symbol, target: symbol)
+.decl SSATrivialPhi(phi: symbol, name: symbol)
+SSAEntry(b, i, res) :- SSAEntry0(b, i, x), SSAResolved(x, res).
+SSAExit(b, k, res) :- SSAExit0(b, k, x), SSAResolved(x, res).
+SSAOut(b, k, res) :- SSAOut0(b, k, x), SSAResolved(x, res).
+SSAPhiIncoming(phi, p, res) :- SSAKeepPhi8(_, _, phi), SSAPhiIncoming0(phi, p, x), SSAResolved(x, res).
+SSACopyOf(phi, res) :- SSACopy1Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 1) :- SSACopy1ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy2Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 2) :- SSACopy2ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy3Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 3) :- SSACopy3ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy4Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 4) :- SSACopy4ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy5Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 5) :- SSACopy5ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy6Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 6) :- SSACopy6ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy7Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 7) :- SSACopy7ResolvesTo(phi, _).
+SSACopyOf(phi, res) :- SSACopy8Of(phi, t), SSAResolved(t, res).
+SSAPhiLevel(phi, 8) :- SSACopy8ResolvesTo(phi, _).
+SSATrivialPhi(phi, name) :- SSAResolvesTo(phi, name).
+SSATrivialPhi(phi, name) :- SSAResolved(phi, name), SSACopyOf(phi, _).
+/** Integrity. */
+.decl SSANameAmbiguous(var: Variable, block: IRBlock, n: number)
+SSANameAmbiguous(var, b, n) :- SSANameIn(var, b, _), n = count : SSANameIn(var, b, _), n >= 2.
+.decl SSAEntryAmbiguous(block: IRBlock, index: StackIndex, n: number)
+SSAEntryAmbiguous(b, i, n) :- SSAEntry(b, i, _), n = count : SSAEntry(b, i, _), n >= 2.
+.decl SSAExitAmbiguous(block: IRBlock, index: StackIndex, n: number)
+SSAExitAmbiguous(b, i, n) :- SSAExit(b, i, _), n = count : SSAExit(b, i, _), n >= 2.
+.decl SSAPhiMissingIncoming(block: IRBlock, index: StackIndex, pred: symbol)
+SSAPhiMissingIncoming(b, i, p) :- SSAPhi(b, i, _), LocalBlockEdge(p, b), !SSAExit(p, i, _).
+SSAPhiMissingIncoming(b, i, "ENTRY") :- SSAPhi(b, i, _), IRFunctionEntry(b), !SSAFormal(b, i, _).
+.decl SSAUseUnresolved(stmt: IRStatement, in: StackIndex, operand: StackIndex)
+SSAUseUnresolved(stmt, as(i, StackIndex), n) :-
+  lastFunctional.FunctionalStatement_Uses_Local(stmt, i, n), CheckIsStackIndex(i),
+  IRStatement_Block(stmt, b), !DeadBlock(b), !SSAEntry(b, as(i, StackIndex), _).
+.decl SSAEntryNotInInputContents(block: IRBlock, index: StackIndex, name: symbol)
+SSAEntryNotInInputContents(b, i, name) :-
+  SSAEntry(b, i, name), SSANameIn(var, b, name), !lastFunctional.FunctionalBlockInputContents(b, i, var).
+
+.output SSAMergeBlock(IO="file", filename="SSA_MergeBlock.csv", delimiter="\t")
+.output SSALiveIn(IO="file", filename="SSA_LiveIn.csv", delimiter="\t")
+.output SSAInSlot(IO="file", filename="SSA_InSlot.csv", delimiter="\t")
+.output SSAOutSlot(IO="file", filename="SSA_OutSlot.csv", delimiter="\t")
+.output SSAExitAny(IO="file", filename="SSA_ExitSlot.csv", delimiter="\t")
+.output SSAEntry(IO="file", filename="SSA_BlockInput.csv", delimiter="\t")
+.output SSAExit(IO="file", filename="SSA_BlockExit.csv", delimiter="\t")
+.output SSAOut(IO="file", filename="SSA_BlockOut.csv", delimiter="\t")
+.output SSAFormal(IO="file", filename="SSA_Formal.csv", delimiter="\t")
+.output SSAKeepPhi8(IO="file", filename="SSA_Phi.csv", delimiter="\t")
+.output SSACopyOf(IO="file", filename="SSA_CopyOf.csv", delimiter="\t")
+.output SSAPhi(IO="file", filename="SSA_PhiAll.csv", delimiter="\t")
+.output SSAPhiIncoming(IO="file", filename="SSA_PhiIncoming.csv", delimiter="\t")
+.output SSATrivialPhi(IO="file", filename="SSA_TrivialPhi.csv", delimiter="\t")
+.output SSAUse(IO="file", filename="SSA_Use.csv", delimiter="\t")
+.output SSALocalUse(IO="file", filename="SSA_LocalUse.csv", delimiter="\t")
+.output SSADef(IO="file", filename="SSA_Def.csv", delimiter="\t")
+.output SSACallArg(IO="file", filename="SSA_CallArg.csv", delimiter="\t")
+.output SSAReturnValue(IO="file", filename="SSA_ReturnValue.csv", delimiter="\t")
+.output SSANameAmbiguous(IO="file", filename="SSA_Integrity_NameAmbiguous.csv", delimiter="\t")
+.output SSAEntryAmbiguous(IO="file", filename="SSA_Integrity_EntryAmbiguous.csv", delimiter="\t")
+.output SSAExitAmbiguous(IO="file", filename="SSA_Integrity_ExitAmbiguous.csv", delimiter="\t")
+.output SSAPhiMissingIncoming(IO="file", filename="SSA_Integrity_PhiMissingIncoming.csv", delimiter="\t")
+.output SSAUseUnresolved(IO="file", filename="SSA_Integrity_UseUnresolved.csv", delimiter="\t")
+.output SSAEntryNotInInputContents(IO="file", filename="SSA_Integrity_EntryNotInInputContents.csv", delimiter="\t")
+
+// Raw transfer facts for the offline verifier / consumer.
+.output LocalBlockEdge(IO="file", filename="SSA_RAW_LocalBlockEdge.csv", delimiter="\t")
+.output IRBlockEdge(IO="file", filename="SSA_RAW_IRBlockEdge.csv", delimiter="\t")
+.output IRFunctionEntry(IO="file", filename="SSA_RAW_IRFunctionEntry.csv", delimiter="\t")
+.output IRInFunction(IO="file", filename="SSA_RAW_IRInFunction.csv", delimiter="\t")
+.output IRFunctionCall(IO="file", filename="SSA_RAW_IRFunctionCall.csv", delimiter="\t")
+.output IRFunctionCallReturn(IO="file", filename="SSA_RAW_IRFunctionCallReturn.csv", delimiter="\t")
+.output IRFunction_Return(IO="file", filename="SSA_RAW_IRFunction_Return.csv", delimiter="\t")
+.output IRBasicBlock_Tail(IO="file", filename="SSA_RAW_IRBasicBlock_Tail.csv", delimiter="\t")
+.output IRStatement_Block(IO="file", filename="SSA_RAW_IRStatement_Block.csv", delimiter="\t")
+.output IRStatement_Opcode(IO="file", filename="SSA_RAW_IRStatement_Opcode.csv", delimiter="\t")
+.output IRBlockPopDelta(IO="file", filename="SSA_RAW_IRBlockPopDelta.csv", delimiter="\t")
+.output IRBlockStackDelta(IO="file", filename="SSA_RAW_IRBlockStackDelta.csv", delimiter="\t")
+.output NumberOfFunctionArguments(IO="file", filename="SSA_RAW_NumberOfFunctionArguments.csv", delimiter="\t")
+.output NumberOfFunctionReturnArguments(IO="file", filename="SSA_RAW_NumberOfFunctionReturnArguments.csv", delimiter="\t")
+.output DeadBlock(IO="file", filename="SSA_RAW_DeadBlock.csv", delimiter="\t")
+.output PHILocation(IO="file", filename="SSA_RAW_PHILocation.csv", delimiter="\t")
+.output lastFunctional.IRLocalStackContents(IO="file", filename="SSA_RAW_IRLocalStackContents.csv", delimiter="\t")
+.output lastFunctional.IRBlockOutLocalStackContents(IO="file", filename="SSA_RAW_IRBlockOutLocalStackContents.csv", delimiter="\t")
+.output lastFunctional.FunctionalStatement_Uses_Local(IO="file", filename="SSA_RAW_FunctionalStatement_Uses_Local.csv", delimiter="\t")
+.output lastFunctional.FunctionalStatement_Defines(IO="file", filename="SSA_RAW_FunctionalStatement_Defines.csv", delimiter="\t")
+.output lastFunctional.FunctionalBlockInputContents(IO="file", filename="SSA_RAW_FunctionalBlockInputContents.csv", delimiter="\t")
+.output lastFunctional.FunctionArgument(IO="file", filename="SSA_RAW_FunctionArgument.csv", delimiter="\t")
+.output lastFunctional.FunctionCallReturnArgument(IO="file", filename="SSA_RAW_FunctionCallReturnArgument.csv", delimiter="\t")
+.output SSAVarName(IO="file", filename="SSA_VarName.csv", delimiter="\t")
+.output lastFunctional.Variable_String(IO="file", filename="SSA_RAW_Variable_String.csv", delimiter="\t")
+.output IRBlock_VarString(IO="file", filename="SSA_RAW_IRBlock_VarString.csv", delimiter="\t")
+.output IRStatement_VarString(IO="file", filename="SSA_RAW_IRStatement_VarString.csv", delimiter="\t")
+.output SSAPhiLevel(IO="file", filename="SSA_FoldLevel.csv", delimiter="\t")
+.output SSAFoldTruncated(IO="file", filename="SSA_Integrity_FoldTruncated.csv", delimiter="\t")
+.output SSAMaterializedPhi(IO="file", filename="SSA_MaterializedPhi.csv", delimiter="\t")
+
+/**
+ * M1 native integration (iterative-2 plan §6 I0): a kept merge PHI is a TAC PHI statement at its merge block.
+ * PHILocation is where decompiler_output.dl derives TAC_Op / TAC_Def / TAC_Stmt / TAC_Use (Case 3, the unordered
+ * candidate set the B3 adapter rebinds per edge) / TAC_Block from, so a PHI that the engine placed at the use site
+ * only in the rendered text (the renderer's phi_inserted case) now exists for every client.  Where the engine already
+ * has a PHI at (block, slot) the name is identical (<block>_<slot>) and nothing changes; SSAMaterializedPhi lists
+ * the added ones.  Case 4 adds no use for them (the engine's PolymorphicStackIndex is false exactly there).
+ * Variant "complete": an incomplete kept PHI (SSAPhiIncomplete: a predecessor without the slot, or an entry edge
+ * without a formal) is left unmaterialized -- its use-site copies keep the companion's candidate set as in B3i.
+ */
+PHILocation(block, index, as(phi, IRStatement)) :- SSAKeepPhi8(block, index, phi), !SSAPhiIncomplete(block, index).
+.decl SSAMaterializedPhi(block: IRBlock, index: StackIndex, phi: symbol)
+SSAMaterializedPhi(block, index, phi) :- SSAKeepPhi8(block, index, phi), !SSAPhiIncomplete(block, index), !PolymorphicStackIndex(block, index).
