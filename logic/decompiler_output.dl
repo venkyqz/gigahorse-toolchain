@@ -518,3 +518,6 @@ ConstantPossibleSigHash(sigHash, sigHashForm, name):-
   ((len >= 9, sigHashForm = cat("0x0", substr(sigHash, 2, 7)));
    (len >= 8, sigHashForm = cat("0x00", substr(sigHash, 2, 6)))),
   PublicFunctionLikeSignature(sigHashForm, name).
+
+// B3 (study fork): parallel edge-labelled pruned SSA; see ssa_b3.dl
+#include "ssa_b3.dl"
