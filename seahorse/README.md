@@ -1,10 +1,30 @@
-# SeaHorse · Which return does this stack describe?
+# SeaHorse · Shared stack summaries for EVM lifting
 
 [Upstream Gigahorse](https://github.com/nevillegrech/gigahorse-toolchain/commit/96a8bb7a419851396835f0f568bc8070c1dd18b7) is the parent of this research branch. The host remains unchanged. All code for this experiment lives in this directory.
 
-[核心研究问题与联合固定点](LOCAL-GLOBAL.md) · [过程恢复反例](RESEARCH.md) · [实证与边界](EVALUATION.md) · [重现实验](REPRODUCE.md)
+[Research assessment](ASSESSMENT.md) · [Resident SIMD comparison](SIMD.md) · [Transfer precision](INDEXED.md) · [Prior work](RELATED.md)
 
-**Two experimental scopes.** The standalone [model](model/) compiles branch predicates and stack substitutions together, then discovers control edges and requested words in one fixed point. It has a precision result on controlled examples and an adverse cost result on historical programs. The native overlay described below is an earlier post-CFG transfer experiment. Keep the two performance claims separate.
+**Current experiment.** [Shared stack summaries](STACK.md) replace local statement-by-statement stack propagation and instantiate the resulting prefix and suffix directly in the global analyses. Build private engines with [stack.py](stack.py), select the same upstream strategy [with or without SeaHorse](run_stack.py), or run a [paired comparison](ablate_stack.py). All experiments leave the original checkout intact.
+
+The [signed choice solver](RELATIONAL.md) also represents the dependence of a branch and a surviving word on the same dynamic input. A negative relation computed from bytecode is consumed during global stack propagation and before PHI construction. These variants may change the result. The older native overlay below applies after global CFG reconstruction. Its results belong to that experiment.
+
+[Earlier joint fixed point](LOCAL-GLOBAL.md) · [Procedure recovery](RESEARCH.md) · [Earlier results](EVALUATION.md) · [Reproduction](REPRODUCE.md)
+
+## Reproduce the matrix experiment
+
+The [stack substitution](STACK.md), [conditional solver](RELATIONAL.md) and [matrix client](SIMD.md) are separate parts of one experiment. The current combined build requires Python 3.11 or later, a C++17 compiler and the host dependencies. Run the following from the repository root. The demo checks every change mask before timing. Its synthetic default uses 64 slots.
+
+~~~bash
+make -C seahorse check
+make -C seahorse simd-demo
+builds="$PWD/seahorse/build/stack"
+python3 -BI seahorse/stack.py "$builds/shrnkr-matrix" --policy shrnkr --seahorse matrix
+python3 -BI seahorse/run_stack.py "$builds" input.hex --policy shrnkr --matrix --out work/matrix
+~~~
+
+For a full scalar/AVX2/AVX-512 comparison with the same binary and no library loading inside the timed region, use [compare_simd.py](compare_simd.py) and the [measurement protocol](SIMD.md#reproduce). The complete driver and the resident experiment use different timing boundaries.
+
+## Earlier experiment on recovering return roles
 
 **Research question.** When execution enters a block repeatedly with different pending continuations, what information must survive a join to recover both the reachable returns and the definitions passed through them?
 

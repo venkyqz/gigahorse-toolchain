@@ -1,0 +1,3095 @@
+{
+  "control_cases": {
+    "indexed": {
+      "du": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 490
+      },
+      "jump_du": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 184
+      },
+      "jumps": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 220
+      },
+      "ordinary": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 192
+      }
+    },
+    "ir": {
+      "du": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 490
+      },
+      "jump_du": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 184
+      },
+      "jumps": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 220
+      },
+      "ordinary": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 192
+      }
+    },
+    "native": {
+      "du": {
+        "fn": 0,
+        "fp": 60,
+        "tp": 490
+      },
+      "jump_du": {
+        "fn": 0,
+        "fp": 24,
+        "tp": 184
+      },
+      "jumps": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 220
+      },
+      "ordinary": {
+        "fn": 0,
+        "fp": 36,
+        "tp": 192
+      }
+    },
+    "off": {
+      "du": {
+        "fn": 0,
+        "fp": 48,
+        "tp": 490
+      },
+      "jump_du": {
+        "fn": 0,
+        "fp": 24,
+        "tp": 184
+      },
+      "jumps": {
+        "fn": 0,
+        "fp": 12,
+        "tp": 220
+      },
+      "ordinary": {
+        "fn": 0,
+        "fp": 24,
+        "tp": 192
+      }
+    },
+    "supported": {
+      "du": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 490
+      },
+      "jump_du": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 184
+      },
+      "jumps": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 220
+      },
+      "ordinary": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 192
+      }
+    }
+  },
+  "diagnostic": {
+    "all": {
+      "attempts": 141,
+      "common": 141,
+      "cond": {
+        "cpu_gm": 1.0103379839870223,
+        "du": {
+          "f1": 0.8967896936786752,
+          "fn": 11198,
+          "fp": 5642,
+          "hit": 84222,
+          "known_bad_at_use": 8303,
+          "positives": 102067,
+          "precision": 0.9284037409743284,
+          "recall": 0.8672577911070544,
+          "tp": 73161
+        },
+        "jumps": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "known_bad_at_use": 2,
+          "positives": 11491,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "tp": 8705
+        },
+        "missing": 8,
+        "prepass_s": 5.585526328999549,
+        "unsupported": 76977,
+        "wall_gm": 1.0086826297998608
+      },
+      "cond-jump": {
+        "facts": {
+          "du.removed.false": 2382
+        },
+        "issues": 0,
+        "matched_cases": {
+          "removed.already_absent": 426,
+          "removed.already_absent.condition": 8,
+          "removed.already_absent.exact": 339,
+          "removed.already_absent.jump": 32,
+          "removed.already_absent.ordinary": 386,
+          "removed.dynamic": 148,
+          "removed.dynamic.condition": 6,
+          "removed.dynamic.exact": 58,
+          "removed.dynamic.jump": 8,
+          "removed.dynamic.ordinary": 134,
+          "removed.slot": 13,
+          "removed.slot.condition": 4,
+          "removed.slot.jump": 1,
+          "removed.slot.ordinary": 8
+        },
+        "programs": {
+          "du": 43,
+          "gain": 43,
+          "live_removed": 38,
+          "removed.already_absent": 28,
+          "removed.dynamic": 22,
+          "removed.slot": 3
+        },
+        "shapes": {
+          "du": 29,
+          "gain": 29,
+          "live_removed": 24,
+          "removed.already_absent": 14,
+          "removed.dynamic": 22,
+          "removed.slot": 3
+        },
+        "verdicts": {
+          "equal": 97,
+          "other_change": 1,
+          "precision_gain": 43
+        }
+      },
+      "jump": {
+        "cpu_gm": 1.03341456232311,
+        "du": {
+          "f1": 0.898977052806193,
+          "fn": 11198,
+          "fp": 5245,
+          "hit": 84222,
+          "known_bad_at_use": 7716,
+          "positives": 102067,
+          "precision": 0.9331046093411218,
+          "recall": 0.8672577911070544,
+          "tp": 73161
+        },
+        "jumps": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "known_bad_at_use": 2,
+          "positives": 11491,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "tp": 8705
+        },
+        "missing": 8,
+        "prepass_s": 8.152692928444594,
+        "unsupported": 76977,
+        "wall_gm": 1.0319205544990677
+      },
+      "jump-slot": {
+        "facts": {
+          "du.added.false": 9,
+          "du.removed.false": 6773,
+          "du.removed.unknown": 6
+        },
+        "issues": 3,
+        "matched_cases": {
+          "added.already_absent": 3,
+          "added.already_absent.jump": 1,
+          "added.already_absent.ordinary": 2,
+          "removed.already_absent": 3280,
+          "removed.already_absent.condition": 36,
+          "removed.already_absent.exact": 2716,
+          "removed.already_absent.jump": 230,
+          "removed.already_absent.ordinary": 3014,
+          "removed.dynamic": 221,
+          "removed.dynamic.condition": 12,
+          "removed.dynamic.jump": 51,
+          "removed.dynamic.ordinary": 158,
+          "removed.slot": 655,
+          "removed.slot.condition": 23,
+          "removed.slot.exact": 426,
+          "removed.slot.jump": 23,
+          "removed.slot.ordinary": 609
+        },
+        "programs": {
+          "added.already_absent": 1,
+          "du": 48,
+          "gain": 45,
+          "live_added": 1,
+          "live_removed": 45,
+          "removed.already_absent": 30,
+          "removed.dynamic": 29,
+          "removed.slot": 39
+        },
+        "shapes": {
+          "added.already_absent": 1,
+          "du": 34,
+          "gain": 31,
+          "live_added": 1,
+          "live_removed": 31,
+          "removed.already_absent": 16,
+          "removed.dynamic": 15,
+          "removed.slot": 25
+        },
+        "verdicts": {
+          "equal": 17,
+          "other_change": 76,
+          "precision_gain": 45,
+          "regression": 2,
+          "unresolved": 1
+        }
+      },
+      "off": {
+        "cpu_gm": 1.0,
+        "du": {
+          "f1": 0.8966413177358769,
+          "fn": 11198,
+          "fp": 5669,
+          "hit": 84222,
+          "known_bad_at_use": 8375,
+          "positives": 102067,
+          "precision": 0.9280857541545097,
+          "recall": 0.8672577911070544,
+          "tp": 73161
+        },
+        "jumps": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "known_bad_at_use": 14,
+          "positives": 11491,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "tp": 8705
+        },
+        "missing": 8,
+        "prepass_s": 0.009186299983412027,
+        "unsupported": 76977,
+        "wall_gm": 1.0
+      },
+      "off-cond": {
+        "facts": {
+          "du.removed.false": 197,
+          "jumps.removed.false": 33
+        },
+        "issues": 0,
+        "matched_cases": {
+          "removed.conditional": 42,
+          "removed.conditional.condition": 3,
+          "removed.conditional.exact": 20,
+          "removed.conditional.ordinary": 39,
+          "removed.dynamic": 29,
+          "removed.dynamic.condition": 5,
+          "removed.dynamic.exact": 7,
+          "removed.dynamic.ordinary": 24,
+          "removed.slot": 1,
+          "removed.slot.condition": 1
+        },
+        "programs": {
+          "du": 23,
+          "gain": 31,
+          "jumps": 12,
+          "live_removed": 15,
+          "removed.conditional": 9,
+          "removed.dynamic": 8,
+          "removed.slot": 1
+        },
+        "shapes": {
+          "du": 23,
+          "gain": 31,
+          "jumps": 12,
+          "live_removed": 15,
+          "removed.conditional": 9,
+          "removed.dynamic": 8,
+          "removed.slot": 1
+        },
+        "verdicts": {
+          "equal": 22,
+          "other_change": 88,
+          "precision_gain": 31
+        }
+      },
+      "off-jump": {
+        "facts": {
+          "du.removed.false": 2579,
+          "jumps.removed.false": 33
+        },
+        "issues": 0,
+        "matched_cases": {
+          "removed.already_absent": 426,
+          "removed.already_absent.condition": 8,
+          "removed.already_absent.exact": 339,
+          "removed.already_absent.jump": 32,
+          "removed.already_absent.ordinary": 386,
+          "removed.conditional": 42,
+          "removed.conditional.condition": 3,
+          "removed.conditional.exact": 20,
+          "removed.conditional.ordinary": 39,
+          "removed.dynamic": 177,
+          "removed.dynamic.condition": 11,
+          "removed.dynamic.exact": 65,
+          "removed.dynamic.jump": 8,
+          "removed.dynamic.ordinary": 158,
+          "removed.slot": 14,
+          "removed.slot.condition": 5,
+          "removed.slot.jump": 1,
+          "removed.slot.ordinary": 8
+        },
+        "programs": {
+          "du": 56,
+          "gain": 64,
+          "jumps": 12,
+          "live_removed": 48,
+          "removed.already_absent": 28,
+          "removed.conditional": 9,
+          "removed.dynamic": 29,
+          "removed.slot": 4
+        },
+        "shapes": {
+          "du": 42,
+          "gain": 50,
+          "jumps": 12,
+          "live_removed": 34,
+          "removed.already_absent": 14,
+          "removed.conditional": 9,
+          "removed.dynamic": 29,
+          "removed.slot": 4
+        },
+        "verdicts": {
+          "equal": 15,
+          "other_change": 62,
+          "precision_gain": 64
+        }
+      },
+      "off-slot": {
+        "facts": {
+          "du.removed.false": 9343,
+          "du.removed.unknown": 6,
+          "jumps.removed.false": 33
+        },
+        "issues": 1,
+        "matched_cases": {
+          "removed.already_absent": 3703,
+          "removed.already_absent.condition": 44,
+          "removed.already_absent.exact": 3055,
+          "removed.already_absent.jump": 261,
+          "removed.already_absent.ordinary": 3398,
+          "removed.conditional": 42,
+          "removed.conditional.condition": 3,
+          "removed.conditional.exact": 20,
+          "removed.conditional.ordinary": 39,
+          "removed.dynamic": 398,
+          "removed.dynamic.condition": 23,
+          "removed.dynamic.exact": 65,
+          "removed.dynamic.jump": 59,
+          "removed.dynamic.ordinary": 316,
+          "removed.slot": 669,
+          "removed.slot.condition": 28,
+          "removed.slot.exact": 426,
+          "removed.slot.jump": 24,
+          "removed.slot.ordinary": 617
+        },
+        "programs": {
+          "du": 66,
+          "gain": 72,
+          "jumps": 12,
+          "live_removed": 60,
+          "removed.already_absent": 32,
+          "removed.conditional": 9,
+          "removed.dynamic": 49,
+          "removed.slot": 40
+        },
+        "shapes": {
+          "du": 52,
+          "gain": 58,
+          "jumps": 12,
+          "live_removed": 46,
+          "removed.already_absent": 18,
+          "removed.conditional": 9,
+          "removed.dynamic": 35,
+          "removed.slot": 26
+        },
+        "verdicts": {
+          "equal": 9,
+          "other_change": 59,
+          "precision_gain": 72,
+          "unresolved": 1
+        }
+      },
+      "pilot": {
+        "ok/ok": 101,
+        "timeout/ok": 3
+      },
+      "slot": {
+        "cpu_gm": 1.0542688452283135,
+        "du": {
+          "f1": 0.9166724093645653,
+          "fn": 11198,
+          "fp": 2103,
+          "hit": 84222,
+          "known_bad_at_use": 3563,
+          "positives": 102067,
+          "precision": 0.9720583545918368,
+          "recall": 0.8672577911070544,
+          "tp": 73161
+        },
+        "jumps": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "known_bad_at_use": 2,
+          "positives": 11491,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "tp": 8705
+        },
+        "missing": 8,
+        "prepass_s": 16.7574092047289,
+        "unsupported": 76977,
+        "wall_gm": 1.0515832471362263
+      },
+      "status": {
+        "ok/ok/ok/ok": 141
+      },
+      "stock_equal": 141,
+      "unique_shapes": 106
+    },
+    "without_largest": {
+      "attempts": 126,
+      "common": 126,
+      "cond": {
+        "cpu_gm": 1.0090456892691375,
+        "du": {
+          "f1": 0.9272177419354839,
+          "fn": 8934,
+          "fp": 452,
+          "hit": 68918,
+          "known_bad_at_use": 2021,
+          "positives": 83004,
+          "precision": 0.9924965553877056,
+          "recall": 0.8699960710699786,
+          "tp": 59787
+        },
+        "jumps": {
+          "f1": 0.9846352670878805,
+          "fn": 214,
+          "fp": 0,
+          "hit": 8967,
+          "known_bad_at_use": 2,
+          "positives": 9181,
+          "precision": 1.0,
+          "recall": 0.9697355395276481,
+          "tp": 6857
+        },
+        "missing": 8,
+        "prepass_s": 3.587041415274143,
+        "unsupported": 68161,
+        "wall_gm": 1.0073981437036337
+      },
+      "cond-jump": {
+        "facts": {
+          "du.removed.false": 2112
+        },
+        "issues": 0,
+        "matched_cases": {
+          "removed.already_absent": 156,
+          "removed.already_absent.condition": 8,
+          "removed.already_absent.exact": 69,
+          "removed.already_absent.jump": 32,
+          "removed.already_absent.ordinary": 116,
+          "removed.dynamic": 148,
+          "removed.dynamic.condition": 6,
+          "removed.dynamic.exact": 58,
+          "removed.dynamic.jump": 8,
+          "removed.dynamic.ordinary": 134,
+          "removed.slot": 13,
+          "removed.slot.condition": 4,
+          "removed.slot.jump": 1,
+          "removed.slot.ordinary": 8
+        },
+        "programs": {
+          "du": 28,
+          "gain": 28,
+          "live_removed": 23,
+          "removed.already_absent": 13,
+          "removed.dynamic": 22,
+          "removed.slot": 3
+        },
+        "shapes": {
+          "du": 28,
+          "gain": 28,
+          "live_removed": 23,
+          "removed.already_absent": 13,
+          "removed.dynamic": 22,
+          "removed.slot": 3
+        },
+        "verdicts": {
+          "equal": 97,
+          "other_change": 1,
+          "precision_gain": 28
+        }
+      },
+      "jump": {
+        "cpu_gm": 1.0313830707951617,
+        "du": {
+          "f1": 0.9281317674819339,
+          "fn": 8934,
+          "fp": 325,
+          "hit": 68918,
+          "known_bad_at_use": 1704,
+          "positives": 83004,
+          "precision": 0.9945934256055363,
+          "recall": 0.8699960710699786,
+          "tp": 59787
+        },
+        "jumps": {
+          "f1": 0.9846352670878805,
+          "fn": 214,
+          "fp": 0,
+          "hit": 8967,
+          "known_bad_at_use": 2,
+          "positives": 9181,
+          "precision": 1.0,
+          "recall": 0.9697355395276481,
+          "tp": 6857
+        },
+        "missing": 8,
+        "prepass_s": 6.015208913013339,
+        "unsupported": 68161,
+        "wall_gm": 1.0300322505232415
+      },
+      "jump-slot": {
+        "facts": {
+          "du.added.false": 9,
+          "du.removed.false": 3233,
+          "du.removed.unknown": 6
+        },
+        "issues": 3,
+        "matched_cases": {
+          "added.already_absent": 3,
+          "added.already_absent.jump": 1,
+          "added.already_absent.ordinary": 2,
+          "removed.already_absent": 370,
+          "removed.already_absent.condition": 6,
+          "removed.already_absent.exact": 106,
+          "removed.already_absent.jump": 50,
+          "removed.already_absent.ordinary": 314,
+          "removed.dynamic": 86,
+          "removed.dynamic.condition": 12,
+          "removed.dynamic.jump": 6,
+          "removed.dynamic.ordinary": 68,
+          "removed.slot": 160,
+          "removed.slot.condition": 8,
+          "removed.slot.exact": 51,
+          "removed.slot.jump": 23,
+          "removed.slot.ordinary": 129
+        },
+        "programs": {
+          "added.already_absent": 1,
+          "du": 33,
+          "gain": 30,
+          "live_added": 1,
+          "live_removed": 30,
+          "removed.already_absent": 15,
+          "removed.dynamic": 14,
+          "removed.slot": 24
+        },
+        "shapes": {
+          "added.already_absent": 1,
+          "du": 33,
+          "gain": 30,
+          "live_added": 1,
+          "live_removed": 30,
+          "removed.already_absent": 15,
+          "removed.dynamic": 14,
+          "removed.slot": 24
+        },
+        "verdicts": {
+          "equal": 17,
+          "other_change": 76,
+          "precision_gain": 30,
+          "regression": 2,
+          "unresolved": 1
+        }
+      },
+      "off": {
+        "cpu_gm": 1.0,
+        "du": {
+          "f1": 0.9270236535464814,
+          "fn": 8934,
+          "fp": 479,
+          "hit": 68918,
+          "known_bad_at_use": 2093,
+          "positives": 83004,
+          "precision": 0.992051903229018,
+          "recall": 0.8699960710699786,
+          "tp": 59787
+        },
+        "jumps": {
+          "f1": 0.9846352670878805,
+          "fn": 214,
+          "fp": 0,
+          "hit": 8967,
+          "known_bad_at_use": 14,
+          "positives": 9181,
+          "precision": 1.0,
+          "recall": 0.9697355395276481,
+          "tp": 6857
+        },
+        "missing": 8,
+        "prepass_s": 0.00819428637623787,
+        "unsupported": 68161,
+        "wall_gm": 1.0
+      },
+      "off-cond": {
+        "facts": {
+          "du.removed.false": 197,
+          "jumps.removed.false": 33
+        },
+        "issues": 0,
+        "matched_cases": {
+          "removed.conditional": 42,
+          "removed.conditional.condition": 3,
+          "removed.conditional.exact": 20,
+          "removed.conditional.ordinary": 39,
+          "removed.dynamic": 29,
+          "removed.dynamic.condition": 5,
+          "removed.dynamic.exact": 7,
+          "removed.dynamic.ordinary": 24,
+          "removed.slot": 1,
+          "removed.slot.condition": 1
+        },
+        "programs": {
+          "du": 23,
+          "gain": 31,
+          "jumps": 12,
+          "live_removed": 15,
+          "removed.conditional": 9,
+          "removed.dynamic": 8,
+          "removed.slot": 1
+        },
+        "shapes": {
+          "du": 23,
+          "gain": 31,
+          "jumps": 12,
+          "live_removed": 15,
+          "removed.conditional": 9,
+          "removed.dynamic": 8,
+          "removed.slot": 1
+        },
+        "verdicts": {
+          "equal": 22,
+          "other_change": 73,
+          "precision_gain": 31
+        }
+      },
+      "off-jump": {
+        "facts": {
+          "du.removed.false": 2309,
+          "jumps.removed.false": 33
+        },
+        "issues": 0,
+        "matched_cases": {
+          "removed.already_absent": 156,
+          "removed.already_absent.condition": 8,
+          "removed.already_absent.exact": 69,
+          "removed.already_absent.jump": 32,
+          "removed.already_absent.ordinary": 116,
+          "removed.conditional": 42,
+          "removed.conditional.condition": 3,
+          "removed.conditional.exact": 20,
+          "removed.conditional.ordinary": 39,
+          "removed.dynamic": 177,
+          "removed.dynamic.condition": 11,
+          "removed.dynamic.exact": 65,
+          "removed.dynamic.jump": 8,
+          "removed.dynamic.ordinary": 158,
+          "removed.slot": 14,
+          "removed.slot.condition": 5,
+          "removed.slot.jump": 1,
+          "removed.slot.ordinary": 8
+        },
+        "programs": {
+          "du": 41,
+          "gain": 49,
+          "jumps": 12,
+          "live_removed": 33,
+          "removed.already_absent": 13,
+          "removed.conditional": 9,
+          "removed.dynamic": 29,
+          "removed.slot": 4
+        },
+        "shapes": {
+          "du": 41,
+          "gain": 49,
+          "jumps": 12,
+          "live_removed": 33,
+          "removed.already_absent": 13,
+          "removed.conditional": 9,
+          "removed.dynamic": 29,
+          "removed.slot": 4
+        },
+        "verdicts": {
+          "equal": 15,
+          "other_change": 62,
+          "precision_gain": 49
+        }
+      },
+      "off-slot": {
+        "facts": {
+          "du.removed.false": 5533,
+          "du.removed.unknown": 6,
+          "jumps.removed.false": 33
+        },
+        "issues": 1,
+        "matched_cases": {
+          "removed.already_absent": 523,
+          "removed.already_absent.condition": 14,
+          "removed.already_absent.exact": 175,
+          "removed.already_absent.jump": 81,
+          "removed.already_absent.ordinary": 428,
+          "removed.conditional": 42,
+          "removed.conditional.condition": 3,
+          "removed.conditional.exact": 20,
+          "removed.conditional.ordinary": 39,
+          "removed.dynamic": 263,
+          "removed.dynamic.condition": 23,
+          "removed.dynamic.exact": 65,
+          "removed.dynamic.jump": 14,
+          "removed.dynamic.ordinary": 226,
+          "removed.slot": 174,
+          "removed.slot.condition": 13,
+          "removed.slot.exact": 51,
+          "removed.slot.jump": 24,
+          "removed.slot.ordinary": 137
+        },
+        "programs": {
+          "du": 51,
+          "gain": 57,
+          "jumps": 12,
+          "live_removed": 45,
+          "removed.already_absent": 17,
+          "removed.conditional": 9,
+          "removed.dynamic": 34,
+          "removed.slot": 25
+        },
+        "shapes": {
+          "du": 51,
+          "gain": 57,
+          "jumps": 12,
+          "live_removed": 45,
+          "removed.already_absent": 17,
+          "removed.conditional": 9,
+          "removed.dynamic": 34,
+          "removed.slot": 25
+        },
+        "verdicts": {
+          "equal": 9,
+          "other_change": 59,
+          "precision_gain": 57,
+          "unresolved": 1
+        }
+      },
+      "pilot": {
+        "ok/ok": 81,
+        "timeout/ok": 3
+      },
+      "slot": {
+        "cpu_gm": 1.0484061885738762,
+        "du": {
+          "f1": 0.9292641984519258,
+          "fn": 8934,
+          "fp": 168,
+          "hit": 68918,
+          "known_bad_at_use": 1091,
+          "positives": 83004,
+          "precision": 0.9971978984238179,
+          "recall": 0.8699960710699786,
+          "tp": 59787
+        },
+        "jumps": {
+          "f1": 0.9846352670878805,
+          "fn": 214,
+          "fp": 0,
+          "hit": 8967,
+          "known_bad_at_use": 2,
+          "positives": 9181,
+          "precision": 1.0,
+          "recall": 0.9697355395276481,
+          "tp": 6857
+        },
+        "missing": 8,
+        "prepass_s": 11.090670552570373,
+        "unsupported": 68161,
+        "wall_gm": 1.045710353511965
+      },
+      "status": {
+        "ok/ok/ok/ok": 126
+      },
+      "stock_equal": 126,
+      "unique_shapes": 105
+    }
+  },
+  "ether_closure": {
+    "all": {
+      "both": 19384,
+      "ci95": [
+        0.9874913736737041,
+        0.9944269444282721
+      ],
+      "gm": 0.9908109723927533,
+      "inputs": 27439,
+      "lib": "7b651267a2dc88cbc375acf183b21ff7937f0a825f25dd0ba1ca0decfc4f33b2",
+      "manifest": "6334fcb7b203cb5469b863d00a2b8a784fa5ad4323b1a86ee07d2d41e78d5c99",
+      "none": {
+        "closed": 19386,
+        "nonempty": 6227,
+        "paired_totals": {
+          "attempts": 0,
+          "cpu_ns": 42238483587,
+          "exclusions": 70539,
+          "joins": 0,
+          "states": 29637104,
+          "work": 1608378713
+        },
+        "seconds_all": 151.227970144
+      },
+      "one": {
+        "closed": 19417,
+        "nonempty": 6259,
+        "paired_totals": {
+          "attempts": 10001746,
+          "cpu_ns": 41068891159,
+          "exclusions": 70539,
+          "joins": 369925,
+          "states": 26111750,
+          "work": 1937437706
+        },
+        "seconds_all": 148.88939811100002
+      },
+      "status": {
+        "closed/closed": 19384,
+        "closed/states": 2,
+        "height/height": 35,
+        "height/work": 1,
+        "opcode/opcode": 1,
+        "states/closed": 33,
+        "states/height": 2,
+        "states/states": 238,
+        "states/unresolved": 16,
+        "states/work": 13,
+        "unresolved/states": 2,
+        "unresolved/unresolved": 7686,
+        "work/height": 1,
+        "work/work": 25
+      },
+      "timed": 19384
+    },
+    "without_historical": {
+      "both": 19094,
+      "ci95": [
+        0.9869274965544795,
+        0.9939389856550095
+      ],
+      "gm": 0.9903799185897882,
+      "inputs": 26966,
+      "lib": "7b651267a2dc88cbc375acf183b21ff7937f0a825f25dd0ba1ca0decfc4f33b2",
+      "manifest": "3cb83ef60762a44b167b73896b9d35928b16ffd98b53721e4f8ef36a6a23fc2f",
+      "none": {
+        "closed": 19096,
+        "nonempty": 6140,
+        "paired_totals": {
+          "attempts": 0,
+          "cpu_ns": 41752145166,
+          "exclusions": 67986,
+          "joins": 0,
+          "states": 29284956,
+          "work": 1591491911
+        },
+        "seconds_all": 148.93256524900002
+      },
+      "one": {
+        "closed": 19127,
+        "nonempty": 6172,
+        "paired_totals": {
+          "attempts": 9877865,
+          "cpu_ns": 40498865972,
+          "exclusions": 67986,
+          "joins": 365362,
+          "states": 25746644,
+          "work": 1913445167
+        },
+        "seconds_all": 146.414594814
+      },
+      "status": {
+        "closed/closed": 19094,
+        "closed/states": 2,
+        "height/height": 33,
+        "height/work": 1,
+        "opcode/opcode": 1,
+        "states/closed": 33,
+        "states/height": 2,
+        "states/states": 234,
+        "states/unresolved": 16,
+        "states/work": 13,
+        "unresolved/states": 2,
+        "unresolved/unresolved": 7509,
+        "work/height": 1,
+        "work/work": 25
+      },
+      "timed": 19094
+    }
+  },
+  "etherval": {
+    "indexed": {
+      "changes": {
+        "du.removed.by_literal": 22,
+        "du.removed.by_shared": 10,
+        "du.removed.impossible": 32
+      },
+      "mode": "indexed",
+      "n": 256,
+      "policy": "shrnkr",
+      "positives": {
+        "du_after": 699,
+        "du_before": 699,
+        "du_observed": 832,
+        "jumps_after": 47,
+        "jumps_before": 47,
+        "jumps_observed": 49
+      },
+      "status": {
+        "active": 138,
+        "base_rechecked": 89,
+        "changed": 10,
+        "changed_du": 10,
+        "exclusions": 87871,
+        "gain": 10,
+        "paired_ok/ok": 256,
+        "proof_closed": 183,
+        "proof_height": 1,
+        "proof_unresolved": 72
+      },
+      "suite": "etherval256"
+    },
+    "matrix": {
+      "changes": {
+        "du.removed.by_literal": 22,
+        "du.removed.by_shared": 10,
+        "du.removed.impossible": 32
+      },
+      "mode": "matrix",
+      "n": 256,
+      "policy": "shrnkr",
+      "positives": {
+        "du_after": 699,
+        "du_before": 699,
+        "du_observed": 832,
+        "jumps_after": 47,
+        "jumps_before": 47,
+        "jumps_observed": 49
+      },
+      "status": {
+        "active": 138,
+        "base_rechecked": 89,
+        "changed": 10,
+        "changed_du": 10,
+        "exclusions": 87871,
+        "gain": 10,
+        "indexed": 54970,
+        "paired_ok/ok": 256,
+        "proof_closed": 183,
+        "proof_height": 1,
+        "proof_unresolved": 72
+      },
+      "suite": "etherval256"
+    }
+  },
+  "height_erasure": {
+    "candidates": 5538,
+    "status": {
+      "closed": 5536,
+      "states": 2
+    },
+    "total": {
+      "arrivals": 42890037,
+      "edges": 2130563,
+      "excluded": 11516571,
+      "indexed": 11542965,
+      "states": 28830976,
+      "uses": 16003800
+    }
+  },
+  "indexed_history": {
+    "active": 5089,
+    "attempts": 6876,
+    "changed": {
+      "du": 716,
+      "exports": 748,
+      "jumps": 52,
+      "n": 1406,
+      "recorded": 7,
+      "sig": 3,
+      "unsupported": 4
+    },
+    "common": 6837,
+    "host": "b577138923132ce6a039354fc376d195c9379f71eab435698fb33bcedc876aab",
+    "issues": {
+      "regression": 2,
+      "unresolved": 3
+    },
+    "matched_upper": 5528,
+    "pre_solver": "63006d4d6acb2a600cd8e4d08204295e63a58fbd4714940906929f1355b910ef",
+    "proofs": {
+      "closed": 5536,
+      "height": 7,
+      "states": 214,
+      "unresolved": 1115,
+      "work": 4
+    },
+    "queries": {
+      "all_du": {
+        "after": 1672674,
+        "before": 1668054,
+        "total": 2016098
+      },
+      "all_jumps": {
+        "after": 181935,
+        "before": 181185,
+        "total": 193323
+      },
+      "data": {
+        "after": {
+          "f1": 0.9985177356284911,
+          "fn": 776,
+          "fp": 2186,
+          "precision": 0.9978136764241108,
+          "recall": 0.9992227891054263,
+          "tp": 997666
+        },
+        "after_fn": 776,
+        "after_fp": 2186,
+        "after_hits": 1396506,
+        "after_impossible_at_observed": 3934,
+        "after_missing": 5169,
+        "after_tp": 997666,
+        "before": {
+          "f1": 0.9967300704638344,
+          "fn": 776,
+          "fp": 5770,
+          "precision": 0.9942497578320889,
+          "recall": 0.9992227891054263,
+          "tp": 997666
+        },
+        "before_fn": 776,
+        "before_fp": 5770,
+        "before_hits": 1396506,
+        "before_impossible_at_observed": 8614,
+        "before_missing": 5169,
+        "before_tp": 997666,
+        "exact_sites": 991427,
+        "improved_units": 49,
+        "lost_positive": 0,
+        "new_positive": 0,
+        "positive": 1402752,
+        "sites": 1372900,
+        "worse_units": 0
+      },
+      "delta": {
+        "du.added.false": 2,
+        "du.added.unresolved": 902,
+        "du.removed.false": 29541,
+        "du.removed.false.seen": 5146,
+        "du.removed.unresolved": 6,
+        "jumps.removed.false": 114,
+        "jumps.removed.false.seen": 27
+      },
+      "du": {
+        "after": {
+          "f1": 0.9263893989159555,
+          "fn": 184943,
+          "fp": 2281,
+          "precision": 0.9980675845569423,
+          "recall": 0.8643167895528411,
+          "tp": 1178107
+        },
+        "after_fn": 184943,
+        "after_fp": 2281,
+        "after_hits": 1668054,
+        "after_impossible_at_observed": 4485,
+        "after_missing": 292654,
+        "after_tp": 1178107,
+        "before": {
+          "f1": 0.925036815555539,
+          "fn": 184943,
+          "fp": 6000,
+          "precision": 0.9949328903553479,
+          "recall": 0.8643167895528411,
+          "tp": 1178107
+        },
+        "before_fn": 184943,
+        "before_fp": 6000,
+        "before_hits": 1668054,
+        "before_impossible_at_observed": 9631,
+        "before_missing": 292654,
+        "before_tp": 1178107,
+        "exact_sites": 1351938,
+        "improved_units": 49,
+        "lost_positive": 0,
+        "new_positive": 0,
+        "positive": 1986284,
+        "sites": 1915676,
+        "worse_units": 0
+      },
+      "gaps": {
+        "after_invalid_literal": 105,
+        "after_unsupported": 2502856,
+        "before_invalid_literal": 362,
+        "before_unsupported": 2503427
+      },
+      "host.Contexts": {
+        "after": 1810624,
+        "before": 1816357,
+        "fewer": 121,
+        "more": 0
+      },
+      "host.DataFlowImprecision": {
+        "after": 515,
+        "before": 516,
+        "fewer": 1,
+        "more": 0
+      },
+      "host.MissingJumpTargetAnyCtx": {
+        "after": 99,
+        "before": 99,
+        "fewer": 0,
+        "more": 0
+      },
+      "host.PolymorphicTargetSameCtx": {
+        "after": 6,
+        "before": 36,
+        "fewer": 7,
+        "more": 0
+      },
+      "host.ReachableUnderContext": {
+        "after": 8722295,
+        "before": 8763628,
+        "fewer": 121,
+        "more": 0
+      },
+      "host.StmtMissingOperand": {
+        "after": 233,
+        "before": 233,
+        "fewer": 0,
+        "more": 0
+      },
+      "host.UnknownOperand": {
+        "after": 0,
+        "before": 0,
+        "fewer": 0,
+        "more": 0
+      },
+      "host.choices": {
+        "after": 2558360,
+        "before": 2558399,
+        "fewer": 1,
+        "more": 0
+      },
+      "host.edges": {
+        "after": 9569318,
+        "before": 9618141,
+        "fewer": 230,
+        "more": 0
+      },
+      "host.inputs": {
+        "after": 45301746,
+        "before": 46653074,
+        "fewer": 1216,
+        "more": 0
+      },
+      "host.outputs": {
+        "after": 52577807,
+        "before": 53964441,
+        "fewer": 1216,
+        "more": 0
+      },
+      "host.paths": {
+        "after": 2928082,
+        "before": 2928125,
+        "fewer": 3,
+        "more": 0
+      },
+      "host.phi": {
+        "after": 232800,
+        "before": 234779,
+        "fewer": 563,
+        "more": 0
+      },
+      "host.pre_outputs": {
+        "after": 54759840,
+        "before": 54759840,
+        "fewer": 0,
+        "more": 0
+      },
+      "host.targets": {
+        "after": 7276240,
+        "before": 7312400,
+        "fewer": 230,
+        "more": 0
+      },
+      "jump_operand": {
+        "after": {
+          "f1": 0.8803934815323189,
+          "fn": 33370,
+          "fp": 91,
+          "precision": 0.9992616033755274,
+          "recall": 0.7867990467610961,
+          "tp": 123149
+        },
+        "after_fn": 33370,
+        "after_fp": 91,
+        "after_hits": 192482,
+        "after_impossible_at_observed": 427,
+        "after_missing": 45817,
+        "after_tp": 123149,
+        "before": {
+          "f1": 0.8799751332656882,
+          "fn": 33370,
+          "fp": 224,
+          "precision": 0.9981843677303787,
+          "recall": 0.7867990467610961,
+          "tp": 123149
+        },
+        "before_fn": 33370,
+        "before_fp": 224,
+        "before_hits": 192482,
+        "before_impossible_at_observed": 785,
+        "before_missing": 45817,
+        "before_tp": 123149,
+        "exact_sites": 154903,
+        "improved_units": 21,
+        "lost_positive": 0,
+        "new_positive": 0,
+        "positive": 239122,
+        "sites": 223896,
+        "worse_units": 0
+      },
+      "jumps": {
+        "after": {
+          "f1": 0.9707496430571992,
+          "fn": 6943,
+          "fp": 2,
+          "precision": 0.9999826458185099,
+          "recall": 0.9431772610834213,
+          "tp": 115244
+        },
+        "after_fn": 6943,
+        "after_fp": 2,
+        "after_hits": 181185,
+        "after_impossible_at_observed": 12,
+        "after_missing": 8977,
+        "after_tp": 115244,
+        "before": {
+          "f1": 0.9707496430571992,
+          "fn": 6943,
+          "fp": 2,
+          "precision": 0.9999826458185099,
+          "recall": 0.9431772610834213,
+          "tp": 115244
+        },
+        "before_fn": 6943,
+        "before_fp": 2,
+        "before_hits": 181185,
+        "before_impossible_at_observed": 39,
+        "before_missing": 8977,
+        "before_tp": 115244,
+        "exact_sites": 120521,
+        "improved_units": 0,
+        "lost_positive": 0,
+        "new_positive": 0,
+        "positive": 190162,
+        "sites": 175849,
+        "worse_units": 0
+      },
+      "nonpop": {
+        "after": {
+          "f1": 0.9712869785165558,
+          "fn": 67373,
+          "fp": 2281,
+          "precision": 0.9980675845569423,
+          "recall": 0.9459059960818319,
+          "tp": 1178107
+        },
+        "after_fn": 67373,
+        "after_fp": 2281,
+        "after_hits": 1668054,
+        "after_impossible_at_observed": 4485,
+        "after_missing": 96212,
+        "after_tp": 1178107,
+        "before": {
+          "f1": 0.9698002170739307,
+          "fn": 67373,
+          "fp": 6000,
+          "precision": 0.9949328903553479,
+          "recall": 0.9459059960818319,
+          "tp": 1178107
+        },
+        "before_fn": 67373,
+        "before_fp": 6000,
+        "before_hits": 1668054,
+        "before_impossible_at_observed": 9631,
+        "before_missing": 96212,
+        "before_tp": 1178107,
+        "exact_sites": 1236751,
+        "improved_units": 49,
+        "lost_positive": 0,
+        "new_positive": 0,
+        "positive": 1766230,
+        "sites": 1719234,
+        "worse_units": 0
+      },
+      "widths": {
+        "after": 115,
+        "before": 115,
+        "gain": 0,
+        "loss": 0,
+        "total": 174
+      }
+    },
+    "sans_largest": {
+      "active": 5044,
+      "attempts": 6831,
+      "changed": {
+        "du": 671,
+        "exports": 703,
+        "jumps": 52,
+        "n": 1361,
+        "recorded": 7,
+        "sig": 3,
+        "unsupported": 4
+      },
+      "common": 6792,
+      "issues": {
+        "regression": 2,
+        "unresolved": 3
+      },
+      "matched_upper": 5483,
+      "proofs": {
+        "closed": 5491,
+        "height": 7,
+        "states": 214,
+        "unresolved": 1115,
+        "work": 4
+      },
+      "queries": {
+        "all_du": {
+          "after": 1653650,
+          "before": 1649030,
+          "total": 1992595
+        },
+        "all_jumps": {
+          "after": 179289,
+          "before": 178539,
+          "total": 190623
+        },
+        "data": {
+          "after": {
+            "f1": 0.9994404517818717,
+            "fn": 776,
+            "fp": 326,
+            "precision": 0.9996688667727106,
+            "recall": 0.9992121411485683,
+            "tp": 984172
+          },
+          "after_fn": 776,
+          "after_fp": 326,
+          "after_hits": 1381385,
+          "after_impossible_at_observed": 1597,
+          "after_missing": 5169,
+          "after_tp": 984172,
+          "before": {
+            "f1": 0.9992202570714968,
+            "fn": 776,
+            "fp": 760,
+            "precision": 0.9992283731262666,
+            "recall": 0.9992121411485683,
+            "tp": 984172
+          },
+          "before_fn": 776,
+          "before_fp": 760,
+          "before_hits": 1381385,
+          "before_impossible_at_observed": 2737,
+          "before_missing": 5169,
+          "before_tp": 984172,
+          "exact_sites": 978051,
+          "improved_units": 34,
+          "lost_positive": 0,
+          "new_positive": 0,
+          "positive": 1387541,
+          "sites": 1358598,
+          "worse_units": 0
+        },
+        "delta": {
+          "du.added.false": 2,
+          "du.added.unresolved": 902,
+          "du.removed.false": 18297,
+          "du.removed.false.seen": 1336,
+          "du.removed.unresolved": 6,
+          "jumps.removed.false": 114,
+          "jumps.removed.false.seen": 27
+        },
+        "du": {
+          "after": {
+            "f1": 0.9271660277651701,
+            "fn": 182109,
+            "fp": 346,
+            "precision": 0.9997021501146206,
+            "recall": 0.8644439349660792,
+            "tp": 1161313
+          },
+          "after_fn": 182109,
+          "after_fp": 346,
+          "after_hits": 1649030,
+          "after_impossible_at_observed": 1923,
+          "after_missing": 289085,
+          "after_tp": 1161313,
+          "before": {
+            "f1": 0.9269943265836375,
+            "fn": 182109,
+            "fp": 810,
+            "precision": 0.9993029997685271,
+            "recall": 0.8644439349660792,
+            "tp": 1161313
+          },
+          "before_fn": 182109,
+          "before_fp": 810,
+          "before_hits": 1649030,
+          "before_impossible_at_observed": 3259,
+          "before_missing": 289085,
+          "before_tp": 1161313,
+          "exact_sites": 1332606,
+          "improved_units": 34,
+          "lost_positive": 0,
+          "new_positive": 0,
+          "positive": 1962781,
+          "sites": 1894360,
+          "worse_units": 0
+        },
+        "gaps": {
+          "after_invalid_literal": 45,
+          "after_unsupported": 2476364,
+          "before_invalid_literal": 92,
+          "before_unsupported": 2476935
+        },
+        "host.Contexts": {
+          "after": 1772474,
+          "before": 1778207,
+          "fewer": 121,
+          "more": 0
+        },
+        "host.DataFlowImprecision": {
+          "after": 515,
+          "before": 516,
+          "fewer": 1,
+          "more": 0
+        },
+        "host.MissingJumpTargetAnyCtx": {
+          "after": 99,
+          "before": 99,
+          "fewer": 0,
+          "more": 0
+        },
+        "host.PolymorphicTargetSameCtx": {
+          "after": 6,
+          "before": 36,
+          "fewer": 7,
+          "more": 0
+        },
+        "host.ReachableUnderContext": {
+          "after": 8444643,
+          "before": 8485976,
+          "fewer": 121,
+          "more": 0
+        },
+        "host.StmtMissingOperand": {
+          "after": 233,
+          "before": 233,
+          "fewer": 0,
+          "more": 0
+        },
+        "host.UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "host.choices": {
+          "after": 2537127,
+          "before": 2537166,
+          "fewer": 1,
+          "more": 0
+        },
+        "host.edges": {
+          "after": 9259906,
+          "before": 9308729,
+          "fewer": 230,
+          "more": 0
+        },
+        "host.inputs": {
+          "after": 43492578,
+          "before": 44821398,
+          "fewer": 1171,
+          "more": 0
+        },
+        "host.outputs": {
+          "after": 50461287,
+          "before": 51825413,
+          "fewer": 1171,
+          "more": 0
+        },
+        "host.paths": {
+          "after": 2905859,
+          "before": 2905902,
+          "fewer": 3,
+          "more": 0
+        },
+        "host.phi": {
+          "after": 229080,
+          "before": 230927,
+          "fewer": 518,
+          "more": 0
+        },
+        "host.pre_outputs": {
+          "after": 52620812,
+          "before": 52620812,
+          "fewer": 0,
+          "more": 0
+        },
+        "host.targets": {
+          "after": 7055166,
+          "before": 7091326,
+          "fewer": 230,
+          "more": 0
+        },
+        "jump_operand": {
+          "after": {
+            "f1": 0.8793357906751874,
+            "fn": 33178,
+            "fp": 16,
+            "precision": 0.9998677314286659,
+            "recall": 0.7847373611543652,
+            "tp": 120950
+          },
+          "after_fn": 33178,
+          "after_fp": 16,
+          "after_hits": 189830,
+          "after_impossible_at_observed": 202,
+          "after_missing": 45640,
+          "after_tp": 120950,
+          "before": {
+            "f1": 0.8792462980059755,
+            "fn": 33178,
+            "fp": 44,
+            "precision": 0.9996363456039142,
+            "recall": 0.7847373611543652,
+            "tp": 120950
+          },
+          "before_fn": 33178,
+          "before_fp": 44,
+          "before_hits": 189830,
+          "before_impossible_at_observed": 335,
+          "before_missing": 45640,
+          "before_tp": 120950,
+          "exact_sites": 152631,
+          "improved_units": 6,
+          "lost_positive": 0,
+          "new_positive": 0,
+          "positive": 236233,
+          "sites": 221405,
+          "worse_units": 0
+        },
+        "jumps": {
+          "after": {
+            "f1": 0.9704354242909178,
+            "fn": 6889,
+            "fp": 2,
+            "precision": 0.9999823162213302,
+            "recall": 0.9425844897278827,
+            "tp": 113096
+          },
+          "after_fn": 6889,
+          "after_fp": 2,
+          "after_hits": 178539,
+          "after_impossible_at_observed": 12,
+          "after_missing": 8923,
+          "after_tp": 113096,
+          "before": {
+            "f1": 0.9704354242909178,
+            "fn": 6889,
+            "fp": 2,
+            "precision": 0.9999823162213302,
+            "recall": 0.9425844897278827,
+            "tp": 113096
+          },
+          "before_fn": 6889,
+          "before_fp": 2,
+          "before_hits": 178539,
+          "before_impossible_at_observed": 39,
+          "before_missing": 8923,
+          "before_tp": 113096,
+          "exact_sites": 118438,
+          "improved_units": 0,
+          "lost_positive": 0,
+          "new_positive": 0,
+          "positive": 187462,
+          "sites": 173547,
+          "worse_units": 0
+        },
+        "nonpop": {
+          "after": {
+            "f1": 0.9718198007009275,
+            "fn": 67004,
+            "fp": 346,
+            "precision": 0.9997021501146206,
+            "recall": 0.9454505636574272,
+            "tp": 1161313
+          },
+          "after_fn": 67004,
+          "after_fp": 346,
+          "after_hits": 1649030,
+          "after_impossible_at_observed": 1923,
+          "after_missing": 95858,
+          "after_tp": 1161313,
+          "before": {
+            "f1": 0.9716311641371463,
+            "fn": 67004,
+            "fp": 810,
+            "precision": 0.9993029997685271,
+            "recall": 0.9454505636574272,
+            "tp": 1161313
+          },
+          "before_fn": 67004,
+          "before_fp": 810,
+          "before_hits": 1649030,
+          "before_impossible_at_observed": 3259,
+          "before_missing": 95858,
+          "before_tp": 1161313,
+          "exact_sites": 1219825,
+          "improved_units": 34,
+          "lost_positive": 0,
+          "new_positive": 0,
+          "positive": 1746702,
+          "sites": 1701133,
+          "worse_units": 0
+        },
+        "widths": {
+          "after": 115,
+          "before": 115,
+          "gain": 0,
+          "loss": 0,
+          "total": 174
+        }
+      },
+      "shape_count": 4864,
+      "shapes": {
+        "gain": 579,
+        "regression": 2,
+        "unresolved": 3
+      },
+      "status": {
+        "capped/capped": 7,
+        "ok/ok": 6792,
+        "timeout/capped": 9,
+        "timeout/ok": 11,
+        "timeout/timeout": 12
+      },
+      "verdicts": {
+        "gain": 693,
+        "regression": 2,
+        "unchanged": 6094,
+        "unresolved": 3
+      }
+    },
+    "shape_count": 4865,
+    "shapes": {
+      "gain": 580,
+      "regression": 2,
+      "unresolved": 3
+    },
+    "status": {
+      "capped/capped": 7,
+      "ok/ok": 6837,
+      "timeout/capped": 9,
+      "timeout/ok": 11,
+      "timeout/timeout": 12
+    },
+    "stock": "c2d00c815303b1ed9432efb88b7fb1b1566deba9ff3a82c3d8a0756703a63a33",
+    "verdicts": {
+      "gain": 738,
+      "regression": 2,
+      "unchanged": 6094,
+      "unresolved": 3
+    }
+  },
+  "opportunity": {
+    "family": {
+      "programs": 45,
+      "totals": {
+        "already_absent": [
+          5740,
+          45,
+          1
+        ],
+        "already_absent.condition": [
+          30,
+          15,
+          1
+        ],
+        "already_absent.exact": [
+          4813,
+          15,
+          1
+        ],
+        "already_absent.exact.jump": [
+          178,
+          15,
+          1
+        ],
+        "already_absent.exact.ordinary": [
+          4635,
+          15,
+          1
+        ],
+        "already_absent.jump": [
+          403,
+          15,
+          1
+        ],
+        "already_absent.ordinary": [
+          5307,
+          45,
+          1
+        ],
+        "disagrees_cfg": [
+          285,
+          15,
+          1
+        ],
+        "disagrees_cfg.exact": [
+          105,
+          15,
+          1
+        ],
+        "disagrees_cfg.exact.jump": [
+          105,
+          15,
+          1
+        ],
+        "disagrees_cfg.jump": [
+          285,
+          15,
+          1
+        ],
+        "dynamic": [
+          135,
+          15,
+          1
+        ],
+        "dynamic.jump": [
+          45,
+          15,
+          1
+        ],
+        "dynamic.ordinary": [
+          90,
+          15,
+          1
+        ],
+        "fn": [
+          4479,
+          45,
+          1
+        ],
+        "fn.condition": [
+          177,
+          45,
+          1
+        ],
+        "fn.empty": [
+          4329,
+          45,
+          1
+        ],
+        "fn.empty.condition": [
+          177,
+          45,
+          1
+        ],
+        "fn.empty.exact": [
+          2819,
+          45,
+          1
+        ],
+        "fn.empty.exact.condition": [
+          177,
+          45,
+          1
+        ],
+        "fn.empty.exact.jumpi_target": [
+          177,
+          45,
+          1
+        ],
+        "fn.empty.exact.pop": [
+          2465,
+          45,
+          1
+        ],
+        "fn.empty.jumpi_target": [
+          177,
+          45,
+          1
+        ],
+        "fn.empty.pop": [
+          3975,
+          45,
+          1
+        ],
+        "fn.exact": [
+          2834,
+          45,
+          1
+        ],
+        "fn.exact.condition": [
+          177,
+          45,
+          1
+        ],
+        "fn.exact.jump": [
+          15,
+          15,
+          1
+        ],
+        "fn.exact.jumpi_target": [
+          177,
+          45,
+          1
+        ],
+        "fn.exact.pop": [
+          2465,
+          45,
+          1
+        ],
+        "fn.jump": [
+          60,
+          15,
+          1
+        ],
+        "fn.jumpi_target": [
+          177,
+          45,
+          1
+        ],
+        "fn.ordinary": [
+          90,
+          15,
+          1
+        ],
+        "fn.pop": [
+          3975,
+          45,
+          1
+        ],
+        "fp": [
+          6372,
+          45,
+          1
+        ],
+        "fp.condition": [
+          45,
+          15,
+          1
+        ],
+        "fp.exact": [
+          5190,
+          15,
+          1
+        ],
+        "fp.exact.jump": [
+          180,
+          15,
+          1
+        ],
+        "fp.exact.ordinary": [
+          5010,
+          15,
+          1
+        ],
+        "fp.jump": [
+          450,
+          15,
+          1
+        ],
+        "fp.ordinary": [
+          5877,
+          45,
+          1
+        ],
+        "literal_origin": [
+          285,
+          15,
+          1
+        ],
+        "literal_origin.exact": [
+          105,
+          15,
+          1
+        ],
+        "literal_origin.exact.jump": [
+          105,
+          15,
+          1
+        ],
+        "literal_origin.jump": [
+          285,
+          15,
+          1
+        ],
+        "slot": [
+          497,
+          15,
+          1
+        ],
+        "slot.condition": [
+          15,
+          15,
+          1
+        ],
+        "slot.exact": [
+          377,
+          15,
+          1
+        ],
+        "slot.exact.jump": [
+          2,
+          1,
+          1
+        ],
+        "slot.exact.ordinary": [
+          375,
+          15,
+          1
+        ],
+        "slot.jump": [
+          2,
+          1,
+          1
+        ],
+        "slot.ordinary": [
+          480,
+          15,
+          1
+        ]
+      }
+    },
+    "largest_shape": "7a143e1009385f167d038c09ab281138898d7a7cd7d52d707f46d68c8cbe17d6",
+    "others": {
+      "programs": 5212,
+      "totals": {
+        "already_absent": [
+          1223,
+          136,
+          120
+        ],
+        "already_absent.condition": [
+          36,
+          13,
+          13
+        ],
+        "already_absent.exact": [
+          386,
+          32,
+          31
+        ],
+        "already_absent.exact.condition": [
+          1,
+          1,
+          1
+        ],
+        "already_absent.exact.jump": [
+          43,
+          12,
+          12
+        ],
+        "already_absent.exact.ordinary": [
+          342,
+          30,
+          29
+        ],
+        "already_absent.jump": [
+          202,
+          62,
+          52
+        ],
+        "already_absent.ordinary": [
+          985,
+          100,
+          93
+        ],
+        "conditional": [
+          265,
+          112,
+          107
+        ],
+        "conditional.condition": [
+          44,
+          34,
+          31
+        ],
+        "conditional.exact": [
+          46,
+          20,
+          20
+        ],
+        "conditional.exact.condition": [
+          1,
+          1,
+          1
+        ],
+        "conditional.exact.ordinary": [
+          45,
+          20,
+          20
+        ],
+        "conditional.jump": [
+          18,
+          14,
+          14
+        ],
+        "conditional.ordinary": [
+          203,
+          94,
+          90
+        ],
+        "disagrees_cfg": [
+          88,
+          20,
+          19
+        ],
+        "disagrees_cfg.exact": [
+          11,
+          5,
+          5
+        ],
+        "disagrees_cfg.exact.jump": [
+          11,
+          5,
+          5
+        ],
+        "disagrees_cfg.jump": [
+          88,
+          20,
+          19
+        ],
+        "dynamic": [
+          415,
+          52,
+          52
+        ],
+        "dynamic.condition": [
+          30,
+          8,
+          8
+        ],
+        "dynamic.exact": [
+          96,
+          18,
+          18
+        ],
+        "dynamic.exact.condition": [
+          3,
+          2,
+          2
+        ],
+        "dynamic.exact.ordinary": [
+          93,
+          18,
+          18
+        ],
+        "dynamic.jump": [
+          24,
+          12,
+          12
+        ],
+        "dynamic.ordinary": [
+          361,
+          49,
+          49
+        ],
+        "fn": [
+          219810,
+          5060,
+          3467
+        ],
+        "fn.condition": [
+          31555,
+          5027,
+          3434
+        ],
+        "fn.empty": [
+          219791,
+          5060,
+          3467
+        ],
+        "fn.empty.condition": [
+          31554,
+          5027,
+          3434
+        ],
+        "fn.empty.exact": [
+          167144,
+          5059,
+          3466
+        ],
+        "fn.empty.exact.condition": [
+          31549,
+          5027,
+          3434
+        ],
+        "fn.empty.exact.jump": [
+          118,
+          87,
+          84
+        ],
+        "fn.empty.exact.jumpi_target": [
+          31548,
+          5027,
+          3434
+        ],
+        "fn.empty.exact.ordinary": [
+          621,
+          118,
+          112
+        ],
+        "fn.empty.exact.pop": [
+          103308,
+          4984,
+          3399
+        ],
+        "fn.empty.jump": [
+          462,
+          179,
+          175
+        ],
+        "fn.empty.jumpi_target": [
+          31548,
+          5027,
+          3434
+        ],
+        "fn.empty.ordinary": [
+          1100,
+          184,
+          173
+        ],
+        "fn.empty.pop": [
+          155127,
+          4987,
+          3402
+        ],
+        "fn.exact": [
+          167150,
+          5059,
+          3466
+        ],
+        "fn.exact.condition": [
+          31549,
+          5027,
+          3434
+        ],
+        "fn.exact.jump": [
+          122,
+          90,
+          87
+        ],
+        "fn.exact.jumpi_target": [
+          31548,
+          5027,
+          3434
+        ],
+        "fn.exact.ordinary": [
+          623,
+          120,
+          114
+        ],
+        "fn.exact.pop": [
+          103308,
+          4984,
+          3399
+        ],
+        "fn.jump": [
+          470,
+          182,
+          178
+        ],
+        "fn.jumpi_target": [
+          31548,
+          5027,
+          3434
+        ],
+        "fn.ordinary": [
+          1110,
+          185,
+          174
+        ],
+        "fn.pop": [
+          155127,
+          4987,
+          3402
+        ],
+        "fp": [
+          2569,
+          305,
+          264
+        ],
+        "fp.condition": [
+          180,
+          63,
+          60
+        ],
+        "fp.exact": [
+          621,
+          62,
+          61
+        ],
+        "fp.exact.condition": [
+          6,
+          5,
+          5
+        ],
+        "fp.exact.jump": [
+          43,
+          12,
+          12
+        ],
+        "fp.exact.ordinary": [
+          572,
+          60,
+          59
+        ],
+        "fp.jump": [
+          307,
+          79,
+          69
+        ],
+        "fp.ordinary": [
+          2082,
+          261,
+          229
+        ],
+        "literal_origin": [
+          161,
+          73,
+          63
+        ],
+        "literal_origin.exact": [
+          13,
+          7,
+          7
+        ],
+        "literal_origin.exact.jump": [
+          13,
+          7,
+          7
+        ],
+        "literal_origin.jump": [
+          161,
+          73,
+          63
+        ],
+        "slot": [
+          666,
+          99,
+          78
+        ],
+        "slot.condition": [
+          70,
+          22,
+          22
+        ],
+        "slot.exact": [
+          93,
+          11,
+          11
+        ],
+        "slot.exact.condition": [
+          1,
+          1,
+          1
+        ],
+        "slot.exact.ordinary": [
+          92,
+          11,
+          11
+        ],
+        "slot.jump": [
+          63,
+          11,
+          11
+        ],
+        "slot.ordinary": [
+          533,
+          97,
+          76
+        ]
+      }
+    },
+    "programs": 5257,
+    "sensitivity": {
+      "all.conditional+dynamic+slot+height": [
+        1978,
+        232,
+        192
+      ],
+      "all.dynamic+slot+height": [
+        1713,
+        141,
+        106
+      ],
+      "all.exact.conditional+dynamic+slot+height": [
+        612,
+        55,
+        41
+      ],
+      "all.exact.dynamic+slot+height": [
+        566,
+        38,
+        24
+      ],
+      "all.exact.slot+height": [
+        470,
+        26,
+        12
+      ],
+      "all.slot+height": [
+        1163,
+        114,
+        79
+      ],
+      "outside_family.conditional+dynamic+slot+height": [
+        1346,
+        217,
+        191
+      ],
+      "outside_family.dynamic+slot+height": [
+        1081,
+        126,
+        105
+      ],
+      "outside_family.exact.conditional+dynamic+slot+height": [
+        235,
+        40,
+        40
+      ],
+      "outside_family.exact.dynamic+slot+height": [
+        189,
+        23,
+        23
+      ],
+      "outside_family.exact.slot+height": [
+        93,
+        11,
+        11
+      ],
+      "outside_family.slot+height": [
+        666,
+        99,
+        78
+      ]
+    },
+    "totals": {
+      "already_absent": [
+        6963,
+        181,
+        121
+      ],
+      "already_absent.condition": [
+        66,
+        28,
+        14
+      ],
+      "already_absent.exact": [
+        5199,
+        47,
+        32
+      ],
+      "already_absent.exact.condition": [
+        1,
+        1,
+        1
+      ],
+      "already_absent.exact.jump": [
+        221,
+        27,
+        13
+      ],
+      "already_absent.exact.ordinary": [
+        4977,
+        45,
+        30
+      ],
+      "already_absent.jump": [
+        605,
+        77,
+        53
+      ],
+      "already_absent.ordinary": [
+        6292,
+        145,
+        94
+      ],
+      "conditional": [
+        265,
+        112,
+        107
+      ],
+      "conditional.condition": [
+        44,
+        34,
+        31
+      ],
+      "conditional.exact": [
+        46,
+        20,
+        20
+      ],
+      "conditional.exact.condition": [
+        1,
+        1,
+        1
+      ],
+      "conditional.exact.ordinary": [
+        45,
+        20,
+        20
+      ],
+      "conditional.jump": [
+        18,
+        14,
+        14
+      ],
+      "conditional.ordinary": [
+        203,
+        94,
+        90
+      ],
+      "disagrees_cfg": [
+        373,
+        35,
+        20
+      ],
+      "disagrees_cfg.exact": [
+        116,
+        20,
+        6
+      ],
+      "disagrees_cfg.exact.jump": [
+        116,
+        20,
+        6
+      ],
+      "disagrees_cfg.jump": [
+        373,
+        35,
+        20
+      ],
+      "dynamic": [
+        550,
+        67,
+        53
+      ],
+      "dynamic.condition": [
+        30,
+        8,
+        8
+      ],
+      "dynamic.exact": [
+        96,
+        18,
+        18
+      ],
+      "dynamic.exact.condition": [
+        3,
+        2,
+        2
+      ],
+      "dynamic.exact.ordinary": [
+        93,
+        18,
+        18
+      ],
+      "dynamic.jump": [
+        69,
+        27,
+        13
+      ],
+      "dynamic.ordinary": [
+        451,
+        64,
+        50
+      ],
+      "fn": [
+        224289,
+        5105,
+        3468
+      ],
+      "fn.condition": [
+        31732,
+        5072,
+        3435
+      ],
+      "fn.empty": [
+        224120,
+        5105,
+        3468
+      ],
+      "fn.empty.condition": [
+        31731,
+        5072,
+        3435
+      ],
+      "fn.empty.exact": [
+        169963,
+        5104,
+        3467
+      ],
+      "fn.empty.exact.condition": [
+        31726,
+        5072,
+        3435
+      ],
+      "fn.empty.exact.jump": [
+        118,
+        87,
+        84
+      ],
+      "fn.empty.exact.jumpi_target": [
+        31725,
+        5072,
+        3435
+      ],
+      "fn.empty.exact.ordinary": [
+        621,
+        118,
+        112
+      ],
+      "fn.empty.exact.pop": [
+        105773,
+        5029,
+        3400
+      ],
+      "fn.empty.jump": [
+        462,
+        179,
+        175
+      ],
+      "fn.empty.jumpi_target": [
+        31725,
+        5072,
+        3435
+      ],
+      "fn.empty.ordinary": [
+        1100,
+        184,
+        173
+      ],
+      "fn.empty.pop": [
+        159102,
+        5032,
+        3403
+      ],
+      "fn.exact": [
+        169984,
+        5104,
+        3467
+      ],
+      "fn.exact.condition": [
+        31726,
+        5072,
+        3435
+      ],
+      "fn.exact.jump": [
+        137,
+        105,
+        88
+      ],
+      "fn.exact.jumpi_target": [
+        31725,
+        5072,
+        3435
+      ],
+      "fn.exact.ordinary": [
+        623,
+        120,
+        114
+      ],
+      "fn.exact.pop": [
+        105773,
+        5029,
+        3400
+      ],
+      "fn.jump": [
+        530,
+        197,
+        179
+      ],
+      "fn.jumpi_target": [
+        31725,
+        5072,
+        3435
+      ],
+      "fn.ordinary": [
+        1200,
+        200,
+        175
+      ],
+      "fn.pop": [
+        159102,
+        5032,
+        3403
+      ],
+      "fp": [
+        8941,
+        350,
+        265
+      ],
+      "fp.condition": [
+        225,
+        78,
+        61
+      ],
+      "fp.exact": [
+        5811,
+        77,
+        62
+      ],
+      "fp.exact.condition": [
+        6,
+        5,
+        5
+      ],
+      "fp.exact.jump": [
+        223,
+        27,
+        13
+      ],
+      "fp.exact.ordinary": [
+        5582,
+        75,
+        60
+      ],
+      "fp.jump": [
+        757,
+        94,
+        70
+      ],
+      "fp.ordinary": [
+        7959,
+        306,
+        230
+      ],
+      "literal_origin": [
+        446,
+        88,
+        64
+      ],
+      "literal_origin.exact": [
+        118,
+        22,
+        8
+      ],
+      "literal_origin.exact.jump": [
+        118,
+        22,
+        8
+      ],
+      "literal_origin.jump": [
+        446,
+        88,
+        64
+      ],
+      "slot": [
+        1163,
+        114,
+        79
+      ],
+      "slot.condition": [
+        85,
+        37,
+        23
+      ],
+      "slot.exact": [
+        470,
+        26,
+        12
+      ],
+      "slot.exact.condition": [
+        1,
+        1,
+        1
+      ],
+      "slot.exact.jump": [
+        2,
+        1,
+        1
+      ],
+      "slot.exact.ordinary": [
+        467,
+        26,
+        12
+      ],
+      "slot.jump": [
+        65,
+        12,
+        12
+      ],
+      "slot.ordinary": [
+        1013,
+        112,
+        77
+      ]
+    }
+  },
+  "paired_closure": {
+    "engine": "7b651267a2dc88cbc375acf183b21ff7937f0a825f25dd0ba1ca0decfc4f33b2",
+    "summary": {
+      "common": 5420,
+      "none": {
+        "all_ns": 121839093950,
+        "common_totals": {
+          "attempts": 0,
+          "joins": 0,
+          "ns": 29559297200,
+          "states": 17101262,
+          "work": 1244667436
+        },
+        "enabled": 2255,
+        "fewer_states": 0,
+        "gm": 1.0,
+        "merged": 0,
+        "more_states": 0,
+        "outcomes": {
+          "closed": 5488,
+          "height": 7,
+          "states": 260,
+          "unresolved": 1117,
+          "work": 4
+        },
+        "positive_pairs": 5420,
+        "vs_none": {
+          "closed/closed": 5488,
+          "height/height": 7,
+          "states/states": 260,
+          "unresolved/unresolved": 1117,
+          "work/work": 4
+        }
+      },
+      "one": {
+        "all_ns": 119710600209,
+        "common_totals": {
+          "attempts": 3659294,
+          "joins": 157066,
+          "ns": 27074098400,
+          "states": 14773036,
+          "work": 1316906367
+        },
+        "enabled": 2303,
+        "fewer_states": 3550,
+        "gm": 0.9804418224721488,
+        "merged": 5167,
+        "more_states": 229,
+        "outcomes": {
+          "closed": 5536,
+          "height": 7,
+          "states": 214,
+          "unresolved": 1115,
+          "work": 4
+        },
+        "positive_pairs": 5420,
+        "vs_none": {
+          "closed/closed": 5486,
+          "closed/states": 2,
+          "height/height": 7,
+          "states/closed": 50,
+          "states/states": 210,
+          "unresolved/states": 2,
+          "unresolved/unresolved": 1115,
+          "work/work": 4
+        }
+      },
+      "scan": {
+        "all_ns": 100765337609,
+        "common_totals": {
+          "attempts": 14637666,
+          "joins": 472576,
+          "ns": 27908570928,
+          "states": 13711001,
+          "work": 2086215873
+        },
+        "enabled": 2238,
+        "fewer_states": 3641,
+        "gm": 0.9842198250139134,
+        "merged": 5173,
+        "more_states": 233,
+        "outcomes": {
+          "closed": 5471,
+          "height": 7,
+          "states": 9,
+          "unresolved": 1113,
+          "work": 276
+        },
+        "positive_pairs": 5420,
+        "vs_none": {
+          "closed/closed": 5420,
+          "closed/work": 68,
+          "height/height": 7,
+          "states/closed": 51,
+          "states/states": 9,
+          "states/work": 200,
+          "unresolved/unresolved": 1113,
+          "unresolved/work": 4,
+          "work/work": 4
+        }
+      },
+      "trials": 6876,
+      "verified": 5259
+    }
+  },
+  "restored_all": {
+    "facts": {
+      "removed_false": 1044
+    },
+    "issues": [],
+    "programs": 141,
+    "truth": {
+      "du": {
+        "after": {
+          "f1": 0.8988058674660311,
+          "fn": 11198,
+          "fp": 5276,
+          "hit": 84222,
+          "impossible": 7917,
+          "precision": 0.9327358262044698,
+          "recall": 0.8672577911070544,
+          "total": 102067,
+          "tp": 73161
+        },
+        "before": {
+          "f1": 0.8966413177358769,
+          "fn": 11198,
+          "fp": 5669,
+          "hit": 84222,
+          "impossible": 8375,
+          "precision": 0.9280857541545097,
+          "recall": 0.8672577911070544,
+          "total": 102067,
+          "tp": 73161
+        }
+      },
+      "jumps": {
+        "after": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "impossible": 2,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "total": 11491,
+          "tp": 8705
+        },
+        "before": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "impossible": 14,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "total": 11491,
+          "tp": 8705
+        }
+      }
+    },
+    "verdict": {
+      "equal": 11,
+      "other_change": 68,
+      "precision_gain": 62
+    }
+  },
+  "restored_opaque": {
+    "facts": {
+      "removed_false": 6733
+    },
+    "issues": [],
+    "programs": 141,
+    "truth": {
+      "du": {
+        "after": {
+          "f1": 0.916408319711403,
+          "fn": 11198,
+          "fp": 2149,
+          "hit": 84222,
+          "impossible": 4508,
+          "precision": 0.9714646129332094,
+          "recall": 0.8672577911070544,
+          "total": 102067,
+          "tp": 73161
+        },
+        "before": {
+          "f1": 0.8966413177358769,
+          "fn": 11198,
+          "fp": 5669,
+          "hit": 84222,
+          "impossible": 8375,
+          "precision": 0.9280857541545097,
+          "recall": 0.8672577911070544,
+          "total": 102067,
+          "tp": 73161
+        }
+      },
+      "jumps": {
+        "after": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "impossible": 2,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "total": 11491,
+          "tp": 8705
+        },
+        "before": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "impossible": 14,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "total": 11491,
+          "tp": 8705
+        }
+      }
+    },
+    "verdict": {
+      "equal": 9,
+      "other_change": 63,
+      "precision_gain": 69
+    }
+  },
+  "restored_use": {
+    "facts": {
+      "removed_false": 9192
+    },
+    "issues": [],
+    "programs": 141,
+    "truth": {
+      "du": {
+        "after": {
+          "f1": 0.9165231226002042,
+          "fn": 11198,
+          "fp": 2129,
+          "hit": 84222,
+          "impossible": 3594,
+          "precision": 0.9717226723336433,
+          "recall": 0.8672577911070544,
+          "total": 102067,
+          "tp": 73161
+        },
+        "before": {
+          "f1": 0.8966413177358769,
+          "fn": 11198,
+          "fp": 5669,
+          "hit": 84222,
+          "impossible": 8375,
+          "precision": 0.9280857541545097,
+          "recall": 0.8672577911070544,
+          "total": 102067,
+          "tp": 73161
+        }
+      },
+      "jumps": {
+        "after": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "impossible": 2,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "total": 11491,
+          "tp": 8705
+        },
+        "before": {
+          "f1": 0.9865140525838622,
+          "fn": 238,
+          "fp": 0,
+          "hit": 11253,
+          "impossible": 14,
+          "precision": 1.0,
+          "recall": 0.9733870065973387,
+          "total": 11491,
+          "tp": 8705
+        }
+      }
+    },
+    "verdict": {
+      "equal": 9,
+      "other_change": 59,
+      "precision_gain": 73
+    }
+  },
+  "transfer": {
+    "candidate_tuples": 5357848,
+    "conditional": 22921,
+    "dynamic": 2344,
+    "height_rows": 4029730,
+    "possible_tuples": 2164850,
+    "wrong_without_height": 12857,
+    "wrong_without_slot": 1094924
+  }
+}

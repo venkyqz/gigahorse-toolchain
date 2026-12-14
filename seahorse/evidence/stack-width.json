@@ -1,0 +1,244 @@
+[
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 1,
+    "fused": {
+      "BeforeLocalStackContents": 4,
+      "LocalStackContents": 4,
+      "SHAction": 4,
+      "SHIn": 4,
+      "SHReadSpan": 3,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 1,
+    "nops": 4,
+    "off": {
+      "BeforeLocalStackContents": 10,
+      "LocalStackContents": 10,
+      "StatementPopDelta": 4,
+      "StatementStackDelta": 4
+    },
+    "sha256": "6407d9762eac99133d0d1618d630539f4a41515bc3266c69a260270000461e31"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 2,
+    "fused": {
+      "BeforeLocalStackContents": 6,
+      "LocalStackContents": 6,
+      "SHAction": 7,
+      "SHIn": 7,
+      "SHReadSpan": 5,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 2,
+    "nops": 7,
+    "off": {
+      "BeforeLocalStackContents": 21,
+      "LocalStackContents": 21,
+      "StatementPopDelta": 7,
+      "StatementStackDelta": 7
+    },
+    "sha256": "255c268c7c10a9753f12706f6020cbd991895501e645ae4e5b52b40d1794a4b2"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 4,
+    "fused": {
+      "BeforeLocalStackContents": 10,
+      "LocalStackContents": 10,
+      "SHAction": 13,
+      "SHIn": 13,
+      "SHReadSpan": 9,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 4,
+    "nops": 13,
+    "off": {
+      "BeforeLocalStackContents": 52,
+      "LocalStackContents": 52,
+      "StatementPopDelta": 13,
+      "StatementStackDelta": 13
+    },
+    "sha256": "9d8deece91d39f7f3a9e18ef8b3b36b280d00541d3adfd997c9ae97de90461f4"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 8,
+    "fused": {
+      "BeforeLocalStackContents": 18,
+      "LocalStackContents": 18,
+      "SHAction": 25,
+      "SHIn": 25,
+      "SHReadSpan": 17,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 8,
+    "nops": 25,
+    "off": {
+      "BeforeLocalStackContents": 150,
+      "LocalStackContents": 150,
+      "StatementPopDelta": 25,
+      "StatementStackDelta": 25
+    },
+    "sha256": "5cf5fe3132042a691a8f4c8667d1972b326ac05c0fb2f300e053e29803bfe202"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 16,
+    "fused": {
+      "BeforeLocalStackContents": 34,
+      "LocalStackContents": 34,
+      "SHAction": 49,
+      "SHIn": 49,
+      "SHReadSpan": 33,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 16,
+    "nops": 49,
+    "off": {
+      "BeforeLocalStackContents": 490,
+      "LocalStackContents": 490,
+      "StatementPopDelta": 49,
+      "StatementStackDelta": 49
+    },
+    "sha256": "1a524f5d0b28c909f5613a00d2802399fa26783d33e909974bcba9c8ef176bc3"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 32,
+    "fused": {
+      "BeforeLocalStackContents": 66,
+      "LocalStackContents": 66,
+      "SHAction": 97,
+      "SHIn": 97,
+      "SHReadSpan": 65,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 32,
+    "nops": 97,
+    "off": {
+      "BeforeLocalStackContents": 1746,
+      "LocalStackContents": 1746,
+      "StatementPopDelta": 97,
+      "StatementStackDelta": 97
+    },
+    "sha256": "797f7399e4c6f674f25258fc5c2f0bf89b7862fd292876b63255d6e91b6a9299"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 64,
+    "fused": {
+      "BeforeLocalStackContents": 130,
+      "LocalStackContents": 130,
+      "SHAction": 193,
+      "SHIn": 193,
+      "SHReadSpan": 129,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 64,
+    "nops": 193,
+    "off": {
+      "BeforeLocalStackContents": 6562,
+      "LocalStackContents": 6562,
+      "StatementPopDelta": 193,
+      "StatementStackDelta": 193
+    },
+    "sha256": "d6ffa835f1f435f281d7b0511fd65f127ebac8e8b9134d321984ccd8d83928f7"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 128,
+    "fused": {
+      "BeforeLocalStackContents": 258,
+      "LocalStackContents": 258,
+      "SHAction": 385,
+      "SHIn": 385,
+      "SHReadSpan": 257,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 128,
+    "nops": 385,
+    "off": {
+      "BeforeLocalStackContents": 25410,
+      "LocalStackContents": 25410,
+      "StatementPopDelta": 385,
+      "StatementStackDelta": 385
+    },
+    "sha256": "ef855e7c72a99513938998155f00a300ce02904dcfd01648414fa854ca474a2d"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 256,
+    "fused": {
+      "BeforeLocalStackContents": 514,
+      "LocalStackContents": 514,
+      "SHAction": 769,
+      "SHIn": 769,
+      "SHReadSpan": 513,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 256,
+    "nops": 769,
+    "off": {
+      "BeforeLocalStackContents": 99970,
+      "LocalStackContents": 99970,
+      "StatementPopDelta": 769,
+      "StatementStackDelta": 769
+    },
+    "sha256": "8dc793334bf4ebc146f4c01141905b4e6d8dcb5fab9725bdf2e3918f3afe7658"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 512,
+    "fused": {
+      "BeforeLocalStackContents": 1026,
+      "LocalStackContents": 1026,
+      "SHAction": 1537,
+      "SHIn": 1537,
+      "SHReadSpan": 1025,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 512,
+    "nops": 1537,
+    "off": {
+      "BeforeLocalStackContents": 396546,
+      "LocalStackContents": 396546,
+      "StatementPopDelta": 1537,
+      "StatementStackDelta": 1537
+    },
+    "sha256": "c868a203cdbfb4d993b61345149389c18c6752a2986c8f9ce650161cc6cbd195"
+  },
+  {
+    "BlockOutLocalStackContents": 71,
+    "Statement_Uses_Local": 1024,
+    "fused": {
+      "BeforeLocalStackContents": 2050,
+      "LocalStackContents": 2050,
+      "SHAction": 3073,
+      "SHIn": 3073,
+      "SHReadSpan": 2049,
+      "SHResult": 1,
+      "SHTail": 1
+    },
+    "n": 1024,
+    "nops": 3073,
+    "off": {
+      "BeforeLocalStackContents": 1579522,
+      "LocalStackContents": 1579522,
+      "StatementPopDelta": 3073,
+      "StatementStackDelta": 3073
+    },
+    "sha256": "015a93556e58324c8823fa8843138beac47d9f7b64d8042c05d002eed2f1c6ec"
+  }
+]
