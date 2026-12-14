@@ -1,0 +1,13 @@
+  // Local stack indices translate a semantic port into a block input.
+  .decl OriginCandidate(b:IRBlock,j:StackIndex,v:Variable)
+  OriginCandidate(b,as(j,StackIndex),v) :-
+    ExitSlot(f,b,s,0,i), IRBeforeLocalStackContents(s,0,j),
+    CheckIsStackIndex(j), FunctionArgument(f,i,v).
+  OriginCandidate(b,as(j,StackIndex),v) :-
+    ExitSlot(f,b,_,p,i), p > 0, IRBlockOutLocalStackContents(b,p-1,j),
+    CheckIsStackIndex(j), FunctionArgument(f,i,v).
+  .decl AmbiguousOrigin(b:IRBlock,j:StackIndex)
+  AmbiguousOrigin(b,j) :- OriginCandidate(b,j,v), OriginCandidate(b,j,w), v != w.
+  .decl EntryOrigin(b:IRBlock,j:StackIndex,v:Variable)
+  EntryOrigin(b,j,v) :- OriginCandidate(b,j,v), !AmbiguousOrigin(b,j).
+  FunctionalBlockInputContents(b,j,v) :- EntryOrigin(b,j,v).

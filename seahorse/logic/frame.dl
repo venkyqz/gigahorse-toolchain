@@ -1,0 +1,21 @@
+// The pre-global interpreter derives conditional effects at literal entries.
+// Activate only when every recovered return reaches an attested raw jump.
+.decl FrameExit(f:Block,s:Statement,a:StackIndex,r:StackIndex)
+.input FrameExit
+.decl CoveredExit(ir:IRFunction,ret:IRBlock,a:StackIndex,r:StackIndex)
+CoveredExit(ir,ret,a,r) :-
+  FrameExit(f,s,a,r), Function_IRFunction(f,ir), IRFunction_Return(ir,ret),
+  Block_IRBlock(b,f,ret), postTrans.BasicBlock_Tail(b,last),
+  PreTransStatement_OriginalStatement(last,s), factReader.Statement_Opcode(s,"JUMP"),
+  CheckIsNumArgs(a), CheckIsNumRets(r).
+.decl Disputed(ir:IRFunction)
+Disputed(ir) :- IRFunction_Return(ir,b), !CoveredExit(ir,b,_,_).
+Disputed(ir) :- CoveredExit(ir,_,a,_), CoveredExit(ir,_,b,_), a != b.
+Disputed(ir) :- CoveredExit(ir,_,_,a), CoveredExit(ir,_,_,b), a != b.
+.decl ProvenFrame(ir:IRFunction,a:StackIndex,r:StackIndex)
+ProvenFrame(ir,a,r) :- CoveredExit(ir,_,a,r), !Disputed(ir), ir != "0x0",
+  IRFunctionCallReturn(_,ir,_).
+.output ProvenFrame
+// Propagate certified widths through the same recursive call effects.
+PossibleCombinedNumberOfFunctionReturnsAndArguments(ir,ret,a,r) :-
+  ProvenFrame(ir,a,r), IRFunction_Return(ir,ret).

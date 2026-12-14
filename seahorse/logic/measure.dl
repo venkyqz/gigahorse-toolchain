@@ -1,0 +1,28 @@
+// Read-only projections, identical in all main comparisons.
+.decl BenchSize(k:symbol, n:number)
+.output BenchSize
+BenchSize("inputs", n) :- n = count : global.BlockInputContents(_,_,_,_).
+BenchSize("outputs", n) :- n = count : global.BlockOutputContents(_,_,_,_).
+BenchSize("pre_outputs", n) :- n = count : incompleteGlobal.BlockOutputContents(_,_,_,_).
+BenchSize("edges", n) :- n = count : global.BlockEdge(_,_,_,_).
+BenchSize("targets", n) :- n = count : global.BlockJumpValidTarget(_,_,_,_).
+BenchSize("paths", n) :- n = count : PossibleFunctionalBlockPopAndStackDelta(_,_,_,_,_).
+BenchSize("choices", n) :- n = count : PossibleCombinedNumberOfFunctionReturnsAndArguments(_,_,_,_).
+.decl BenchJump(tail:Statement, dest:Block)
+.output BenchJump
+BenchJump(s,d) :-
+   global.BlockJumpValidTarget(_,b,_,t), postTrans.BasicBlock_Tail(b,last),
+   PreTransStatement_OriginalStatement(last,s), factReader.Statement_Opcode(s,op),
+   (op="JUMP";op="JUMPI"), blockCloner.Block_OriginalBlock(t,d).
+// Observations of the original relations only.
+.output IRStatement_Opcode
+.output IRBasicBlock_Tail
+.output PHILocation
+.output NumberOfFunctionArguments
+.output NumberOfFunctionReturnArguments
+.output RecordedCycleEntry
+.output IRInFunction
+.output IRBlockEdge
+.decl ExitPair(f:IRFunction,b:IRBlock,a:StackIndex,r:StackIndex)
+ExitPair(f,b,a,r) :- PossibleCombinedNumberOfFunctionReturnsAndArguments(f,b,a,r), IRFunction_Return(f,b).
+.output ExitPair

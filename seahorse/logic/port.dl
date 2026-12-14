@@ -1,0 +1,14 @@
+// These are substitutions for incoming words in the transfer of a closed
+// fragment. Port 0 is the consumed destination, port n+1 is result n.
+.decl ExitOrigin(f:Block,pc:Statement,port:StackIndex,arg:StackIndex)
+.input ExitOrigin
+.decl ExitSlot(f:IRFunction,b:IRBlock,stmt:IRStatement,port:StackIndex,arg:StackIndex)
+ExitSlot(f,b,s,p,i) :-
+  ExitOrigin(entry,pc,p,i), FrameExit(entry,pc,a,r),
+  Function_IRFunction(entry,f), ProvenFrame(f,a,r),
+  NumberOfFunctionArguments(f,a), NumberOfFunctionReturnArguments(f,r),
+  IRFunction_Return(f,b), Block_IRBlock(old,entry,b),
+  postTrans.BasicBlock_Tail(old,t), PreTransStatement_OriginalStatement(t,pc),
+  IRBasicBlock_Tail(b,s), IRStatement_Opcode(s,"RETURNPRIVATE"),
+  !IRFunctionCall(b,_), !IRFunctionEntry(b),
+  i >= 0, i < a, p >= 0, p <= r.

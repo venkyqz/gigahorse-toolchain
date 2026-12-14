@@ -1,0 +1,6 @@
+/build/
+__pycache__/
+
+# Hand-written analyzers, not generated Souffle files.
+!src/origin.cpp
+!src/reentry.cpp
