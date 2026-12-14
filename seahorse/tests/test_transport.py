@@ -60,6 +60,22 @@ class TestTransport(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 install(dest)
 
+    def test_monitor_does_not_change_baseline(self):
+        with tempfile.TemporaryDirectory() as t:
+            temp = Path(t)
+            install(temp / "base", baseline=True, measure=True)
+            self.assertEqual(
+                (HERE.parent / "logic/functions.dl").read_bytes(),
+                (temp / "base/logic/functions.dl").read_bytes(),
+            )
+            with self.assertRaises(ValueError):
+                install(temp / "mixed", baseline=True, support=True)
+            install(temp / "experiment", support=True)
+            self.assertIn(
+                "!IncompatibleEntry(next,index,variable)",
+                (temp / "experiment/logic/functions.dl").read_text(),
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

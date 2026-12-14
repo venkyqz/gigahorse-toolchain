@@ -1,0 +1,2435 @@
+{
+  "comparisons": [
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x12, nil]]",
+            {
+              "1": [
+                "0x15"
+              ]
+            },
+            [
+              [
+                "0x1d",
+                "0x21"
+              ]
+            ],
+            [
+              "0x20",
+              "0x21"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x1d",
+                "0x21"
+              ]
+            ],
+            [
+              "0x20",
+              "0x21"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": true,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "opposite",
+      "flags": [
+        13,
+        23
+      ],
+      "flipped": "600035600116601257600860236001601c565b600960276000601c565b602157565b565b1550005b155000",
+      "flipped_cfg": [
+        [
+          8,
+          18
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          32,
+          39
+        ],
+        [
+          34,
+          35
+        ]
+      ],
+      "flipped_hash": "12b32be246fd6a88568d473981389b41e7df3a50103af861eb3a4d1dc0d39fa2",
+      "hops": 0,
+      "invert": false,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        }
+      },
+      "original_cfg": [
+        [
+          8,
+          18
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          34,
+          39
+        ]
+      ],
+      "original_hash": "12b32be246fd6a88568d473981389b41e7df3a50103af861eb3a4d1dc0d39fa2",
+      "program": "600035600116601257600860236000601c565b600960276001601c565b602157565b565b1550005b155000",
+      "sha256": "71a4a241a7f0401babd822d1cd3bcb1d08f6727e1101e6258d26ef41dfd2d023"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x12, nil]]",
+            {
+              "1": [
+                "0x15"
+              ]
+            },
+            [
+              [
+                "0x1e",
+                "0x22"
+              ]
+            ],
+            [
+              "0x21",
+              "0x22"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x1e",
+                "0x22"
+              ]
+            ],
+            [
+              "0x21",
+              "0x22"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": true,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "opposite",
+      "flags": [
+        13,
+        23
+      ],
+      "flipped": "600035600116601257600860246001601c565b600960286000601c565b15602257565b565b1550005b155000",
+      "flipped_hash": "c6011dc786b07411948b54794a5260ba3f0218cb3c8dd321973ebb33902efe4d",
+      "hops": 0,
+      "invert": true,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 2,
+          "tp": 6
+        }
+      },
+      "original_hash": "c6011dc786b07411948b54794a5260ba3f0218cb3c8dd321973ebb33902efe4d",
+      "program": "600035600116601257600860246000601c565b600960286001601c565b15602257565b565b1550005b155000",
+      "sha256": "ac7f290aecab8ed23d2a954bca3a4447eddbc39a54322d2382f91b935d0f1aeb"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x16, nil]]",
+            {
+              "1": [
+                "0x19"
+              ]
+            },
+            [
+              [
+                "0x25",
+                "0x29"
+              ]
+            ],
+            [
+              "0x28",
+              "0x29"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x25",
+                "0x29"
+              ]
+            ],
+            [
+              "0x28",
+              "0x29"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": true,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "opposite",
+      "flags": [
+        17,
+        31
+      ],
+      "flipped": "6000356001166016576008602b6010565b60016024565b6009602f601e565b60006024565b602957565b565b1550005b155000",
+      "flipped_hash": "87a090d81614fd43ec2b4975e120c380680f5fa77fd9500c4f3872a223ef31f1",
+      "hops": 1,
+      "invert": false,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        }
+      },
+      "original_hash": "87a090d81614fd43ec2b4975e120c380680f5fa77fd9500c4f3872a223ef31f1",
+      "program": "6000356001166016576008602b6010565b60006024565b6009602f601e565b60016024565b602957565b565b1550005b155000",
+      "sha256": "6da8eb03cc2c228abc44bcc7fcbb8a1ccbc313bb7bd1ad903b4087b4d01fd716"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x16, nil]]",
+            {
+              "1": [
+                "0x19"
+              ]
+            },
+            [
+              [
+                "0x26",
+                "0x2a"
+              ]
+            ],
+            [
+              "0x29",
+              "0x2a"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x26",
+                "0x2a"
+              ]
+            ],
+            [
+              "0x29",
+              "0x2a"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": true,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "opposite",
+      "flags": [
+        17,
+        31
+      ],
+      "flipped": "6000356001166016576008602c6010565b60016024565b60096030601e565b60006024565b15602a57565b565b1550005b155000",
+      "flipped_hash": "1ece2bbdad6cad4ff2f8448b58b1da4b0cc4f3b577a2028a46f5c0e0f4e8b896",
+      "hops": 1,
+      "invert": true,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 2,
+          "tp": 8
+        }
+      },
+      "original_hash": "1ece2bbdad6cad4ff2f8448b58b1da4b0cc4f3b577a2028a46f5c0e0f4e8b896",
+      "program": "6000356001166016576008602c6010565b60006024565b60096030601e565b60016024565b15602a57565b565b1550005b155000",
+      "sha256": "80cf4ab6d10151b3e8ccfc56845d763fead1031bca6a0d8f1959aa6f565462c1"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x1a, nil]]",
+            {
+              "1": [
+                "0x1d"
+              ]
+            },
+            [
+              [
+                "0x2d",
+                "0x31"
+              ]
+            ],
+            [
+              "0x30",
+              "0x31"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x2d",
+                "0x31"
+              ]
+            ],
+            [
+              "0x30",
+              "0x31"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": true,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "opposite",
+      "flags": [
+        21,
+        39
+      ],
+      "flipped": "600035600116601a57600860336010565b6014565b6001602c565b600960376022565b6026565b6000602c565b603157565b565b1550005b155000",
+      "flipped_hash": "c8291a67fa27d88ccdd722ab191c98cb9daac6d459f8ccbf20ba8581687b13e1",
+      "hops": 2,
+      "invert": false,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        }
+      },
+      "original_hash": "c8291a67fa27d88ccdd722ab191c98cb9daac6d459f8ccbf20ba8581687b13e1",
+      "program": "600035600116601a57600860336010565b6014565b6000602c565b600960376022565b6026565b6001602c565b603157565b565b1550005b155000",
+      "sha256": "f6d04aaedbab0e8e04f8cf0c5838bd578e2f54472c940ff7ca2061fdbfc61842"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x1a, nil]]",
+            {
+              "1": [
+                "0x1d"
+              ]
+            },
+            [
+              [
+                "0x2e",
+                "0x32"
+              ]
+            ],
+            [
+              "0x31",
+              "0x32"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x2e",
+                "0x32"
+              ]
+            ],
+            [
+              "0x31",
+              "0x32"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": true,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "opposite",
+      "flags": [
+        21,
+        39
+      ],
+      "flipped": "600035600116601a57600860346010565b6014565b6001602c565b600960386022565b6026565b6000602c565b15603257565b565b1550005b155000",
+      "flipped_hash": "0e95b0598a531ebbbfb7fc91d798f0ef32780146ebd3554f2c5b187ca9d2e662",
+      "hops": 2,
+      "invert": true,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 2,
+          "tp": 10
+        }
+      },
+      "original_hash": "0e95b0598a531ebbbfb7fc91d798f0ef32780146ebd3554f2c5b187ca9d2e662",
+      "program": "600035600116601a57600860346010565b6014565b6000602c565b600960386022565b6026565b6001602c565b15603257565b565b1550005b155000",
+      "sha256": "aabf2293eba5a4afb031c685271a501b950270b625dda3ece2b6e1abc133424c"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x12, nil]]",
+            {
+              "1": [
+                "0x15"
+              ]
+            },
+            [
+              [
+                "0x1d",
+                "0x21"
+              ]
+            ],
+            [
+              "0x20",
+              "0x21"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x1d",
+                "0x21"
+              ]
+            ],
+            [
+              "0x20",
+              "0x21"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": false,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "same_target",
+      "flags": [
+        13,
+        23
+      ],
+      "flipped": "600035600116601257600860236001601c565b600960236000601c565b602157565b565b1550005b155000",
+      "flipped_hash": "ae3c53951842bbddbfb34f5824f5de638060e57330a112f96d612e15d0208680",
+      "hops": 0,
+      "invert": false,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        }
+      },
+      "original_hash": "ae3c53951842bbddbfb34f5824f5de638060e57330a112f96d612e15d0208680",
+      "program": "600035600116601257600860236000601c565b600960236001601c565b602157565b565b1550005b155000",
+      "sha256": "5123c7b78d88b86a632407e074d57ea139d652c35dbcdaded782505c657ecc8f"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x12, nil]]",
+            {
+              "1": [
+                "0x15"
+              ]
+            },
+            [
+              [
+                "0x1e",
+                "0x22"
+              ]
+            ],
+            [
+              "0x21",
+              "0x22"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x1e",
+                "0x22"
+              ]
+            ],
+            [
+              "0x21",
+              "0x22"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": false,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "same_target",
+      "flags": [
+        13,
+        23
+      ],
+      "flipped": "600035600116601257600860246001601c565b600960246000601c565b15602257565b565b1550005b155000",
+      "flipped_hash": "b25956046fc5c231c7613491bf6baa83c80a8cd2e71f60572bbafeb92843899b",
+      "hops": 0,
+      "invert": true,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "tp": 6
+        }
+      },
+      "original_hash": "b25956046fc5c231c7613491bf6baa83c80a8cd2e71f60572bbafeb92843899b",
+      "program": "600035600116601257600860246000601c565b600960246001601c565b15602257565b565b1550005b155000",
+      "sha256": "ebaf7c04480599c50516c6d3d3984da54bb9314287edda7f3e95ef0ff6854b07"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x16, nil]]",
+            {
+              "1": [
+                "0x19"
+              ]
+            },
+            [
+              [
+                "0x25",
+                "0x29"
+              ]
+            ],
+            [
+              "0x28",
+              "0x29"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x25",
+                "0x29"
+              ]
+            ],
+            [
+              "0x28",
+              "0x29"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": false,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "same_target",
+      "flags": [
+        17,
+        31
+      ],
+      "flipped": "6000356001166016576008602b6010565b60016024565b6009602b601e565b60006024565b602957565b565b1550005b155000",
+      "flipped_hash": "0f5f7529bdbbb90b0f3b7fed85df6ddc64de4176c8d3ebd97fa62df3234f0f2b",
+      "hops": 1,
+      "invert": false,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        }
+      },
+      "original_hash": "0f5f7529bdbbb90b0f3b7fed85df6ddc64de4176c8d3ebd97fa62df3234f0f2b",
+      "program": "6000356001166016576008602b6010565b60006024565b6009602b601e565b60016024565b602957565b565b1550005b155000",
+      "sha256": "5df7c9ec63b01829b58d826a773ab9c1a065999ecfce9b16017ae14a08bcba4e"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x16, nil]]",
+            {
+              "1": [
+                "0x19"
+              ]
+            },
+            [
+              [
+                "0x26",
+                "0x2a"
+              ]
+            ],
+            [
+              "0x29",
+              "0x2a"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x26",
+                "0x2a"
+              ]
+            ],
+            [
+              "0x29",
+              "0x2a"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": false,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "same_target",
+      "flags": [
+        17,
+        31
+      ],
+      "flipped": "6000356001166016576008602c6010565b60016024565b6009602c601e565b60006024565b15602a57565b565b1550005b155000",
+      "flipped_hash": "d2ed257f48a21845d1acc0f2a0830797acd46b2767a81dd4b053bd045cb7017d",
+      "hops": 1,
+      "invert": true,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tp": 8
+        }
+      },
+      "original_hash": "d2ed257f48a21845d1acc0f2a0830797acd46b2767a81dd4b053bd045cb7017d",
+      "program": "6000356001166016576008602c6010565b60006024565b6009602c601e565b60016024565b15602a57565b565b1550005b155000",
+      "sha256": "f6d3197e4129d9bc62449b0a11cde51780dd5493b2d0f088cb183c5518029b06"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x1a, nil]]",
+            {
+              "1": [
+                "0x1d"
+              ]
+            },
+            [
+              [
+                "0x2d",
+                "0x31"
+              ]
+            ],
+            [
+              "0x30",
+              "0x31"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x2d",
+                "0x31"
+              ]
+            ],
+            [
+              "0x30",
+              "0x31"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": false,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "same_target",
+      "flags": [
+        21,
+        39
+      ],
+      "flipped": "600035600116601a57600860336010565b6014565b6001602c565b600960336022565b6026565b6000602c565b603157565b565b1550005b155000",
+      "flipped_hash": "3c82db4c3fb874506ea72dcadc77ed85df8fff77a41286e33e14b8a90a79ef52",
+      "hops": 2,
+      "invert": false,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        }
+      },
+      "original_hash": "3c82db4c3fb874506ea72dcadc77ed85df8fff77a41286e33e14b8a90a79ef52",
+      "program": "600035600116601a57600860336010565b6014565b6000602c565b600960336022565b6026565b6001602c565b603157565b565b1550005b155000",
+      "sha256": "2b5342dbe87d37f7d3b79bddefb3bbad159b479351789131b4801afe76032124"
+    },
+    {
+      "at_join": {
+        "counts": {
+          "ambiguous_inputs": 0,
+          "contexts": 2,
+          "two_way": 2,
+          "unique_jump": 2
+        },
+        "delta": -1,
+        "need": 1,
+        "samples": [
+          [
+            "[0xff5e1ec7, [0x1a, nil]]",
+            {
+              "1": [
+                "0x1d"
+              ]
+            },
+            [
+              [
+                "0x2e",
+                "0x32"
+              ]
+            ],
+            [
+              "0x31",
+              "0x32"
+            ]
+          ],
+          [
+            "[0xff5e1ec7, [0x9, nil]]",
+            {
+              "1": [
+                "0xb"
+              ]
+            },
+            [
+              [
+                "0x2e",
+                "0x32"
+              ]
+            ],
+            [
+              "0x31",
+              "0x32"
+            ]
+          ]
+        ]
+      },
+      "cfg_changed": false,
+      "different": [],
+      "du_changed": true,
+      "equal": true,
+      "family": "same_target",
+      "flags": [
+        21,
+        39
+      ],
+      "flipped": "600035600116601a57600860346010565b6014565b6001602c565b600960346022565b6026565b6000602c565b15603257565b565b1550005b155000",
+      "flipped_hash": "0eaeedcc2cc18e78009a2523e198d3ad1e12f7d81fce24f3bf00cf2ae3c086ca",
+      "hops": 2,
+      "invert": true,
+      "modeled_flags": [],
+      "new": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        }
+      },
+      "old": {
+        "existing_context_replay": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "guarded": {
+          "du_fn": 0,
+          "du_fp": 0,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "no_truth_test": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "predicate_only": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        },
+        "upstream": {
+          "du_fn": 0,
+          "du_fp": 2,
+          "du_tp": 8,
+          "fn": 0,
+          "fp": 0,
+          "tp": 10
+        }
+      },
+      "original_hash": "0eaeedcc2cc18e78009a2523e198d3ad1e12f7d81fce24f3bf00cf2ae3c086ca",
+      "program": "600035600116601a57600860346010565b6014565b6000602c565b600960346022565b6026565b6001602c565b15603257565b565b1550005b155000",
+      "sha256": "e646343c27e83dbff97dee84c932f19e8fd5f7499b584fed544bf870b3bfa440"
+    }
+  ],
+  "identical_pairs": 12,
+  "loop": {
+    "counts": {
+      "ambiguous_inputs": 0,
+      "contexts": 8,
+      "two_way": 0,
+      "unique_jump": 8
+    },
+    "delta": -2,
+    "need": 2,
+    "samples": [
+      [
+        "[0xff5e1ec7, [0x20, [0x14, nil]]]",
+        {
+          "1": [
+            "0x21"
+          ],
+          "3": [
+            "0x15"
+          ]
+        },
+        [
+          [
+            "0x21",
+            "0x5c"
+          ]
+        ],
+        [
+          "0x5c"
+        ]
+      ],
+      [
+        "[0xff5e1ec7, [0x20, [0x9, nil]]]",
+        {
+          "1": [
+            "0x21"
+          ],
+          "3": [
+            "0x9"
+          ]
+        },
+        [
+          [
+            "0x21",
+            "0x5c"
+          ]
+        ],
+        [
+          "0x5c"
+        ]
+      ]
+    ]
+  },
+  "real": {
+    "0x1cdc": {
+      "counts": {
+        "ambiguous_inputs": 0,
+        "contexts": 13,
+        "two_way": 0,
+        "unique_jump": 13
+      },
+      "delta": -12,
+      "need": 20,
+      "samples": [
+        [
+          "[0x23b872dd, [0x2859, [0x21d4, [0xa0e, [0x26f, nil]]]]]",
+          {
+            "19": [
+              "0x2866"
+            ],
+            "31": [
+              "0x21d4"
+            ],
+            "35": [
+              "0xa11"
+            ],
+            "40": [
+              "0x270"
+            ],
+            "41": [
+              "0x1f"
+            ]
+          },
+          [
+            [
+              "0x2866",
+              "0x286e"
+            ]
+          ],
+          [
+            "0x286e"
+          ]
+        ],
+        [
+          "[0x23b872dd, [0x2abc, [0x228c, [0xa0e, [0x26f, nil]]]]]",
+          {
+            "19": [
+              "0x2ac9"
+            ],
+            "31": [
+              "0x228c"
+            ],
+            "35": [
+              "0xa11"
+            ],
+            "40": [
+              "0x270"
+            ],
+            "41": [
+              "0x1f"
+            ]
+          },
+          [
+            [
+              "0x2ac9",
+              "0x2ad1"
+            ]
+          ],
+          [
+            "0x2ad1"
+          ]
+        ]
+      ]
+    },
+    "0x1cfd": {
+      "counts": {
+        "ambiguous_inputs": 0,
+        "contexts": 162,
+        "two_way": 0,
+        "unique_jump": 162
+      },
+      "delta": 5,
+      "need": 2,
+      "samples": [
+        [
+          "[0x23b872dd, [0x1d3f, [0x1d3f, [0x1d3f, [0x27e3, [0x1b61, [0x2859, [0x21d4, [0xa0e, [0x26f, nil]]]]]]]]]]",
+          {
+            "2": [
+              "0x27e8"
+            ],
+            "21": [
+              "0x1b6b"
+            ],
+            "32": [
+              "0x2866"
+            ],
+            "44": [
+              "0x21d4"
+            ],
+            "48": [
+              "0xa11"
+            ],
+            "53": [
+              "0x270"
+            ],
+            "54": [
+              "0x1f"
+            ]
+          },
+          [
+            [
+              "0x1d3b",
+              "0x241f"
+            ]
+          ],
+          [
+            "0x241f"
+          ]
+        ],
+        [
+          "[0x23b872dd, [0x1d3f, [0x1d3f, [0x1d3f, [0x27e3, [0x1b61, [0x2abc, [0x228c, [0xa0e, [0x26f, nil]]]]]]]]]]",
+          {
+            "2": [
+              "0x27e8"
+            ],
+            "21": [
+              "0x1b6b"
+            ],
+            "32": [
+              "0x2ac9"
+            ],
+            "44": [
+              "0x228c"
+            ],
+            "48": [
+              "0xa11"
+            ],
+            "53": [
+              "0x270"
+            ],
+            "54": [
+              "0x1f"
+            ]
+          },
+          [
+            [
+              "0x1d3b",
+              "0x241f"
+            ]
+          ],
+          [
+            "0x241f"
+          ]
+        ]
+      ]
+    },
+    "0x1d3f": {
+      "counts": {
+        "ambiguous_inputs": 0,
+        "contexts": 162,
+        "two_way": 0,
+        "unique_jump": 162
+      },
+      "delta": -4,
+      "need": 5,
+      "samples": [
+        [
+          "[0x23b872dd, [0x1d3f, [0x1d3f, [0x1d3f, [0x27e3, [0x1b61, [0x2859, [0x21d4, [0xa0e, [0x26f, nil]]]]]]]]]]",
+          {
+            "23": [
+              "0x1b6b"
+            ],
+            "34": [
+              "0x2866"
+            ],
+            "4": [
+              "0x27e8"
+            ],
+            "46": [
+              "0x21d4"
+            ],
+            "50": [
+              "0xa11"
+            ],
+            "55": [
+              "0x270"
+            ],
+            "56": [
+              "0x1f"
+            ]
+          },
+          [
+            [
+              "0x27e8",
+              "0x2830"
+            ]
+          ],
+          [
+            "0x2830"
+          ]
+        ],
+        [
+          "[0x23b872dd, [0x1d3f, [0x1d3f, [0x1d3f, [0x27e3, [0x1b61, [0x2abc, [0x228c, [0xa0e, [0x26f, nil]]]]]]]]]]",
+          {
+            "23": [
+              "0x1b6b"
+            ],
+            "34": [
+              "0x2ac9"
+            ],
+            "4": [
+              "0x27e8"
+            ],
+            "46": [
+              "0x228c"
+            ],
+            "50": [
+              "0xa11"
+            ],
+            "55": [
+              "0x270"
+            ],
+            "56": [
+              "0x1f"
+            ]
+          },
+          [
+            [
+              "0x27e8",
+              "0x2830"
+            ]
+          ],
+          [
+            "0x2830"
+          ]
+        ]
+      ]
+    }
+  },
+  "relations": [
+    "need",
+    "delta",
+    "transfer",
+    "uses",
+    "defines",
+    "owner",
+    "origin",
+    "blocks",
+    "reach",
+    "stack",
+    "edge",
+    "jump",
+    "imprecise",
+    "variable",
+    "incomplete",
+    "extra",
+    "calls",
+    "returns",
+    "tail",
+    "BenchJump",
+    "BenchSize"
+  ],
+  "totals": {
+    "flipped_opposite": {
+      "existing_context_replay": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "guarded": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "no_truth_test": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "predicate_only": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "upstream": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      }
+    },
+    "flipped_same_target": {
+      "existing_context_replay": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "guarded": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "no_truth_test": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "predicate_only": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "upstream": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      }
+    },
+    "independent": {
+      "existing_context_replay": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 48,
+        "fn": 0,
+        "fp": 0,
+        "tp": 60
+      },
+      "guarded": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 48,
+        "fn": 0,
+        "fp": 0,
+        "tp": 60
+      },
+      "no_truth_test": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 48,
+        "fn": 0,
+        "fp": 0,
+        "tp": 60
+      },
+      "predicate_only": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 48,
+        "fn": 0,
+        "fp": 0,
+        "tp": 60
+      },
+      "upstream": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 48,
+        "fn": 0,
+        "fp": 0,
+        "tp": 60
+      }
+    },
+    "opposite": {
+      "existing_context_replay": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "guarded": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "no_truth_test": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "predicate_only": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "upstream": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      }
+    },
+    "repeated_input": {
+      "existing_context_replay": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "guarded": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "no_truth_test": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "predicate_only": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      },
+      "upstream": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 12,
+        "tp": 48
+      }
+    },
+    "same_target": {
+      "existing_context_replay": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "guarded": {
+        "du_fn": 0,
+        "du_fp": 0,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "no_truth_test": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "predicate_only": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      },
+      "upstream": {
+        "du_fn": 0,
+        "du_fp": 12,
+        "du_tp": 36,
+        "fn": 0,
+        "fp": 0,
+        "tp": 48
+      }
+    }
+  },
+  "upstream": "96a8bb7a419851396835f0f568bc8070c1dd18b7"
+}

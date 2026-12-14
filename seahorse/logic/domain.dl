@@ -1,0 +1,5 @@
+// At each use, the packet set is a may-set of formal identities, plus a
+// distinguished local alternative (-1). Only negative evidence about formals
+// is needed here. Positive results continue to use the native transfer.
+.decl RelativeUse(entry:Block, pc:Statement, operand:StackIndex, source:number)
+.input RelativeUse

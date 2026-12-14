@@ -9,6 +9,28 @@ using Stack = vector<Word>;
 using Node = pair<int, Stack>;
 using Tuple = vector<int>; // destination producer followed by result producers
 using Exits = map<int, set<Tuple>>;
+// Store a finite upper bound on which inputs can be read by each operand.
+// A single local alternative represents all definitions created inside.
+struct ReadSupport {
+  map<int,set<int>> targets;
+  map<int,map<int,set<int>>> ports;
+  void record(const du::Block &b, const Stack &s, int destination) {
+    targets[b.tail].insert(destination);
+    for (auto use : b.uses) {
+      int origin = s.at(use.slot).second;
+      ports[b.tail][use.site].insert(origin < 0 ? -origin-1 : -1);
+    }
+  }
+  void emit(ostream &out, int entry) const {
+    for(const auto &[tail, labels] : targets) {
+      if(labels.size()<2 || !ports.count(tail)) continue;
+      for(const auto &[site, choices] : ports.at(tail))
+        for(int arg : choices)
+          out << "0x" << hex << entry << "\t0x" << site/8 << dec << '\t'
+              << site%8 << '\t' << arg << '\n';
+    }
+  }
+};
 struct Frame {
   int m = 0, r = 0;
   set<int> tails;
@@ -25,7 +47,7 @@ int label(const du::Block &b, const Stack &s) {
   return 0;
 }
 
-bool prove(const du::Program &p, int entry, const Frame &f, int &budget, Exits &exits) {
+bool prove(const du::Program &p, int entry, const Frame &f, int &budget, Exits &exits, ReadSupport *reads) {
   if (f.m <= 0 || f.m > 32 || f.r < 0 || f.r >= 50) return false;
   Stack seed;
   for (int i = 1; i <= f.m; ++i) seed.emplace_back(-i, -i);
@@ -55,6 +77,7 @@ bool prove(const du::Program &p, int entry, const Frame &f, int &budget, Exits &
     if (b.next >= 0) todo.emplace_back(b.next, out);
     if (b.op != 86 && b.op != 87) continue;
     int t = label(b, s);
+    if (reads && b.op == 86 && t > 0 && b.target < 0) reads->record(b, s, t);
     if (t > 0) {
       // The same raw exit can also be an internal jump. Its port is ambiguous.
       if (f.tails.count(b.tail)) return false;
@@ -74,8 +97,8 @@ bool prove(const du::Program &p, int entry, const Frame &f, int &budget, Exits &
 }
 } // namespace
 
-extern "C" int derive(const unsigned char *bytes, size_t n, const char *arity,
-                      const char *frames, const char *output, const char *audit,
+extern "C" int derive_ports(const unsigned char *bytes, size_t n, const char *arity,
+                      const char *frames, const char *output, const char *audit, const char *supports,
                       int *counts) noexcept {
   try {
     if (!n || n > 1000000) return 1;
@@ -86,9 +109,10 @@ extern "C" int derive(const unsigned char *bytes, size_t n, const char *arity,
         if (!(ar >> pops[i] >> pushes[i])) throw runtime_error("arity");
     });
     ifstream in(frames);
-    ofstream transport(output), details;
+    ofstream transport(output), details, uses;
+    if (supports) uses.open(supports);
     if (audit) details.open(audit);
-    if (!in || !transport || (audit && !details)) return 2;
+    if (!in || !transport || (audit && !details) || (supports && !uses)) return 2;
     map<int, Frame> candidates;
     string line;
     while (getline(in, line)) {
@@ -111,7 +135,10 @@ extern "C" int derive(const unsigned char *bytes, size_t n, const char *arity,
                                [](const du::Block &b, int x) { return b.pc < x; });
         if (pos == p.code.end() || pos->pc != pc || raw[pc] != 91) continue;
         Exits exits;
-        if (!prove(p, int(pos - p.code.begin()), f, budget, exits)) continue;
+        ReadSupport reads;
+        if (!prove(p, int(pos - p.code.begin()), f, budget, exits,
+                   supports ? &reads : nullptr)) continue;
+        if (supports) reads.emit(uses, pc);
         ++proofs;
         for (const auto &[tail, ways] : exits) {
           variants += int(ways.size());
@@ -136,11 +163,12 @@ extern "C" int derive(const unsigned char *bytes, size_t n, const char *arity,
     }
     transport.close();
     if (audit) details.close();
+    if (supports) uses.close();
     counts[0] = int(candidates.size());
     counts[1] = proofs;
     counts[2] = variants;
     counts[3] = bindings;
     counts[4] = cap - budget;
-    return transport && (!audit || details) ? 0 : 5;
+    return transport && (!audit || details) && (!supports || uses) ? 0 : 5;
   } catch (...) { return 6; }
 }

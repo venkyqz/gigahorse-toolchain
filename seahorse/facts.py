@@ -17,6 +17,7 @@ class Transfer:
     origins: bytes
     tuples: bytes
     counts: tuple[int, ...]
+    uses: bytes
 
 
 def execute(raw, stage, frames=None):
@@ -28,6 +29,7 @@ def execute(raw, stage, frames=None):
         table = work / "FrameExit.facts"
         ports = work / "ExitOrigin.facts"
         records = work / "tuples.tsv"
+        support = work / "RelativeUse.facts"
         ptr = ctypes.c_char_p
         out = ctypes.POINTER(ctypes.c_int)
         lib = HERE / "build"
@@ -40,11 +42,17 @@ def execute(raw, stage, frames=None):
                 raise RuntimeError("frame pass failed")
         else:
             table.write_bytes(frames)
-        derive = ctypes.CDLL(str(lib / "origin.so")).derive
-        derive.argtypes = [ptr, ctypes.c_size_t, ptr, ptr, ptr, ptr, out]
+        derive = ctypes.CDLL(str(lib / "origin.so")).derive_ports
+        derive.argtypes = [ptr, ctypes.c_size_t, ptr, ptr, ptr, ptr, ptr, out]
         derive.restype = ctypes.c_int
         counts = (ctypes.c_int * 5)()
-        if derive(*common, bytes(ports), bytes(records), counts):
+        if derive(
+            *common,
+            bytes(ports),
+            bytes(records),
+            bytes(support) if stage == "support" else None,
+            counts,
+        ):
             raise RuntimeError("exit pass failed")
         rows = ports.read_bytes()
         if stage == "target":
@@ -54,14 +62,18 @@ def execute(raw, stage, frames=None):
         if stage in ("off", "width"):
             rows = b""
         return Transfer(
-            b"" if stage == "off" else table.read_bytes(), rows, records.read_bytes(), tuple(counts)
+            b"" if stage == "off" else table.read_bytes(),
+            rows,
+            records.read_bytes(),
+            tuple(counts),
+            support.read_bytes() if stage == "support" else b"",
         )
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("facts", type=Path, help="Gigahorse input folder containing bytecode.hex")
-    cli.add_argument("--stage", choices=("off", "width", "target", "all"), default="all")
+    cli.add_argument("--stage", choices=("off", "width", "target", "all", "support"), default="all")
     args = cli.parse_args()
     folder = args.facts
     source = (folder / "bytecode.hex").read_text().strip()
@@ -71,6 +83,7 @@ def main():
         ("FrameExit.facts", t.frames),
         ("ExitOrigin.facts", t.origins),
         ("ReturnTuples.tsv", t.tuples),
+        ("RelativeUse.facts", t.uses),
     ]:
         (folder / name).write_bytes(body)
     print("Entries, completed, return vectors, unanimous ports, visits", *t.counts)

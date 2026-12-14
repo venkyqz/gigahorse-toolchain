@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "checked_fragments": 12822,
+    "control": 86243,
+    "covered_programs": 1595,
+    "data": 267260,
+    "formal": 60899,
+    "fragments": 148347,
+    "internal": 292604,
+    "mapped": 13350,
+    "reads": 353503
+  },
+  "failures": []
+}

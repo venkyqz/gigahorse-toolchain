@@ -1,0 +1,13 @@
+  .decl PortSupport(f:IRFunction,b:IRBlock,j:StackIndex,source:number)
+  PortSupport(f,b,as(j,StackIndex),source) :-
+    RelativeUse(entry,pc,idx,source), Function_IRFunction(entry,f),
+    ProvenFrame(f,a,r), NumberOfFunctionArguments(f,a),
+    NumberOfFunctionReturnArguments(f,r),
+    PreTransStatement_OriginalStatement(s,pc),
+    factReader.Statement_Opcode(pc,op), postTrans.Statement_Opcode(s,op),
+    Statement_IRStatement(s,entry,ir), IRStatement_Opcode(ir,op),
+    IRStatement_Block(ir,b), IRInFunction(b,f), !IRFunctionEntry(b),
+    IRStatement_Uses_Local(ir,j,idx), CheckIsStackIndex(j).
+  .decl IncompatibleEntry(b:IRBlock,j:StackIndex,v:Variable)
+  IncompatibleEntry(b,j,v) :-
+    PortSupport(f,b,j,_), FunctionArgument(f,i,v), !PortSupport(f,b,j,i).

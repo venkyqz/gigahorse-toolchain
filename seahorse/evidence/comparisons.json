@@ -1,5 +1,240 @@
 {
   "runs": {
+    "disjoint-shrnkr-O3-all-support": {
+      "arms": [
+        "all",
+        "support"
+      ],
+      "binary": {
+        "all": "3d8671ba005bc80a3486c4a3173fd007c531c87a9538a5942ddc7aa54469f1bc",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            0.9248565752521276,
+            0.9742810962714732
+          ],
+          "geomean": 0.9497886468676072,
+          "sum": [
+            780.903462968,
+            714.055869831
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            0.9232112854617068,
+            0.9733916352358842
+          ],
+          "geomean": 0.94818643422957,
+          "sum": [
+            762.23846,
+            695.851957
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            0.8512291022250835,
+            0.8815545772900938
+          ],
+          "geomean": 0.866076269600609,
+          "sum": [
+            11401400,
+            9806304
+          ]
+        },
+        "rss": {
+          "ci95": [
+            0.918444474910672,
+            0.9449613098385925
+          ],
+          "geomean": 0.9314633908272635,
+          "sum": [
+            13401124,
+            12595892
+          ]
+        },
+        "wall": {
+          "ci95": [
+            0.8915587595704245,
+            0.943034659204426
+          ],
+          "geomean": 0.9188263769645975,
+          "sum": [
+            799.9380350261927,
+            715.8737139790319
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "disjoint",
+      "summary": {
+        "Contexts": {
+          "after": 121630,
+          "before": 121630,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 31,
+          "before": 31,
+          "fewer": 0,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 6,
+          "before": 6,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 528635,
+          "before": 528635,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 6,
+          "before": 6,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "all": {
+          "attempts": 256,
+          "capped": 1,
+          "du_hit": 0,
+          "du_total": 0,
+          "jumps_hit": 0,
+          "jumps_total": 0,
+          "ok": 245,
+          "par2": 1792.3635276253335,
+          "timeout": 10,
+          "width_hits": 4711,
+          "width_labels": 7146
+        },
+        "choices": {
+          "after": 134216,
+          "before": 134216,
+          "fewer": 0,
+          "more": 0
+        },
+        "common": {
+          "active": 210,
+          "bound_slots": 3535,
+          "changed_loop_set": 0,
+          "changed_tac": 0,
+          "changed_widths": 0,
+          "du_shapes": 0,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "programs": 245,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 0,
+          "added_true": 0,
+          "after": 0,
+          "before": 0,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 858422,
+          "predictions_before": 858422,
+          "removed": 0,
+          "total": 0
+        },
+        "edges": {
+          "after": 566193,
+          "before": 566193,
+          "fewer": 0,
+          "more": 0
+        },
+        "inputs": {
+          "after": 2521670,
+          "before": 2521670,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 0,
+          "before": 0,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 128418,
+          "predictions_before": 128418,
+          "removed": 0,
+          "total": 0
+        },
+        "outputs": {
+          "after": 2857173,
+          "before": 2857173,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 187613,
+          "before": 187613,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 14967,
+          "before": 14967,
+          "fewer": 0,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 3847844,
+          "before": 3847844,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 256,
+          "capped": 2,
+          "du_hit": 0,
+          "du_total": 0,
+          "jumps_hit": 0,
+          "jumps_total": 0,
+          "ok": 246,
+          "par2": 1653.9953467943706,
+          "timeout": 8,
+          "width_hits": 4732,
+          "width_labels": 7146
+        },
+        "targets": {
+          "after": 441192,
+          "before": 441192,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {
+          "after": 4711,
+          "before": 4711,
+          "gain": 0,
+          "loss": 0,
+          "total": 6748
+        }
+      }
+    },
     "disjoint-shrnkr-O3-base-all": {
       "arms": [
         "base",
@@ -2191,6 +2426,253 @@
         "widths": {}
       }
     },
+    "exact-shrnkr-O3-all-support": {
+      "arms": [
+        "all",
+        "support"
+      ],
+      "binary": {
+        "all": "3d8671ba005bc80a3486c4a3173fd007c531c87a9538a5942ddc7aa54469f1bc",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            1.2703969812638713,
+            1.5503586241440293
+          ],
+          "geomean": 1.4005355313018812,
+          "sum": [
+            0.940947675,
+            1.2888970199999998
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            1.1950418732250356,
+            1.4684386089741501
+          ],
+          "geomean": 1.3208845470707145,
+          "sum": [
+            0.8274499999999999,
+            1.07023
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.1297860794177428,
+            1.1374708789741983
+          ],
+          "geomean": 1.1333745915978146,
+          "sum": [
+            532680,
+            603704
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.1297860794177428,
+            1.1374708789741983
+          ],
+          "geomean": 1.1333745915978146,
+          "sum": [
+            532680,
+            603704
+          ]
+        },
+        "wall": {
+          "ci95": [
+            1.0585415803198368,
+            1.4483283763267156
+          ],
+          "geomean": 1.2289038439341877,
+          "sum": [
+            1.148461023811251,
+            1.323360146023333
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "exact",
+      "summary": {
+        "Contexts": {
+          "after": 72,
+          "before": 72,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 312,
+          "before": 312,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "all": {
+          "attempts": 24,
+          "du_hit": 480,
+          "du_total": 522,
+          "jumps_hit": 204,
+          "jumps_total": 204,
+          "ok": 24,
+          "par2": 1.148461023811251,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "choices": {
+          "after": 288,
+          "before": 288,
+          "fewer": 0,
+          "more": 0
+        },
+        "common": {
+          "active": 0,
+          "bound_slots": 0,
+          "changed_loop_set": 0,
+          "changed_tac": 0,
+          "changed_widths": 0,
+          "du_shapes": 0,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "programs": 24,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 0,
+          "added_true": 0,
+          "after": 480,
+          "after_fp": 36,
+          "after_unique_true": 360,
+          "after_unsupported": 42,
+          "before": 480,
+          "before_fp": 36,
+          "before_unique_true": 360,
+          "before_unsupported": 42,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 516,
+          "predictions_before": 516,
+          "removed": 0,
+          "total": 522
+        },
+        "edges": {
+          "after": 336,
+          "before": 336,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 0,
+          "all_bad_after": 0,
+          "all_bad_before": 0,
+          "before": 0,
+          "better": 0,
+          "removed": 0,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 192,
+          "before": 192,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 204,
+          "after_fp": 24,
+          "after_unique_true": 156,
+          "after_unsupported": 0,
+          "before": 204,
+          "before_fp": 24,
+          "before_unique_true": 156,
+          "before_unsupported": 0,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 228,
+          "predictions_before": 228,
+          "removed": 0,
+          "total": 204
+        },
+        "outputs": {
+          "after": 240,
+          "before": 240,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 288,
+          "before": 288,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 240,
+          "before": 240,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 24,
+          "du_hit": 480,
+          "du_total": 522,
+          "jumps_hit": 204,
+          "jumps_total": 204,
+          "ok": 24,
+          "par2": 1.323360146023333,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "targets": {
+          "after": 264,
+          "before": 264,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {}
+      }
+    },
     "exact-shrnkr-O3-base-all": {
       "arms": [
         "base",
@@ -2428,6 +2910,253 @@
           "before": 240,
           "fewer": 0,
           "more": 0
+        },
+        "targets": {
+          "after": 264,
+          "before": 264,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {}
+      }
+    },
+    "exact-shrnkr-O3-base-support": {
+      "arms": [
+        "base",
+        "support"
+      ],
+      "binary": {
+        "base": "c2d00c815303b1ed9432efb88b7fb1b1566deba9ff3a82c3d8a0756703a63a33",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            1.340302490236702,
+            1.6297447688098539
+          ],
+          "geomean": 1.4683263157106434,
+          "sum": [
+            0.899563808,
+            1.2888970199999998
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            1.1580561112836432,
+            1.4276094492319165
+          ],
+          "geomean": 1.2792206637515138,
+          "sum": [
+            0.8585079999999999,
+            1.07023
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.1286943614932914,
+            1.1680004293461475
+          ],
+          "geomean": 1.1449649899655137,
+          "sum": [
+            527744,
+            603704
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.1286943614932914,
+            1.1682253016223043
+          ],
+          "geomean": 1.1450551608706374,
+          "sum": [
+            527708,
+            603704
+          ]
+        },
+        "wall": {
+          "ci95": [
+            1.2497820732692408,
+            1.5694926663268505
+          ],
+          "geomean": 1.4022101346656848,
+          "sum": [
+            0.9717325964011252,
+            1.323360146023333
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "exact",
+      "summary": {
+        "Contexts": {
+          "after": 72,
+          "before": 72,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 312,
+          "before": 312,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "base": {
+          "attempts": 24,
+          "du_hit": 480,
+          "du_total": 522,
+          "jumps_hit": 204,
+          "jumps_total": 204,
+          "ok": 24,
+          "par2": 0.9717325964011252,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "choices": {
+          "after": 288,
+          "before": 288,
+          "fewer": 0,
+          "more": 0
+        },
+        "common": {
+          "active": 0,
+          "bound_slots": 0,
+          "changed_loop_set": 0,
+          "changed_tac": 0,
+          "changed_widths": 0,
+          "du_shapes": 0,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "programs": 24,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 0,
+          "added_true": 0,
+          "after": 480,
+          "after_fp": 36,
+          "after_unique_true": 360,
+          "after_unsupported": 42,
+          "before": 480,
+          "before_fp": 36,
+          "before_unique_true": 360,
+          "before_unsupported": 42,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 516,
+          "predictions_before": 516,
+          "removed": 0,
+          "total": 522
+        },
+        "edges": {
+          "after": 336,
+          "before": 336,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 0,
+          "all_bad_after": 0,
+          "all_bad_before": 0,
+          "before": 0,
+          "better": 0,
+          "removed": 0,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 192,
+          "before": 192,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 204,
+          "after_fp": 24,
+          "after_unique_true": 156,
+          "after_unsupported": 0,
+          "before": 204,
+          "before_fp": 24,
+          "before_unique_true": 156,
+          "before_unsupported": 0,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 228,
+          "predictions_before": 228,
+          "removed": 0,
+          "total": 204
+        },
+        "outputs": {
+          "after": 240,
+          "before": 240,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 288,
+          "before": 288,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 240,
+          "before": 240,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 24,
+          "du_hit": 480,
+          "du_total": 522,
+          "jumps_hit": 204,
+          "jumps_total": 204,
+          "ok": 24,
+          "par2": 1.323360146023333,
+          "width_hits": 0,
+          "width_labels": 0
         },
         "targets": {
           "after": 264,
@@ -2932,6 +3661,261 @@
         "widths": {}
       }
     },
+    "execution-shrnkr-O3-all-support": {
+      "arms": [
+        "all",
+        "support"
+      ],
+      "binary": {
+        "all": "3d8671ba005bc80a3486c4a3173fd007c531c87a9538a5942ddc7aa54469f1bc",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            0.935985144039184,
+            0.944663755923596
+          ],
+          "geomean": 0.9402588712241736,
+          "sum": [
+            13195.916691732,
+            12191.19173504
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            0.9353443613290094,
+            0.9441092069491435
+          ],
+          "geomean": 0.9396645753699377,
+          "sum": [
+            12880.266468,
+            11876.015399
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.0386867884604871,
+            1.0446717207968097
+          ],
+          "geomean": 1.0416767776441165,
+          "sum": [
+            358513972,
+            373065460
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.036255478950167,
+            1.04148694794867
+          ],
+          "geomean": 1.0388154865097834,
+          "sum": [
+            376710556,
+            390409500
+          ]
+        },
+        "wall": {
+          "ci95": [
+            0.9260432629363122,
+            0.9349230624981649
+          ],
+          "geomean": 0.9303833402831796,
+          "sum": [
+            13338.27858448308,
+            12240.549450319726
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "execution",
+      "summary": {
+        "Contexts": {
+          "after": 1871577,
+          "before": 1871577,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 566,
+          "before": 567,
+          "fewer": 1,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 99,
+          "before": 99,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 36,
+          "before": 36,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 9026743,
+          "before": 9026743,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 211,
+          "before": 211,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "all": {
+          "attempts": 6876,
+          "capped": 14,
+          "du_hit": 1670607,
+          "du_total": 2016098,
+          "jumps_hit": 181563,
+          "jumps_total": 193323,
+          "ok": 6844,
+          "par2": 16222.001247760374,
+          "timeout": 18,
+          "width_hits": 115,
+          "width_labels": 174
+        },
+        "choices": {
+          "after": 2159790,
+          "before": 2159790,
+          "fewer": 0,
+          "more": 0
+        },
+        "common": {
+          "active": 3595,
+          "bound_slots": 37804,
+          "changed_loop_set": 0,
+          "changed_tac": 65,
+          "changed_widths": 0,
+          "du_shapes": 0,
+          "illegal_shapes": 2,
+          "jumps_shapes": 0,
+          "programs": 6844,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 0,
+          "added_true": 0,
+          "after": 1670607,
+          "after_unique_true": 1505282,
+          "after_unsupported": 318390,
+          "before": 1670607,
+          "before_unique_true": 1505282,
+          "before_unsupported": 318390,
+          "changed": 63,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 17870625,
+          "predictions_before": 17871029,
+          "removed": 404,
+          "removed_data": 17,
+          "removed_jump": 387,
+          "total": 1989011
+        },
+        "edges": {
+          "after": 9916039,
+          "before": 9916039,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 314,
+          "all_bad_after": 0,
+          "all_bad_before": 0,
+          "before": 316,
+          "better": 2,
+          "removed": 2,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 49002520,
+          "before": 49002520,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 181563,
+          "after_unique_true": 141529,
+          "after_unsupported": 8992,
+          "before": 181563,
+          "before_unique_true": 141529,
+          "before_unsupported": 8992,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 1758202,
+          "predictions_before": 1758202,
+          "removed": 0,
+          "total": 190555
+        },
+        "outputs": {
+          "after": 56526359,
+          "before": 56526359,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 2957385,
+          "before": 2957385,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 236139,
+          "before": 236139,
+          "fewer": 0,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 57474931,
+          "before": 57474931,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 6876,
+          "capped": 16,
+          "du_hit": 1671386,
+          "du_total": 2016098,
+          "jumps_hit": 181693,
+          "jumps_total": 193323,
+          "ok": 6847,
+          "par2": 14971.48715096945,
+          "timeout": 13,
+          "width_hits": 115,
+          "width_labels": 174
+        },
+        "targets": {
+          "after": 7540517,
+          "before": 7540517,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {
+          "after": 115,
+          "before": 115,
+          "gain": 0,
+          "loss": 0,
+          "total": 174
+        }
+      }
+    },
     "execution-shrnkr-O3-base-all": {
       "arms": [
         "base",
@@ -3177,6 +4161,263 @@
         "targets": {
           "after": 7540517,
           "before": 7540517,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {
+          "after": 115,
+          "before": 115,
+          "gain": 0,
+          "loss": 0,
+          "total": 174
+        }
+      }
+    },
+    "execution-shrnkr-O3-base-support": {
+      "arms": [
+        "base",
+        "support"
+      ],
+      "binary": {
+        "base": "c2d00c815303b1ed9432efb88b7fb1b1566deba9ff3a82c3d8a0756703a63a33",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            0.9416344636396639,
+            0.9510484669282951
+          ],
+          "geomean": 0.946456051711121,
+          "sum": [
+            13164.387806382,
+            12267.629037184
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            0.9329769360601577,
+            0.942308982734474
+          ],
+          "geomean": 0.93778981873038,
+          "sum": [
+            13021.551696,
+            11951.999178
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.0388547432885544,
+            1.0447712153371915
+          ],
+          "geomean": 1.0418255666542806,
+          "sum": [
+            358605692,
+            373160084
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.0182285638976485,
+            1.0254958015886853
+          ],
+          "geomean": 1.0220883477756304,
+          "sum": [
+            393443880,
+            392117500
+          ]
+        },
+        "wall": {
+          "ci95": [
+            0.9319277351380815,
+            0.9414980428576911
+          ],
+          "geomean": 0.936755236268718,
+          "sum": [
+            13303.781971053686,
+            12317.09476277791
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "execution",
+      "summary": {
+        "Contexts": {
+          "after": 1883084,
+          "before": 1883084,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 567,
+          "before": 531,
+          "fewer": 11,
+          "more": 48
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 99,
+          "before": 99,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 36,
+          "before": 36,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 9086486,
+          "before": 9086486,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 211,
+          "before": 241,
+          "fewer": 16,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "base": {
+          "attempts": 6876,
+          "capped": 14,
+          "du_hit": 1670729,
+          "du_total": 2016098,
+          "jumps_hit": 181611,
+          "jumps_total": 193323,
+          "ok": 6846,
+          "par2": 16005.04317655228,
+          "timeout": 16,
+          "width_hits": 115,
+          "width_labels": 174
+        },
+        "choices": {
+          "after": 2161374,
+          "before": 2580115,
+          "fewer": 3686,
+          "more": 0
+        },
+        "common": {
+          "active": 3597,
+          "bound_slots": 37831,
+          "changed_loop_set": 0,
+          "changed_tac": 157,
+          "changed_widths": 122,
+          "du_shapes": 11,
+          "illegal_shapes": 11,
+          "jumps_shapes": 0,
+          "programs": 6846,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 19111,
+          "added_data": 17688,
+          "added_jump": 1423,
+          "added_true": 179,
+          "after": 1670908,
+          "after_unique_true": 1505555,
+          "after_unsupported": 318436,
+          "before": 1670729,
+          "before_unique_true": 1505535,
+          "before_unsupported": 318448,
+          "changed": 135,
+          "gain_programs": 25,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 17882944,
+          "predictions_before": 17869048,
+          "removed": 5215,
+          "removed_data": 3671,
+          "removed_jump": 1544,
+          "total": 1989358
+        },
+        "edges": {
+          "after": 9980889,
+          "before": 9980889,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 16,
+          "after": 314,
+          "all_bad_after": 0,
+          "all_bad_before": 31,
+          "before": 376,
+          "better": 23,
+          "removed": 78,
+          "worse": 3
+        },
+        "inputs": {
+          "after": 49623995,
+          "before": 49623995,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 181611,
+          "after_unique_true": 141567,
+          "after_unsupported": 8996,
+          "before": 181611,
+          "before_unique_true": 141567,
+          "before_unsupported": 8996,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 1759639,
+          "predictions_before": 1759639,
+          "removed": 0,
+          "total": 190607
+        },
+        "outputs": {
+          "after": 57193823,
+          "before": 57193823,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 2959436,
+          "before": 2966270,
+          "fewer": 78,
+          "more": 0
+        },
+        "phi": {
+          "after": 236346,
+          "before": 236739,
+          "fewer": 94,
+          "more": 9
+        },
+        "pre_outputs": {
+          "after": 58142395,
+          "before": 58142395,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 6876,
+          "capped": 16,
+          "du_hit": 1671386,
+          "du_total": 2016098,
+          "jumps_hit": 181693,
+          "jumps_total": 193323,
+          "ok": 6847,
+          "par2": 14971.48715096945,
+          "timeout": 13,
+          "width_hits": 115,
+          "width_labels": 174
+        },
+        "targets": {
+          "after": 7591189,
+          "before": 7591189,
           "fewer": 0,
           "more": 0
         },
@@ -5199,6 +6440,255 @@
         "widths": {}
       }
     },
+    "factors-shrnkr-O3-all-support": {
+      "arms": [
+        "all",
+        "support"
+      ],
+      "binary": {
+        "all": "3d8671ba005bc80a3486c4a3173fd007c531c87a9538a5942ddc7aa54469f1bc",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            1.3575619648672494,
+            1.5912053899930338
+          ],
+          "geomean": 1.4688917623410178,
+          "sum": [
+            1.691252405,
+            2.41960907
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            1.2352597290930147,
+            1.4446209341149234
+          ],
+          "geomean": 1.3384462818135408,
+          "sum": [
+            1.5531659999999998,
+            2.0376819999999998
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.1277452647024906,
+            1.1354587435671917
+          ],
+          "geomean": 1.131447049737541,
+          "sum": [
+            802440,
+            907868
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.1279457927359142,
+            1.1361761345813206
+          ],
+          "geomean": 1.1318707697652537,
+          "sum": [
+            802144,
+            907868
+          ]
+        },
+        "wall": {
+          "ci95": [
+            1.2952900039005295,
+            1.5671733686745384
+          ],
+          "geomean": 1.4289990281756093,
+          "sum": [
+            1.8465391863137484,
+            2.5862887515686452
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "factors",
+      "summary": {
+        "Contexts": {
+          "after": 444,
+          "before": 444,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 1260,
+          "before": 1260,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "all": {
+          "attempts": 36,
+          "du_hit": 1068,
+          "du_total": 1288,
+          "jumps_hit": 572,
+          "jumps_total": 572,
+          "ok": 36,
+          "par2": 1.8465391863137484,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "choices": {
+          "after": 362,
+          "before": 362,
+          "fewer": 0,
+          "more": 0
+        },
+        "common": {
+          "active": 36,
+          "bound_slots": 72,
+          "changed_loop_set": 0,
+          "changed_tac": 6,
+          "changed_widths": 0,
+          "du_shapes": 0,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "programs": 36,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 0,
+          "added_true": 0,
+          "after": 1068,
+          "after_fp": 0,
+          "after_unique_true": 772,
+          "after_unsupported": 220,
+          "before": 1068,
+          "before_fp": 24,
+          "before_unique_true": 772,
+          "before_unsupported": 220,
+          "changed": 6,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 1068,
+          "predictions_before": 1092,
+          "removed": 24,
+          "removed_data": 12,
+          "removed_jump": 12,
+          "total": 1288
+        },
+        "edges": {
+          "after": 1224,
+          "before": 1224,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 0,
+          "all_bad_after": 0,
+          "all_bad_before": 0,
+          "before": 0,
+          "better": 0,
+          "removed": 0,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 3012,
+          "before": 3012,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 572,
+          "after_fp": 0,
+          "after_unique_true": 332,
+          "after_unsupported": 0,
+          "before": 572,
+          "before_fp": 0,
+          "before_unique_true": 332,
+          "before_unsupported": 0,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 572,
+          "predictions_before": 572,
+          "removed": 0,
+          "total": 572
+        },
+        "outputs": {
+          "after": 3420,
+          "before": 3420,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 632,
+          "before": 632,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 24,
+          "before": 24,
+          "fewer": 0,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 3420,
+          "before": 3420,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 36,
+          "du_hit": 1068,
+          "du_total": 1288,
+          "jumps_hit": 572,
+          "jumps_total": 572,
+          "ok": 36,
+          "par2": 2.5862887515686452,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "targets": {
+          "after": 1076,
+          "before": 1076,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {}
+      }
+    },
     "factors-shrnkr-O3-base-all": {
       "arms": [
         "base",
@@ -5440,6 +6930,257 @@
           "before": 3420,
           "fewer": 0,
           "more": 0
+        },
+        "targets": {
+          "after": 1076,
+          "before": 1076,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {}
+      }
+    },
+    "factors-shrnkr-O3-base-support": {
+      "arms": [
+        "base",
+        "support"
+      ],
+      "binary": {
+        "base": "c2d00c815303b1ed9432efb88b7fb1b1566deba9ff3a82c3d8a0756703a63a33",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            1.4501341336755722,
+            1.6539026660493898
+          ],
+          "geomean": 1.5504743557468594,
+          "sum": [
+            1.591997007,
+            2.41960907
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            1.2515028087974547,
+            1.4437275003087828
+          ],
+          "geomean": 1.3473506009988743,
+          "sum": [
+            1.53996,
+            2.0376819999999998
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.1509191168889654,
+            1.202031626586149
+          ],
+          "geomean": 1.1762973692838326,
+          "sum": [
+            773516,
+            907868
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.151071295050347,
+            1.2022607274637722
+          ],
+          "geomean": 1.1764872765206114,
+          "sum": [
+            773404,
+            907868
+          ]
+        },
+        "wall": {
+          "ci95": [
+            1.394512820782711,
+            1.692683867066205
+          ],
+          "geomean": 1.550466301605182,
+          "sum": [
+            1.6887874882668257,
+            2.5862887515686452
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "factors",
+      "summary": {
+        "Contexts": {
+          "after": 444,
+          "before": 444,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 1260,
+          "before": 1260,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "base": {
+          "attempts": 36,
+          "du_hit": 1044,
+          "du_total": 1288,
+          "jumps_hit": 572,
+          "jumps_total": 572,
+          "ok": 36,
+          "par2": 1.6887874882668257,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "choices": {
+          "after": 362,
+          "before": 632,
+          "fewer": 36,
+          "more": 0
+        },
+        "common": {
+          "active": 36,
+          "bound_slots": 72,
+          "changed_loop_set": 0,
+          "changed_tac": 6,
+          "changed_widths": 6,
+          "du_shapes": 1,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "programs": 36,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 24,
+          "added_data": 12,
+          "added_jump": 12,
+          "added_true": 24,
+          "after": 1068,
+          "after_fp": 0,
+          "after_unique_true": 772,
+          "after_unsupported": 220,
+          "before": 1044,
+          "before_fp": 66,
+          "before_unique_true": 760,
+          "before_unsupported": 220,
+          "changed": 6,
+          "gain_programs": 6,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 1068,
+          "predictions_before": 1110,
+          "removed": 66,
+          "removed_data": 44,
+          "removed_jump": 22,
+          "total": 1288
+        },
+        "edges": {
+          "after": 1224,
+          "before": 1224,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 0,
+          "all_bad_after": 0,
+          "all_bad_before": 0,
+          "before": 0,
+          "better": 0,
+          "removed": 0,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 3012,
+          "before": 3012,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 572,
+          "after_fp": 0,
+          "after_unique_true": 332,
+          "after_unsupported": 0,
+          "before": 572,
+          "before_fp": 0,
+          "before_unique_true": 332,
+          "before_unsupported": 0,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 572,
+          "predictions_before": 572,
+          "removed": 0,
+          "total": 572
+        },
+        "outputs": {
+          "after": 3420,
+          "before": 3420,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 632,
+          "before": 632,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 24,
+          "before": 56,
+          "fewer": 4,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 3420,
+          "before": 3420,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 36,
+          "du_hit": 1068,
+          "du_total": 1288,
+          "jumps_hit": 572,
+          "jumps_total": 572,
+          "ok": 36,
+          "par2": 2.5862887515686452,
+          "width_hits": 0,
+          "width_labels": 0
         },
         "targets": {
           "after": 1076,
@@ -6188,6 +7929,250 @@
         }
       }
     },
+    "family-shrnkr-O3-all-support": {
+      "arms": [
+        "all",
+        "support"
+      ],
+      "binary": {
+        "all": "3d8671ba005bc80a3486c4a3173fd007c531c87a9538a5942ddc7aa54469f1bc",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            0.8434268811923495,
+            1.0214641807530684
+          ],
+          "geomean": 0.9322871188243393,
+          "sum": [
+            62.715950342,
+            58.426658614000004
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            0.8382177163119136,
+            1.0161213210701938
+          ],
+          "geomean": 0.926653306052319,
+          "sum": [
+            59.784469,
+            55.363599
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.588121146992211,
+            1.8178888424795694
+          ],
+          "geomean": 1.6952242354216265,
+          "sum": [
+            506984,
+            855672
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.0990934934773708,
+            1.1597939148877245
+          ],
+          "geomean": 1.1303134345908696,
+          "sum": [
+            759320,
+            859424
+          ]
+        },
+        "wall": {
+          "ci95": [
+            0.8436245369730307,
+            1.0194242196110286
+          ],
+          "geomean": 0.9314953318997238,
+          "sum": [
+            62.86108304793015,
+            58.50620701815933
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "family",
+      "summary": {
+        "Contexts": {
+          "after": 12812,
+          "before": 12812,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 15,
+          "before": 15,
+          "fewer": 0,
+          "more": 0
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 93335,
+          "before": 93335,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "all": {
+          "attempts": 15,
+          "du_hit": 15454,
+          "du_total": 19063,
+          "jumps_hit": 2286,
+          "jumps_total": 2310,
+          "ok": 15,
+          "par2": 62.86108304793015,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "choices": {
+          "after": 3945,
+          "before": 3945,
+          "fewer": 0,
+          "more": 0
+        },
+        "common": {
+          "active": 15,
+          "bound_slots": 150,
+          "changed_loop_set": 0,
+          "changed_tac": 15,
+          "changed_widths": 0,
+          "du_shapes": 0,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "programs": 15,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 0,
+          "added_true": 0,
+          "after": 15454,
+          "after_unique_true": 12627,
+          "after_unsupported": 3609,
+          "before": 15454,
+          "before_unique_true": 12627,
+          "before_unsupported": 3609,
+          "changed": 15,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 69578,
+          "predictions_before": 69638,
+          "removed": 60,
+          "removed_jump": 60,
+          "total": 19063
+        },
+        "edges": {
+          "after": 104017,
+          "before": 104017,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 210,
+          "all_bad_after": 0,
+          "all_bad_before": 0,
+          "before": 210,
+          "better": 0,
+          "removed": 0,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 616529,
+          "before": 616529,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 2286,
+          "after_unique_true": 1714,
+          "after_unsupported": 24,
+          "before": 2286,
+          "before_unique_true": 1714,
+          "before_unsupported": 24,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 5563,
+          "predictions_before": 5563,
+          "removed": 0,
+          "total": 2310
+        },
+        "outputs": {
+          "after": 719857,
+          "before": 719857,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 7424,
+          "before": 7424,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 1215,
+          "before": 1215,
+          "fewer": 0,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 719857,
+          "before": 719857,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 15,
+          "du_hit": 15454,
+          "du_total": 19063,
+          "jumps_hit": 2286,
+          "jumps_total": 2310,
+          "ok": 15,
+          "par2": 58.50620701815933,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "targets": {
+          "after": 74311,
+          "before": 74311,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {}
+      }
+    },
     "family-shrnkr-O3-base-all": {
       "arms": [
         "base",
@@ -6668,6 +8653,253 @@
           "before": 719857,
           "fewer": 0,
           "more": 0
+        },
+        "targets": {
+          "after": 74311,
+          "before": 74311,
+          "fewer": 0,
+          "more": 0
+        },
+        "widths": {}
+      }
+    },
+    "family-shrnkr-O3-base-support": {
+      "arms": [
+        "base",
+        "support"
+      ],
+      "binary": {
+        "base": "c2d00c815303b1ed9432efb88b7fb1b1566deba9ff3a82c3d8a0756703a63a33",
+        "support": "916d710011fbd143fd74d61532b67e8a08d8e4e6bee8e7a5b075cce054b51674"
+      },
+      "costs": {
+        "cpu": {
+          "ci95": [
+            0.9885558065332386,
+            1.1416688760344906
+          ],
+          "geomean": 1.0652048655227482,
+          "sum": [
+            55.029247859,
+            58.426658614000004
+          ]
+        },
+        "host_cpu": {
+          "ci95": [
+            0.943805925069694,
+            1.094583107645827
+          ],
+          "geomean": 1.0186039431121645,
+          "sum": [
+            54.522345,
+            55.363599
+          ]
+        },
+        "parent_hwm": {
+          "ci95": [
+            1.569613572034786,
+            1.890670774949019
+          ],
+          "geomean": 1.7101504812887733,
+          "sum": [
+            508584,
+            855672
+          ]
+        },
+        "rss": {
+          "ci95": [
+            1.0295406308796857,
+            1.085544608921889
+          ],
+          "geomean": 1.0580883552160374,
+          "sum": [
+            811140,
+            859424
+          ]
+        },
+        "wall": {
+          "ci95": [
+            0.9884211445051272,
+            1.1412898247727403
+          ],
+          "geomean": 1.063883139567922,
+          "sum": [
+            55.17932703811675,
+            58.50620701815933
+          ]
+        }
+      },
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "family",
+      "summary": {
+        "Contexts": {
+          "after": 12812,
+          "before": 12812,
+          "fewer": 0,
+          "more": 0
+        },
+        "DataFlowImprecision": {
+          "after": 15,
+          "before": 0,
+          "fewer": 0,
+          "more": 15
+        },
+        "MissingJumpTargetAnyCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "PolymorphicTargetSameCtx": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "ReachableUnderContext": {
+          "after": 93335,
+          "before": 93335,
+          "fewer": 0,
+          "more": 0
+        },
+        "StmtMissingOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "UnknownOperand": {
+          "after": 0,
+          "before": 0,
+          "fewer": 0,
+          "more": 0
+        },
+        "base": {
+          "attempts": 15,
+          "du_hit": 15304,
+          "du_total": 19063,
+          "jumps_hit": 2286,
+          "jumps_total": 2310,
+          "ok": 15,
+          "par2": 55.17932703811675,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "choices": {
+          "after": 3945,
+          "before": 7094,
+          "fewer": 15,
+          "more": 0
+        },
+        "common": {
+          "active": 15,
+          "bound_slots": 150,
+          "changed_loop_set": 0,
+          "changed_tac": 15,
+          "changed_widths": 15,
+          "du_shapes": 1,
+          "illegal_shapes": 1,
+          "jumps_shapes": 0,
+          "programs": 15,
+          "widths_shapes": 0
+        },
+        "du": {
+          "added": 4785,
+          "added_data": 4515,
+          "added_jump": 270,
+          "added_true": 150,
+          "after": 15454,
+          "after_unique_true": 12627,
+          "after_unsupported": 3609,
+          "before": 15304,
+          "before_unique_true": 12612,
+          "before_unsupported": 3609,
+          "changed": 15,
+          "gain_programs": 15,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 69578,
+          "predictions_before": 65873,
+          "removed": 1080,
+          "removed_data": 825,
+          "removed_jump": 255,
+          "total": 19063
+        },
+        "edges": {
+          "after": 104017,
+          "before": 104017,
+          "fewer": 0,
+          "more": 0
+        },
+        "illegal": {
+          "added": 0,
+          "after": 210,
+          "all_bad_after": 0,
+          "all_bad_before": 30,
+          "before": 270,
+          "better": 15,
+          "removed": 60,
+          "worse": 0
+        },
+        "inputs": {
+          "after": 616529,
+          "before": 616529,
+          "fewer": 0,
+          "more": 0
+        },
+        "jumps": {
+          "added": 0,
+          "added_true": 0,
+          "after": 2286,
+          "after_unique_true": 1714,
+          "after_unsupported": 24,
+          "before": 2286,
+          "before_unique_true": 1714,
+          "before_unsupported": 24,
+          "changed": 0,
+          "gain_programs": 0,
+          "loss_programs": 0,
+          "lost_true": 0,
+          "predictions_after": 5563,
+          "predictions_before": 5563,
+          "removed": 0,
+          "total": 2310
+        },
+        "outputs": {
+          "after": 719857,
+          "before": 719857,
+          "fewer": 0,
+          "more": 0
+        },
+        "paths": {
+          "after": 7424,
+          "before": 7424,
+          "fewer": 0,
+          "more": 0
+        },
+        "phi": {
+          "after": 1215,
+          "before": 1290,
+          "fewer": 15,
+          "more": 0
+        },
+        "pre_outputs": {
+          "after": 719857,
+          "before": 719857,
+          "fewer": 0,
+          "more": 0
+        },
+        "support": {
+          "attempts": 15,
+          "du_hit": 15454,
+          "du_total": 19063,
+          "jumps_hit": 2286,
+          "jumps_total": 2310,
+          "ok": 15,
+          "par2": 58.50620701815933,
+          "width_hits": 0,
+          "width_labels": 0
         },
         "targets": {
           "after": 74311,
@@ -7657,6 +9889,46 @@
           "more": 0
         },
         "widths": {}
+      }
+    },
+    "sbold-shrnkr-O3-base-all": {
+      "arms": [
+        "base",
+        "all"
+      ],
+      "binary": {
+        "all": "3d8671ba005bc80a3486c4a3173fd007c531c87a9538a5942ddc7aa54469f1bc",
+        "base": "c2d00c815303b1ed9432efb88b7fb1b1566deba9ff3a82c3d8a0756703a63a33"
+      },
+      "costs": {},
+      "optimization": "O3",
+      "policy": "shrnkr",
+      "suite": "sbold",
+      "summary": {
+        "all": {
+          "attempts": 1,
+          "du_total": 0,
+          "jumps_total": 0,
+          "par2": 90.16951039014384,
+          "timeout": 1,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "base": {
+          "attempts": 1,
+          "du_total": 0,
+          "jumps_total": 0,
+          "par2": 90.05219421675429,
+          "timeout": 1,
+          "width_hits": 0,
+          "width_labels": 0
+        },
+        "common": {
+          "du_shapes": 0,
+          "illegal_shapes": 0,
+          "jumps_shapes": 0,
+          "widths_shapes": 0
+        }
       }
     }
   },

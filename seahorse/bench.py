@@ -85,6 +85,7 @@ def run(raw, work, binary, env, depth, stage, limit=45):
         for name, blob in [("ExitOrigin", effect.origins), ("FrameExit", effect.frames)]:
             (inputs / (name + ".facts")).write_bytes(blob)
             extra[name] = sha(blob)
+        (inputs / "RelativeUse.facts").write_bytes(effect.uses)
         counts = effect.counts
     ready = time.monotonic()
     front_cpu = time.process_time() - cpu
@@ -138,7 +139,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("binary", type=Path, help="native solver built with the --measure overlay")
     cli.add_argument("runtime", type=Path, help="hex runtime file")
-    cli.add_argument("stage", choices=("base", "off", "width", "target", "all"))
+    cli.add_argument("stage", choices=("base", "off", "width", "target", "all", "support"))
     cli.add_argument("--depth", type=int, default=20)
     cli.add_argument("--limit", type=int, default=45)
     args = cli.parse_args()

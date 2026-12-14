@@ -27,3 +27,46 @@ The fixture lookup key is the SHA-256 of the decoded bytes. [The fixture oracle]
 In the example, inspect the raw instruction at PC 94 (0x5e) with operand zero. The first two elements of each DU triple are the use PC and operand number. The third is the producer PC. Check the actual sets, not just their sizes. Wall time and CPU in each JSON record include fact preparation, the evidence pass and the native process through export. They exclude construction of the executables and scoring. The off arm still computes the evidence, then withholds it. The base arm does not compute it.
 
 The research runs cap the backend at 45 seconds, each worker at 6 GiB virtual memory and each solver at one thread. Apply the same memory budget (for example, ulimit -v 6291456 in a subshell) when reproducing the timing experiment. Local timings depend on compiler options and concurrency. The full historical execution archive and the external compiler dataset are not redistributed here.
+
+## Optional internal constraints and global model
+
+For the support arm create a separate engine with both --measure and --support. Build it with the same flags. Use the support stage in bench.py, or run facts.py with --stage support. RelativeUse.facts associates a fragment entry, a raw use instruction and its operand with an incoming slot number. The value −1 represents a locally created definition. A missing support row imposes no constraint. The module derives its constraints from bytecode alone.
+
+The [global model](LOCAL-GLOBAL.md) is an independent experiment. It requires no installed solver. Run the tests to compare the explicit, guarded and sparse analyses on the complete fixture sets.
+
+~~~bash
+make -C seahorse check
+cd seahorse/model
+python3 -B - <<'PY'
+from families import pending
+from semantics import blocks, reference
+from sparse import Sparse
+for family in ("select","drain"):
+    model=blocks(pending(12,family), predicates=True)
+    oracle, sizes=reference(model,limit=150000)
+    analysis=Sparse(model,limit=1500000)
+    assert analysis.solve()==oracle
+    print(family, sizes, analysis.stats())
+PY
+~~~
+
+To inspect the original upstream relations used by the paired intervention, append logic/observe.dl from this directory to the **temporary measured baseline's** logic/main.dl before building its solver. Keep each arm's emitted tables separate. For each relation, sort the tab-separated lines as bytes, remove final newlines, then join the lines with a single newline. The reported comparison hash uses SHA-256 over the concatenation of each relation name, a zero byte, its sorted data and another zero byte, in the listed order. The local constant table named vals is retained separately and is deliberately outside that comparison. The controls and expectations for both orientations are in evidence/controls.json.
+
+The default of blocks(raw) is the label-only abstraction. Select blocks(raw, predicates=True) to include the zero/nonzero tests in LOCAL-GLOBAL.md. The following prints the first twin and its two fixed points. Tags and producer PCs in the model use the positive code PC+1. Use Answer.jumps() for ordinary byte offsets.
+
+~~~bash
+cd seahorse/model
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+from semantics import blocks
+from sparse import Sparse
+from selection import minimum
+rows = json.loads(Path("../evidence/watermark.json").read_text())["comparisons"]
+example = next(x for x in rows if x["sha256"].startswith("71a4a"))
+for version in ("program", "flipped"):
+    program = blocks(bytes.fromhex(example[version]), predicates=True)
+    solver = Sparse(program)
+    print(version, sorted(solver.solve().jumps()), minimum(program))
+PY
+~~~

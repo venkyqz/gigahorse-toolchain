@@ -1,0 +1,39 @@
+{
+  "arms": {
+    "all": {
+      "after": 2016704,
+      "backend": "capped",
+      "before": 1004916,
+      "compiled": true,
+      "matches": 8,
+      "methods": 11,
+      "runtime_size": 16657,
+      "source": "2e45cf72e4211f1d0d5c2699598bc6c35d2378d35f9b657a2528e95db70cbb48",
+      "status": "done"
+    },
+    "base": {
+      "after": 2016704,
+      "backend": "capped",
+      "before": 1004916,
+      "compiled": true,
+      "matches": 8,
+      "methods": 11,
+      "runtime_size": 16657,
+      "source": "2e45cf72e4211f1d0d5c2699598bc6c35d2378d35f9b657a2528e95db70cbb48",
+      "status": "done"
+    },
+    "support": {
+      "after": 2016704,
+      "backend": "capped",
+      "before": 1004916,
+      "compiled": true,
+      "matches": 8,
+      "methods": 11,
+      "runtime_size": 16657,
+      "source": "2e45cf72e4211f1d0d5c2699598bc6c35d2378d35f9b657a2528e95db70cbb48",
+      "status": "done"
+    }
+  },
+  "mode": "render-api",
+  "ref": "96a8bb7a419851396835f0f568bc8070c1dd18b7"
+}

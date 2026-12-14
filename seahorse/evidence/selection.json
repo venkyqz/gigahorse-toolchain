@@ -1,0 +1,614 @@
+[
+  {
+    "key": "06829fd8408cfd23f62dc48ed976827f281a54de2d1dd3806527aed588626e85",
+    "family": "flipped_same_target",
+    "choices": [
+      39,
+      40,
+      42
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        39
+      ]
+    }
+  },
+  {
+    "key": "144ff2ce32b8e593acff46e03b3f809ea9024b1cb84e042147ff9845398cdf2c",
+    "family": "flipped_same_target",
+    "choices": [
+      48,
+      49,
+      51
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        48
+      ]
+    }
+  },
+  {
+    "key": "2b5342dbe87d37f7d3b79bddefb3bbad159b479351789131b4801afe76032124",
+    "family": "same_target",
+    "choices": [
+      47,
+      48,
+      50
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        47
+      ]
+    }
+  },
+  {
+    "key": "3baa5e46d768be6e5801720dfee0746308677d3a7da56a9482014315d57bbd86",
+    "family": "flipped_same_target",
+    "choices": [
+      31,
+      32,
+      34
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        31
+      ]
+    }
+  },
+  {
+    "key": "3f2d880bb94b81c6dbfc9340fba245b47bc2068048984f478808a958e4b3bc05",
+    "family": "flipped_opposite",
+    "choices": [
+      31,
+      32,
+      34
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        31
+      ],
+      "sources": [
+        31
+      ]
+    }
+  },
+  {
+    "key": "43a90c4e60257c8664f466ca0adbecef8af8700f99988d3d3aa1e689adea6a3e",
+    "family": "repeated_input",
+    "choices": [
+      47,
+      48,
+      50
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        48,
+        50
+      ]
+    }
+  },
+  {
+    "key": "4ae82194f9a28cc958642e1366803588aab14db9763255afeac11912867cd934",
+    "family": "independent",
+    "choices": [
+      47,
+      48,
+      50
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        48,
+        50
+      ]
+    }
+  },
+  {
+    "key": "5123c7b78d88b86a632407e074d57ea139d652c35dbcdaded782505c657ecc8f",
+    "family": "same_target",
+    "choices": [
+      31,
+      32,
+      34
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        31
+      ]
+    }
+  },
+  {
+    "key": "53ce1236b25d41a1e7e223654b2a02c4baaf5c311b79accf6f34b8218c20de21",
+    "family": "flipped_opposite",
+    "choices": [
+      40,
+      41,
+      43
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        40
+      ],
+      "sources": [
+        40
+      ]
+    }
+  },
+  {
+    "key": "5dd5d3df699c6d2ba20bc1fd38dfdf20671659988fdaa7c99bc4afdd3150a595",
+    "family": "independent",
+    "choices": [
+      40,
+      41,
+      43
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        41,
+        43
+      ]
+    }
+  },
+  {
+    "key": "5df7c9ec63b01829b58d826a773ab9c1a065999ecfce9b16017ae14a08bcba4e",
+    "family": "same_target",
+    "choices": [
+      39,
+      40,
+      42
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        39
+      ]
+    }
+  },
+  {
+    "key": "6b804b19cc8d66b0cca4c6b5dcad2386a2c4d5166854de9cb9d2df4e9d66787d",
+    "family": "repeated_input",
+    "choices": [
+      56,
+      57,
+      59
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        57,
+        59
+      ]
+    }
+  },
+  {
+    "key": "6da8eb03cc2c228abc44bcc7fcbb8a1ccbc313bb7bd1ad903b4087b4d01fd716",
+    "family": "opposite",
+    "choices": [
+      39,
+      40,
+      42
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        39
+      ],
+      "sources": [
+        39
+      ]
+    }
+  },
+  {
+    "key": "71a4a241a7f0401babd822d1cd3bcb1d08f6727e1101e6258d26ef41dfd2d023",
+    "family": "opposite",
+    "choices": [
+      31,
+      32,
+      34
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        31
+      ],
+      "sources": [
+        31
+      ]
+    }
+  },
+  {
+    "key": "71eda67509f3cb2852a9ca8aaec8201d33bbdd411475d5670a92083c76725bfe",
+    "family": "flipped_same_target",
+    "choices": [
+      32,
+      33,
+      35
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        32
+      ]
+    }
+  },
+  {
+    "key": "80cf4ab6d10151b3e8ccfc56845d763fead1031bca6a0d8f1959aa6f565462c1",
+    "family": "opposite",
+    "choices": [
+      40,
+      41,
+      43
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        40
+      ],
+      "sources": [
+        40
+      ]
+    }
+  },
+  {
+    "key": "85075d2b484ae364fbd1e647352dcd8a0e11210c86211ee57d02bbd086a9165d",
+    "family": "flipped_opposite",
+    "choices": [
+      39,
+      40,
+      42
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        39
+      ],
+      "sources": [
+        39
+      ]
+    }
+  },
+  {
+    "key": "8586eba0f748e06f35b8c81daaf3a649e9d1df94f47958f2f17d9a648f57d52e",
+    "family": "independent",
+    "choices": [
+      55,
+      56,
+      58
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        56,
+        58
+      ]
+    }
+  },
+  {
+    "key": "aabf2293eba5a4afb031c685271a501b950270b625dda3ece2b6e1abc133424c",
+    "family": "opposite",
+    "choices": [
+      48,
+      49,
+      51
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        48
+      ],
+      "sources": [
+        48
+      ]
+    }
+  },
+  {
+    "key": "abd84807c0945ce99930baa78ee0225fec30d8ef9bb6f3c14c0d028707c7a443",
+    "family": "repeated_input",
+    "choices": [
+      39,
+      40,
+      42
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        40,
+        42
+      ]
+    }
+  },
+  {
+    "key": "ac7f290aecab8ed23d2a954bca3a4447eddbc39a54322d2382f91b935d0f1aeb",
+    "family": "opposite",
+    "choices": [
+      32,
+      33,
+      35
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        32
+      ],
+      "sources": [
+        32
+      ]
+    }
+  },
+  {
+    "key": "b0856220a7235fc0ebffc8b8ede55f74326752548413ab83ac962bc337b357e1",
+    "family": "repeated_input",
+    "choices": [
+      48,
+      49,
+      51
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        49,
+        51
+      ]
+    }
+  },
+  {
+    "key": "bf2eb4b992bbf5716606864f59921de9de98acc2e5c05e072ad52a7889e733fa",
+    "family": "independent",
+    "choices": [
+      39,
+      40,
+      42
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        40,
+        42
+      ]
+    }
+  },
+  {
+    "key": "bf3adef77050ceda20ee0f374f240ae8e9071504a8ac873ef71971b63a9af908",
+    "family": "independent",
+    "choices": [
+      56,
+      57,
+      59
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        57,
+        59
+      ]
+    }
+  },
+  {
+    "key": "c1d62a9a1b57838a88515b3299e2646e16e80744abc4223875eac277f71a0cb7",
+    "family": "flipped_same_target",
+    "choices": [
+      40,
+      41,
+      43
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        40
+      ]
+    }
+  },
+  {
+    "key": "c2435a6b84be36ea58dcc04c7d7c16cc285b71780616dbc798739f0833063ac8",
+    "family": "repeated_input",
+    "choices": [
+      55,
+      56,
+      58
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        56,
+        58
+      ]
+    }
+  },
+  {
+    "key": "c6cd4c18adeeb9271952f8a4dd69eb3f607de29640bd91192038bbf60d0997d2",
+    "family": "repeated_input",
+    "choices": [
+      40,
+      41,
+      43
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        41,
+        43
+      ]
+    }
+  },
+  {
+    "key": "d1244d2e094a806c7dca2686c3feff60a4f42606acf2ec4733e2036b79abfd9c",
+    "family": "flipped_opposite",
+    "choices": [
+      32,
+      33,
+      35
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        32
+      ],
+      "sources": [
+        32
+      ]
+    }
+  },
+  {
+    "key": "d3760b5d849af5e8ec15d3318ed9f66fdd45efc7d0c2e81c4ad333e27c8fddd2",
+    "family": "flipped_opposite",
+    "choices": [
+      47,
+      48,
+      50
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        47
+      ],
+      "sources": [
+        47
+      ]
+    }
+  },
+  {
+    "key": "d95a8e6b01cd6e0b4c63bb05973ff3f04e67e65f3edac56a6a34474ec752d62b",
+    "family": "independent",
+    "choices": [
+      48,
+      49,
+      51
+    ],
+    "tried": 7,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        49,
+        51
+      ]
+    }
+  },
+  {
+    "key": "e646343c27e83dbff97dee84c932f19e8fd5f7499b584fed544bf870b3bfa440",
+    "family": "same_target",
+    "choices": [
+      48,
+      49,
+      51
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        48
+      ]
+    }
+  },
+  {
+    "key": "e87b93b4878f8c09a15949950c98f57841ef2d73502c7a1fc47dd52a6c36cead",
+    "family": "flipped_opposite",
+    "choices": [
+      48,
+      49,
+      51
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        48
+      ],
+      "sources": [
+        48
+      ]
+    }
+  },
+  {
+    "key": "ebaf7c04480599c50516c6d3d3984da54bb9314287edda7f3e95ef0ff6854b07",
+    "family": "same_target",
+    "choices": [
+      32,
+      33,
+      35
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        32
+      ]
+    }
+  },
+  {
+    "key": "ef4276f72fe19ce086c89fd473a17830305d20f856debd37abb3001814ecd9ec",
+    "family": "flipped_same_target",
+    "choices": [
+      47,
+      48,
+      50
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        47
+      ]
+    }
+  },
+  {
+    "key": "f6d04aaedbab0e8e04f8cf0c5838bd578e2f54472c940ff7ca2061fdbfc61842",
+    "family": "opposite",
+    "choices": [
+      47,
+      48,
+      50
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [
+        47
+      ],
+      "sources": [
+        47
+      ]
+    }
+  },
+  {
+    "key": "f6d3197e4129d9bc62449b0a11cde51780dd5493b2d0f088cb183c5518029b06",
+    "family": "same_target",
+    "choices": [
+      40,
+      41,
+      43
+    ],
+    "tried": 2,
+    "minimum": {
+      "cfg": [],
+      "sources": [
+        40
+      ]
+    }
+  }
+]

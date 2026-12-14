@@ -1,0 +1,40 @@
+// Optional read-only global fixed point observations for the twin study.
+.output global.ReachableContext(IO="file",filename="reach.csv")
+
+.output global.BlockEdge(IO="file",filename="edge.csv")
+
+.output global.BlockInputContents(IO="file",filename="stack.csv")
+
+.output global.BlockJumpValidTarget(IO="file",filename="jump.csv")
+
+.output global.sens.local.PrivateFunctionCall(IO="file",filename="calls.csv")
+
+.output global.sens.local.PrivateFunctionReturn(IO="file",filename="returns.csv")
+
+.output postTrans.BasicBlock_Tail(IO="file",filename="tail.csv")
+
+.output PreTransStatement_OriginalStatement(IO="file",filename="origin.csv")
+
+.output blockCloner.Block_OriginalBlock(IO="file",filename="blocks.csv")
+
+.output postTrans.Statement_Defines(IO="file",filename="defines.csv")
+
+.output postTrans.Statement_Block(IO="file",filename="owner.csv")
+
+.output postTrans.Statement_Uses_Local(IO="file",filename="uses.csv")
+
+.output postTrans.BlockOutLocalStackContents(IO="file",filename="transfer.csv")
+
+.output postTrans.Variable_Value(IO="file",filename="vals.csv")
+
+.output postTrans.BlockPopDelta(IO="file",filename="need.csv")
+
+.output postTrans.BlockStackDelta(IO="file",filename="delta.csv")
+
+.output incompleteGlobal.NeedToAddCtxAtEdge(IO="file",filename="extra.csv")
+
+.output incompleteGlobal.BlockInputContents(IO="file",filename="incomplete.csv")
+
+.output global.VariableToModel(IO="file",filename="variable.csv")
+
+.output global.ImpreciseBlockInputContentsIndex(IO="file",filename="imprecise.csv")

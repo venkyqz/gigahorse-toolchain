@@ -1,0 +1,218 @@
+[
+  {
+    "explicit": {
+      "control_states": 27,
+      "states": 27
+    },
+    "family": "select",
+    "n": 2,
+    "sparse": {
+      "all_slots": 35,
+      "facts": 14,
+      "guards": 25,
+      "max_guard": 1,
+      "points": 11,
+      "reachable_guards": 25,
+      "requested_slots": 7,
+      "work": 71
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 187,
+      "states": 187
+    },
+    "family": "select",
+    "n": 4,
+    "sparse": {
+      "all_slots": 242,
+      "facts": 62,
+      "guards": 83,
+      "max_guard": 1,
+      "points": 21,
+      "reachable_guards": 83,
+      "requested_slots": 31,
+      "work": 259
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 1019,
+      "states": 1019
+    },
+    "family": "select",
+    "n": 6,
+    "sparse": {
+      "all_slots": 765,
+      "facts": 142,
+      "guards": 173,
+      "max_guard": 1,
+      "points": 31,
+      "reachable_guards": 173,
+      "requested_slots": 71,
+      "work": 559
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 5115,
+      "states": 5115
+    },
+    "family": "select",
+    "n": 8,
+    "sparse": {
+      "all_slots": 1748,
+      "facts": 254,
+      "guards": 295,
+      "max_guard": 1,
+      "points": 41,
+      "reachable_guards": 295,
+      "requested_slots": 127,
+      "work": 971
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 24571,
+      "states": 24571
+    },
+    "family": "select",
+    "n": 10,
+    "sparse": {
+      "all_slots": 3335,
+      "facts": 398,
+      "guards": 449,
+      "max_guard": 1,
+      "points": 51,
+      "reachable_guards": 449,
+      "requested_slots": 199,
+      "work": 1495
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 114683,
+      "states": 114683
+    },
+    "family": "select",
+    "n": 12,
+    "sparse": {
+      "all_slots": 5670,
+      "facts": 574,
+      "guards": 635,
+      "max_guard": 1,
+      "points": 61,
+      "reachable_guards": 635,
+      "requested_slots": 287,
+      "work": 2131
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 19,
+      "states": 19
+    },
+    "family": "drain",
+    "n": 2,
+    "sparse": {
+      "all_slots": 29,
+      "facts": 16,
+      "guards": 27,
+      "max_guard": 2,
+      "points": 11,
+      "reachable_guards": 27,
+      "requested_slots": 8,
+      "work": 78
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 91,
+      "states": 91
+    },
+    "family": "drain",
+    "n": 4,
+    "sparse": {
+      "all_slots": 434,
+      "facts": 140,
+      "guards": 161,
+      "max_guard": 4,
+      "points": 21,
+      "reachable_guards": 161,
+      "requested_slots": 70,
+      "work": 532
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 379,
+      "states": 379
+    },
+    "family": "drain",
+    "n": 6,
+    "sparse": {
+      "all_slots": 3267,
+      "facts": 696,
+      "guards": 727,
+      "max_guard": 6,
+      "points": 31,
+      "reachable_guards": 727,
+      "requested_slots": 348,
+      "work": 2498
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 1531,
+      "states": 1531
+    },
+    "family": "drain",
+    "n": 8,
+    "sparse": {
+      "all_slots": 19328,
+      "facts": 2980,
+      "guards": 3021,
+      "max_guard": 8,
+      "points": 41,
+      "reachable_guards": 3021,
+      "requested_slots": 1490,
+      "work": 10512
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 6139,
+      "states": 6139
+    },
+    "family": "drain",
+    "n": 10,
+    "sparse": {
+      "all_slots": 102185,
+      "facts": 12176,
+      "guards": 12227,
+      "max_guard": 10,
+      "points": 51,
+      "reachable_guards": 12227,
+      "requested_slots": 6088,
+      "work": 42718
+    }
+  },
+  {
+    "explicit": {
+      "control_states": 24571,
+      "states": 24571
+    },
+    "family": "drain",
+    "n": 12,
+    "sparse": {
+      "all_slots": 507582,
+      "facts": 49020,
+      "guards": 49081,
+      "max_guard": 12,
+      "points": 61,
+      "reachable_guards": 49081,
+      "requested_slots": 24510,
+      "work": 171692
+    }
+  }
+]

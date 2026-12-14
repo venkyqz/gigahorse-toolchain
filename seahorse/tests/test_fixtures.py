@@ -56,6 +56,17 @@ class Fixtures(unittest.TestCase):
             actual = tuple(sum(r[arm][k] for r in outcomes.values()) for k in ("tp", "fp", "fn"))
             self.assertEqual(actual, expected)
 
+    def test_internal_support_is_a_separate_projection(self):
+        key = "preload-guard-0-4"
+        raw = next(code for name, code, _ in factorial() if name == key)
+        old = execute(raw, "all")
+        new = execute(raw, "support")
+        self.assertEqual(
+            (new.frames, new.origins, new.tuples), (old.frames, old.origins, old.tuples)
+        )
+        self.assertFalse(old.uses)
+        self.assertEqual(set(new.uses.splitlines()), {b"0x20\t0x60\t0\t-1", b"0x20\t0x62\t0\t-1"})
+
     def test_native_replay(self):
         cases = json.loads((HERE / "evidence/revisit.json").read_text())["examples"]
         self.assertEqual(len(cases), 15)

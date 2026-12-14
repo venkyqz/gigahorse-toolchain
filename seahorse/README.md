@@ -2,7 +2,9 @@
 
 [Upstream Gigahorse](https://github.com/nevillegrech/gigahorse-toolchain/commit/96a8bb7a419851396835f0f568bc8070c1dd18b7) is the parent of this research branch. The host remains unchanged. All code for this experiment lives in this directory.
 
-[研究问题、挑战与方法](RESEARCH.md) · [实证与边界](EVALUATION.md) · [重现实验](REPRODUCE.md)
+[核心研究问题与联合固定点](LOCAL-GLOBAL.md) · [过程恢复反例](RESEARCH.md) · [实证与边界](EVALUATION.md) · [重现实验](REPRODUCE.md)
+
+**Two experimental scopes.** The standalone [model](model/) compiles branch predicates and stack substitutions together, then discovers control edges and requested words in one fixed point. It has a precision result on controlled examples and an adverse cost result on historical programs. The native overlay described below is an earlier post-CFG transfer experiment. Keep the two performance claims separate.
 
 **Research question.** When execution enters a block repeatedly with different pending continuations, what information must survive a join to recover both the reachable returns and the definitions passed through them?
 
@@ -44,7 +46,7 @@ LD_LIBRARY_PATH="$engine/souffle-addon" "$run/native" --facts="$FACTS" --output=
 | off | None |
 | width | Uniform stack effects for closed, re-entered fragments |
 | target | Width and the invariant source of the consumed destination |
-| all | Width and all unanimous incoming-slot bindings, including results |
+| all | Width and all unanimous incoming-slot bindings, including results |\n| support | Also exclude incompatible formal inputs in shared blocks. Requires the --support overlay |
 
 FrameExit.facts contains the entry, exit instruction, consumed count and produced count. ExitOrigin.facts contains the entry, exit instruction, port and input slot. Port 0 is the destination. Port n+1 is result n. The separate ReturnTuples.tsv audit file gives the entry, exit and producer vector, destination first. Negative values encode input slot i as −(i+1), positive values encode a local definition at p as p+1. The tuple file is not a solver input.
 

@@ -31,10 +31,29 @@ def instrument(original):
     )
 
 
-def install(dest, *, baseline=False, measure=False):
+def internal_constraints(text):
+    rules = HERE / "logic"
+    anchor = ".comp FunctionalStackAnalysis {"
+    text = replace_once(
+        text,
+        anchor,
+        (rules / "domain.dl").read_text() + "\n" + anchor + "\n" + (rules / "join.dl").read_text(),
+    )
+    return replace_once(
+        text,
+        "!EntryOrigin(next,index,_),",
+        "!EntryOrigin(next,index,_), !IncompatibleEntry(next,index,variable),",
+    )
+
+
+def install(dest, *, baseline=False, measure=False, support=False):
     source = HERE.parent
     path = source / "logic/functions.dl"
     updated = path.read_text() if baseline else instrument(path.read_text())
+    if support:
+        if baseline:
+            raise ValueError("baseline cannot include internal constraints")
+        updated = internal_constraints(updated)
     dest.mkdir(parents=True, exist_ok=False)
     shutil.copytree(source / "logic", dest / "logic")
     shutil.copytree(source / "clientlib", dest / "clientlib")
@@ -47,6 +66,10 @@ def install(dest, *, baseline=False, measure=False):
             )
         if measure:
             stream.write("\n" + (HERE / "logic/measure.dl").read_text())
+        if support:
+            stream.write(
+                '\n.output lastFunctional.IncompatibleEntry(IO="file",filename="IncompatibleEntry.csv")\n'
+            )
 
 
 if __name__ == "__main__":
@@ -58,5 +81,13 @@ if __name__ == "__main__":
         action="store_true",
         help="export the same evaluation relations on both engines",
     )
+    cli.add_argument(
+        "--support", action="store_true", help="enable experimental internal-use restrictions"
+    )
     args = cli.parse_args()
-    install(args.destination.resolve(), baseline=args.baseline, measure=args.measure)
+    install(
+        args.destination.resolve(),
+        baseline=args.baseline,
+        measure=args.measure,
+        support=args.support,
+    )
