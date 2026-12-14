@@ -31,22 +31,32 @@ def instrument(original):
     )
 
 
-def install(dest):
+def install(dest, *, baseline=False, measure=False):
     source = HERE.parent
     path = source / "logic/functions.dl"
-    updated = instrument(path.read_text())
+    updated = path.read_text() if baseline else instrument(path.read_text())
     dest.mkdir(parents=True, exist_ok=False)
     shutil.copytree(source / "logic", dest / "logic")
     shutil.copytree(source / "clientlib", dest / "clientlib")
     (dest / "souffle-addon").symlink_to(source / "souffle-addon", target_is_directory=True)
     (dest / "logic/functions.dl").write_text(updated)
     with (dest / "logic/main.dl").open("a") as stream:
-        stream.write(
-            '\n.output ExitSlot\n.output lastFunctional.EntryOrigin(IO="file",filename="AppliedOrigin.csv")\n'
-        )
+        if not baseline:
+            stream.write(
+                '\n.output ExitSlot\n.output lastFunctional.EntryOrigin(IO="file",filename="AppliedOrigin.csv")\n'
+            )
+        if measure:
+            stream.write("\n" + (HERE / "logic/measure.dl").read_text())
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("destination", type=Path, help="new directory for a separate logic tree")
-    install(cli.parse_args().destination.resolve())
+    cli.add_argument("--baseline", action="store_true", help="leave original stack rules untouched")
+    cli.add_argument(
+        "--measure",
+        action="store_true",
+        help="export the same evaluation relations on both engines",
+    )
+    args = cli.parse_args()
+    install(args.destination.resolve(), baseline=args.baseline, measure=args.measure)

@@ -9,4 +9,4 @@ build/%.so: src/%.cpp src/bytecode.hpp src/transfer.hpp src/region.hpp
 	$(CXX) $(CXXFLAGS) -shared $< -o $@
 
 check: all
-	python3 -BI tests/test_transport.py
+	python3 -BI -m unittest discover -s tests

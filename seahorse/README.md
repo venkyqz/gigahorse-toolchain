@@ -2,6 +2,8 @@
 
 [Upstream Gigahorse](https://github.com/nevillegrech/gigahorse-toolchain/commit/96a8bb7a419851396835f0f568bc8070c1dd18b7) is the parent of this research branch. The host remains unchanged. All code for this experiment lives in this directory.
 
+[研究问题、挑战与方法](RESEARCH.md) · [实证与边界](EVALUATION.md) · [重现实验](REPRODUCE.md)
+
 **Research question.** When execution enters a block repeatedly with different pending continuations, what information must survive a join to recover both the reachable returns and the definitions passed through them?
 
 **Challenge.** A local cycle can represent progress through a sequence of distinct return addresses. Recording a loop header once can suppress a necessary revisit. Relaxing that bound may expose several candidate stack effects. Independently minimizing the input and output counts can then create a pair no path produced. Even correct counts alone do not identify the returned words.
