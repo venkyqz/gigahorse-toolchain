@@ -47,6 +47,7 @@ class Block:
 
 class Program(dict):
     truth: dict[int, bool]
+    polarity: dict[int, tuple[int, bool]]
 
 
 def possible(program, producer, wanted):
@@ -77,6 +78,7 @@ def blocks(code, *, predicates=False):
         + [len(ops)]
     )
     result = Program()
+    result.polarity = {}
     result.truth = {pc + 1: bool(v) for pc, o, v in ops if 95 <= o <= 127}
     for start, stop in pairwise(leaders):
         if start == stop:
@@ -127,6 +129,7 @@ def blocks(code, *, predicates=False):
             if stop < len(ops) and op not in (0, 86, 243, 253, 254, 255) and ARITY[op][0] >= 0
             else None
         )
+        result.polarity.update(parity)
         result[head] = Block(
             head,
             pc,

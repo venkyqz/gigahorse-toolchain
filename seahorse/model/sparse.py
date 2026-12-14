@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Hashable
 
 from semantics import Answer, Decline, advance
 from slices import Slices, branch, preimage
@@ -18,17 +19,31 @@ class Sparse(Slices):
         self.cells = defaultdict(set)
         self.watch = defaultdict(set)
         self.answer = Answer()
+        self.failed = False
+
+    def normalize(self, state, guard):
+        return guard
+
+    def local_test(self, state, taken) -> Hashable | None:
+        return self.normalize(state, branch(self.program, self.program[state[0]], taken))
+
+    def initial_matches(self, location):
+        s, guard = location
+        return s == self.root and all(i % 2 or self.initial[i // 2][0] == v for i, v in guard)
 
     def mark(self, q):
         if q not in self.reached:
             self.reached.add(q)
             self.pending.append(("reach", q))
 
+    def predecessor_test(self, block, guard, target) -> Hashable | None:
+        return preimage(
+            self.program, block, guard, target, self.preserve is None or block.tail in self.preserve
+        )
+
     def link(self, e, g):
         block = self.program[e.source[0]]
-        pre = preimage(
-            self.program, block, g, e.guard, self.preserve is None or block.tail in self.preserve
-        )
+        pre = self.normalize(e.source, self.predecessor_test(block, g, e.guard))
         if pre is None:
             return
         src = e.source, pre
@@ -45,7 +60,9 @@ class Sparse(Slices):
             return
         self.predecessors[dst].add(src)
         self.mark(dst)
-        for i in self.slots[dst]:
+        # A transfer back to this very location can demand another slot.
+        # request() schedules every such new slot on the worklist.
+        for i in tuple(self.slots[dst]):
             self.pull(src, dst, i)
 
     def publish(self, cell, word):
@@ -93,8 +110,8 @@ class Sparse(Slices):
         s, g = q
         b = self.program[s[0]]
         h, m = advance(b, s, self.height)
-        taken = branch(self.program, b, True)
-        fall = branch(self.program, b, False)
+        taken = self.local_test(s, True)
+        fall = self.local_test(s, False)
         if not g:
             for test in (taken, fall):
                 if test:
@@ -117,6 +134,11 @@ class Sparse(Slices):
             self.enable(q, dst)
 
     def solve(self):
+        if self.failed:
+            raise Decline("incomplete prior solve")
+        # A dequeued item can fail midway through a transfer. In that case
+        # the instance can never certify the absence of any successor.
+        self.failed = True
         self.ask((self.root, ()))
         while self.pending:
             self.steps += 1
@@ -125,7 +147,7 @@ class Sparse(Slices):
             kind, q = self.pending.popleft()
             if kind == "demand":
                 s, g = q
-                if s == self.root and all(i % 2 or self.initial[i // 2][0] == v for i, v in g):
+                if self.initial_matches(q):
                     self.mark(q)
                 for e in self.incoming[s]:
                     self.link(e, g)
@@ -133,7 +155,7 @@ class Sparse(Slices):
                 self.visit(q)
             elif kind == "slot":
                 location, i = q
-                if location[0] == self.root:
+                if self.initial_matches(location):
                     self.publish(q, self.initial[i])
                 for src in self.predecessors[location]:
                     self.pull(src, location, i)
@@ -141,6 +163,7 @@ class Sparse(Slices):
                 cell, word = q
                 for action in tuple(self.watch[cell]):
                     self.send(action, word)
+        self.failed = False
         return self.answer
 
     def stats(self):
