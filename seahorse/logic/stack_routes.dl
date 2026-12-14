@@ -1,0 +1,18 @@
+// The surviving definition can have a different slot on each successor.
+.decl SHExcluded(control:Statement, next:Block, definition:Statement)
+.input SHExcluded
+// Source, destination and definition alignment use three independent keys.
+// Each exclusion can look up the relevant clones without scanning all tails.
+.decl SHAligned(s:Statement,pc:Statement)
+SHAligned(s,p) :-
+  PreTransStatement_OriginalStatement(s,p), postTrans.Statement_Opcode(s,op),
+  factReader.Statement_Opcode(p,op).
+.decl SHRoute(pc:Statement,b:Block)
+SHRoute(p,b) :-
+  postTrans.BasicBlock_Tail(b,jump), SHAligned(jump,p),
+  (postTrans.JUMPI(jump); postTrans.JUMP(jump)).
+.decl SHOrigin(pc:Statement,v:Variable)
+SHOrigin(d,v) :- postTrans.Statement_Defines(def,v), SHAligned(def,d).
+
+global.SHIncompatible(src,dst,v) :-
+  SHExcluded(p,t,d), SHRoute(p,src), SHOrigin(d,v), blockCloner.Block_OriginalBlock(dst,t).

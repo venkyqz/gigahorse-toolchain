@@ -1,0 +1,16 @@
+  .decl SHKeep(v:Variable)
+  SHKeep(v) :- SHLost(b,i,v), !SHStrongIn(b,i,_).
+  SHKeep(v) :- SHLostRead(s,n,v), !SHRawRead(s,n,_).
+  SHKeep(v) :- SHLostRead(s,n,v), SHRawRead(s,n,p), SHOrigin(d,v), SHMayUse(p,n,d).
+
+  // Copies never combine two variables. Selecting between complete
+  // solutions once per variable preserves its whole derivation.
+  .decl FunctionalBlockInputContents(block:IRBlock,index:StackIndex,var:Variable)
+  FunctionalBlockInputContents(b,i,v) :- SHStrongIn(b,i,v).
+  FunctionalBlockInputContents(b,i,v) :- SHKeep(v), SHBaseIn(b,i,v).
+  .decl FunctionalBlockOutputContents(block:IRBlock,index:StackIndex,var:Variable)
+  FunctionalBlockOutputContents(b,i,v) :- SHStrongOut(b,i,v).
+  FunctionalBlockOutputContents(b,i,v) :- SHKeep(v), SHBaseOut(b,i,v).
+  .decl BeforeFunctionCallFunctionalBlockOutputContents(block:IRBlock,index:StackIndex,var:Variable)
+  BeforeFunctionCallFunctionalBlockOutputContents(b,i,v) :- SHStrongBefore(b,i,v).
+  BeforeFunctionCallFunctionalBlockOutputContents(b,i,v) :- SHKeep(v), SHBaseBefore(b,i,v).

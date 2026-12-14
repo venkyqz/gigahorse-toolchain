@@ -1,0 +1,7 @@
+// Transport the *same* raw edge/source witness through the existing IR
+// renaming. Only an ordinary edge in a shared owning function qualifies.
+// A formal argument or synthetic call result has no raw definition here.
+.decl SHExcludedInIR(b:IRBlock,t:IRBlock,v:Variable)
+SHExcludedInIR(from,to,v) :-
+  global.SHIncompatible(p,n,v), Block_IRBlock(p,f,from), Block_IRBlock(n,f,to),
+  IRBlockEdge(from,to), !IRFunctionCall(from,_), !IRFunction_Return(_,from).

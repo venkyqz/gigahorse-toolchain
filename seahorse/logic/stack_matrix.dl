@@ -1,0 +1,10 @@
+.decl SHSlotProof(control:Statement, next:Block, definition:Statement, k:number, m:unsigned)
+.input SHSlotProof
+
+global.SHSlotMask(src,dst,v,k,m) :-
+  SHSlotProof(p,t,d,k,m), SHRoute(p,src), SHOrigin(d,v), blockCloner.Block_OriginalBlock(dst,t).
+
+.decl SHSlotMaskIR(b:IRBlock,t:IRBlock,v:Variable,k:number,m:unsigned)
+SHSlotMaskIR(from,to,v,k,m) :-
+  global.SHSlotMask(p,n,v,k,m), Block_IRBlock(p,f,from), Block_IRBlock(n,f,to),
+  IRBlockEdge(from,to), !IRFunctionCall(from,_), !IRFunction_Return(_,from).

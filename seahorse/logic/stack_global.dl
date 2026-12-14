@@ -1,0 +1,22 @@
+  // Instantiate the local prefix only for a live incoming position.
+  // Keep the original recursive output boundary and both native size limits.
+  .override BlockOutputContents
+
+  .decl SHCopy(b:Block,j:StackIndex,i:StackIndex)
+  .decl SHWrite(b:Block,i:StackIndex,v:Variable)
+  .decl SHShift(b:Block,cut:number,stop:number,d:number)
+  SHShift(b,@sea_prefix(id),max(MAX_STACK_HEIGHT+1,n),d) :-
+    SHTail(b,_,id,n), BlockStackDelta(b,d).
+  SHCopy(b,as(x,StackIndex),i) :-
+    SHShift(b,cut,_,_), BasicBlock_Tail(b,s), LocalStackContents(s,i,x),
+    i<cut, CheckIsStackIndex(x).
+  SHWrite(b,i,as(v,Variable)) :-
+    BasicBlock_Tail(b,s), LocalStackContents(s,i,v), CheckIsVariable(v).
+
+  BlockOutputContents(c,b,i,v) :-
+    ReachableContext(c,b), SHWrite(b,i,v).
+  BlockOutputContents(c,b,i,v) :-
+    BlockInputContents(c,b,j,v), SHCopy(b,j,i).
+  BlockOutputContents(c,b,as(j+offset,StackIndex),v) :-
+    BlockInputContents(c,b,j,v), SHShift(b,cut,stop,offset),
+    CheckIsStackIndex(j), j+offset>=cut, j+offset<stop.

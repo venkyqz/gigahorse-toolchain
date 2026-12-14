@@ -1,0 +1,27 @@
+  // The same recursion computes the frame shape and the register permutation.
+  .decl SHAction(s:Statement,pop:number,kind:number,d:number,e:number,delta:number)
+  SHAction(s,pop,k,d,e,delta) :-
+    Statement_Opcode(s,op), OpcodePopWords(op,pop), OpcodeStackDelta(op,delta),
+    SHKind(op,k), SHDef(s,d), SHExtra(s,e).
+  .decl SHUnknown(b:Block)
+  SHUnknown(b) :- Statement_Block(s,b), !SHAction(s,_,_,_,_,_).
+  .decl SHIn(s:Statement,id:number,shape:number)
+  SHIn(s,0,0) :- IsBasicBlockHead(s), Statement_Block(s,b), !SHUnknown(b).
+  SHIn(s,0,-1) :- IsBasicBlockHead(s), Statement_Block(s,b), SHUnknown(b).
+  SHIn(next,@sea_step(id,pop,kind,d,e),@sea_effect(w,pop,delta)) :-
+    SHIn(s,id,w), SHAction(s,pop,kind,d,e,delta), NextStmtInBlock(s,next).
+
+  .decl SHResult(b:Block,s:Statement,id:number,shape:number)
+  SHResult(b,s,@sea_step(id,pop,kind,d,e),@sea_effect(w,pop,delta)) :-
+    BasicBlock_Tail(b,s), SHIn(s,id,w), SHAction(s,pop,kind,d,e,delta), w>=0.
+  .decl SHTail(b:Block,s:Statement,id:number,n:number)
+  SHTail(b,s,id,@sea_height(w)+2) :- SHResult(b,s,id,w).
+  BlockPopDelta(b,@sea_need(w)) :- SHResult(b,_,_,w).
+  BlockStackDelta(b,@sea_height(w)-@sea_need(w)) :- SHResult(b,_,_,w).
+
+  .decl SHReadSpan(s:Statement,n:number)
+  SHReadSpan(s,pop) :- SHAction(s,pop,_,_,_,_), !BasicBlock_Tail(_,s), pop>0.
+  SHReadSpan(s,n-d) :- SHTail(_,s,_,n), Statement_Opcode(s,op), OpcodeStackDelta(op,d).
+  SHReadSpan(s,@sea_prefix(id)) :- BasicBlock_Tail(_,s), SHIn(s,id,-1).
+  BeforeLocalStackContents(s,as(i,StackIndex),as(x,VariableOrStackIndex)) :-
+    SHIn(s,id,w), SHReadSpan(s,n), i=range(0,n), x=@sea_read(id,i), x<@sea_limit(w).

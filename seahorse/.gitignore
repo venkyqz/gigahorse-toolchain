@@ -4,3 +4,9 @@ __pycache__/
 # Hand-written analyzers, not generated Souffle files.
 !src/origin.cpp
 !src/reentry.cpp
+!src/stack_summary.cpp
+!src/choice_stack.cpp
+!src/slot_delivery.cpp
+!src/simd_demo.cpp
+!src/resident.cpp
+!tests/test_slot_delta.cpp

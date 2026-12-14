@@ -1,0 +1,50 @@
+  // One immutable selector prefix per instruction. A zero root names the
+  // unmodified stack. The watermark is retained for observation bounds.
+  .decl SHKind(op:Opcode,kind:number)
+  SHKind(op,n) :- DUPN(op,n).
+  SHKind(op,-n) :- SWAPN(op,n).
+  SHKind(op,0) :- OpcodePopWords(op,_), !DUPN(op,_), !SWAPN(op,_).
+
+  .decl SHDef(s:Statement,d:number)
+  SHDef(s,d) :- Statement_Defines(s,d).
+  SHDef(s,0) :- Statement_Opcode(s,_), !Statement_Defines(s,_).
+  .decl SHExtra(s:Statement,d:number)
+  SHExtra(s,d) :- Statement_AdditionalDef(s,d).
+  SHExtra(s,0) :- Statement_Opcode(s,_), !Statement_AdditionalDef(s,_).
+  .decl SHAction(s:Statement,pop:number,kind:number,d:number,e:number)
+  SHAction(s,pop,k,d,e) :-
+    Statement_Opcode(s,op), OpcodePopWords(op,pop), SHKind(op,k), SHDef(s,d), SHExtra(s,e).
+  // A missing effect at the end of a block gives no entry stack in the
+  // original equations. Such a block can still contain earlier local writes.
+  // A limit of zero hides formal selectors and preserves those writes.
+  .decl SHIn(s:Statement,id:number,limit:number)
+  SHIn(s,0,m+2) :- IsBasicBlockHead(s), Statement_Block(s,b), BlockPopDelta(b,m).
+  SHIn(s,0,0) :- IsBasicBlockHead(s), Statement_Block(s,b), !BlockPopDelta(b,_).
+  SHIn(next,@sea_step(id,pop,kind,d,e),limit) :-
+    SHIn(s,id,limit), SHAction(s,pop,kind,d,e), NextStmtInBlock(s,next).
+
+  // Only the block tail has a separate output handle. Interior uses inspect
+  // their pre-state. Leading stack words for analytics follow the opcode.
+  .decl SHTail(b:Block,s:Statement,id:number,n:number)
+  SHTail(b,s,@sea_step(id,pop,kind,d,e),limit+offset) :-
+    BasicBlock_Tail(b,s), SHIn(s,id,limit), SHAction(s,pop,kind,d,e),
+    BlockStackDelta(b,offset), limit>0.
+
+  .decl SHReadSpan(s:Statement,n:number)
+  SHReadSpan(s,pop) :- SHAction(s,pop,_,_,_), !BasicBlock_Tail(_,s), pop>0.
+  SHReadSpan(s,n-d) :- SHTail(_,s,_,n), Statement_Opcode(s,op), OpcodeStackDelta(op,d).
+  SHReadSpan(s,@sea_prefix(id)) :- BasicBlock_Tail(_,s), SHIn(s,id,0).
+
+  BeforeLocalStackContents(s,as(i,StackIndex),as(x,VariableOrStackIndex)) :-
+    SHIn(s,id,limit), SHReadSpan(s,n), i=range(0,n), x=@sea_read(id,i), x<limit.
+  LocalStackContents(s,as(i,StackIndex),as(x,VariableOrStackIndex)) :-
+    SHTail(_,s,id,n), i=range(0,n), x=@sea_read(id,i), x!=9223372036854775807.
+  LocalStackContents(s,0,d) :- Statement_Defines(s,d).
+  LocalStackContents(s,as(n,StackIndex),d) :-
+    Statement_AdditionalDef(s,d), Statement_Opcode(s,op), SWAPN(op,n).
+  LocalStackContents(s,0,v) :-
+    TACNOP(s), !BasicBlock_Tail(_,s), Statement_Opcode(s,op), DUPN(op,n),
+    BeforeLocalStackContents(s,n-1,v).
+  LocalStackContents(s,0,v) :-
+    TACNOP(s), !BasicBlock_Tail(_,s), Statement_Opcode(s,op), SWAPN(op,n),
+    BeforeLocalStackContents(s,n,v).

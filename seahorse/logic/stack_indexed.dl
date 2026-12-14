@@ -1,0 +1,10 @@
+.decl SHSlotProof(control:Statement, next:Block, i:StackIndex, definition:Statement)
+.input SHSlotProof
+
+global.SHWrongSlot(src,dst,i,v) :-
+  SHSlotProof(p,t,i,d), SHRoute(p,src), SHOrigin(d,v), blockCloner.Block_OriginalBlock(dst,t).
+
+.decl SHWrongSlotIR(b:IRBlock,t:IRBlock,i:StackIndex,v:Variable)
+SHWrongSlotIR(from,to,i,v) :-
+  global.SHWrongSlot(p,n,i,v), Block_IRBlock(p,f,from), Block_IRBlock(n,f,to),
+  IRBlockEdge(from,to), !IRFunctionCall(from,_), !IRFunction_Return(_,from).

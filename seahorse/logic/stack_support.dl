@@ -1,0 +1,12 @@
+// A sparse negative certificate refers to raw bytecode locations only.
+// It is consumed at the propagation edge in the main global fixed point.
+.decl SHExcluded(control:Statement, next:Block, definition:Statement)
+.input SHExcluded
+.decl SHAligned(s:Statement,pc:Statement)
+SHAligned(s,p) :-
+  PreTransStatement_OriginalStatement(s,p), postTrans.Statement_Opcode(s,op),
+  factReader.Statement_Opcode(p,op).
+global.SHIncompatible(src,dst,v) :-
+  SHExcluded(p,t,d), postTrans.BasicBlock_Tail(src,jump), postTrans.JUMPI(jump),
+  SHAligned(jump,p), blockCloner.Block_OriginalBlock(dst,t),
+  postTrans.Statement_Defines(def,v), SHAligned(def,d).

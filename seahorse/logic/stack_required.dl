@@ -1,0 +1,40 @@
+  // A missing observation requires the supporting derivation on this IR.
+  // Demand stops at a strict witness. Every traversed binding already
+  // belongs to the unfiltered fixed point on the same IR.
+  .decl SHRequireIn(b:IRBlock,i:StackIndex,v:Variable)
+  .decl SHRequireOut(b:IRBlock,i:StackIndex,v:Variable)
+  .decl SHRequireBefore(b:IRBlock,i:StackIndex,v:Variable)
+  SHRequireIn(b,i,v) :- SHLost(b,i,v), !SHStrongIn(b,i,_).
+
+  .decl SHRequireRead(s:IRStatement,n:StackIndex,v:Variable)
+  SHRequireRead(s,n,v) :-
+    SHLostRead(s,n,v), SHRawRead(s,n,p), SHOrigin(d,v), SHMayUse(p,n,d).
+
+  SHRequireIn(b,i,v) :-
+    SHRequireRead(s,n,v), IRStatement_Block(s,b), FunctionalStatement_Uses_Local(s,i,n),
+    SHLost(b,i,v).
+  SHRequireOut(p,i,v) :-
+    SHRequireIn(t,i,v), LocalBlockEdge(p,t), SHBaseOut(p,i,v), !SHStrongOut(p,i,v).
+  SHRequireBefore(b,i,v) :-
+    SHRequireOut(b,i,v), LocalBlockEdge(b,t), IRBlockEdge(b,t),
+    SHBaseBefore(b,i,v), !SHStrongBefore(b,i,v).
+  SHRequireBefore(caller,index,v) :-
+    SHRequireOut(caller,i,v), IRFunctionCallReturn(caller,func,_),
+    NumberOfFunctionReturnArguments(func,m), NumberOfFunctionArguments(func,n),
+    index=i+n-m, index>=n, SHBaseBefore(caller,index,v), !SHStrongBefore(caller,index,v).
+  SHRequireIn(b,i,v) :-
+    SHRequireBefore(b,j,v), IRBlockPopDelta(b,pop), IRBlockStackDelta(b,delta),
+    i=j-delta, i>=pop, j<=MAX_STACK_HEIGHT, SHLost(b,i,v).
+  SHRequireIn(b,i,v) :-
+    SHRequireBefore(b,j,v), IRBasicBlock_Tail(b,s), IRLocalStackContents(s,j,i),
+    CheckIsStackIndex(i), SHLost(b,i,v).
+
+  .decl FunctionalBlockInputContents(block:IRBlock,index:StackIndex,var:Variable)
+  FunctionalBlockInputContents(b,i,v) :- SHStrongIn(b,i,v).
+  FunctionalBlockInputContents(b,i,v) :- SHRequireIn(b,i,v).
+  .decl FunctionalBlockOutputContents(block:IRBlock,index:StackIndex,var:Variable)
+  FunctionalBlockOutputContents(b,i,v) :- SHStrongOut(b,i,v).
+  FunctionalBlockOutputContents(b,i,v) :- SHRequireOut(b,i,v).
+  .decl BeforeFunctionCallFunctionalBlockOutputContents(block:IRBlock,index:StackIndex,var:Variable)
+  BeforeFunctionCallFunctionalBlockOutputContents(b,i,v) :- SHStrongBefore(b,i,v).
+  BeforeFunctionCallFunctionalBlockOutputContents(b,i,v) :- SHRequireBefore(b,i,v).

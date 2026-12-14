@@ -1,0 +1,8 @@
+  .decl SHReadSpan(s:Statement,n:number,mask:number)
+  SHReadSpan(s,@sea_count(m),m) :-
+    SHAction(s,pop,op,_,_,_), !BasicBlock_Tail(_,s), pop>0, m=@sea_demand(pop,op).
+  SHReadSpan(s,n-d,0) :- SHTail(_,s,_,n), Statement_Opcode(s,op), OpcodeStackDelta(op,d).
+  SHReadSpan(s,@sea_prefix(id),0) :- BasicBlock_Tail(_,s), SHIn(s,id,-1).
+  BeforeLocalStackContents(s,as(i,StackIndex),as(x,VariableOrStackIndex)) :-
+    SHIn(s,id,w), SHReadSpan(s,n,m), j=range(0,n), i=@sea_lane(m,j),
+    x=@sea_read(id,i), x<@sea_limit(w).

@@ -69,7 +69,7 @@ def observe(out, raw):
     }
 
 
-def run(raw, work, binary, env, depth, stage, limit=45):
+def run(raw, work, binary, env, depth, stage, limit=45, *, native_peak=False, prepare=None):
     inputs = work / "in"
     out = work / "out"
     inputs.mkdir()
@@ -87,11 +87,17 @@ def run(raw, work, binary, env, depth, stage, limit=45):
             extra[name] = sha(blob)
         (inputs / "RelativeUse.facts").write_bytes(effect.uses)
         counts = effect.counts
+    certificate = prepare(inputs, raw) if prepare else None
     ready = time.monotonic()
     front_cpu = time.process_time() - cpu
+    command = [binary, f"--facts={inputs}", f"--output={out}"]
+    if native_peak:
+        # A direct Python wait4 can inherit the launcher's peak across exec.
+        # GNU time waits on the solver from a separate, small supervisor.
+        command = ["/usr/bin/time", "-o", str(work / "native.rss"), "-f", "%M", *command]
     with (work / "log").open("wb") as stream:
         proc = subprocess.Popen(
-            ["timeout", "-k", "3", str(limit), binary, f"--facts={inputs}", f"--output={out}"],
+            ["timeout", "-k", "3", str(limit), *command],
             cwd=work,
             env=env,
             stdout=stream,
@@ -124,7 +130,11 @@ def run(raw, work, binary, env, depth, stage, limit=45):
         "precomputed": counts,
         "inputs": extra,
     }
+    if certificate is not None:
+        result["certificate"] = certificate
     if not proc.returncode:
+        if native_peak:
+            result["native_rss"] = int((work / "native.rss").read_text())
         sizes = {k: int(v) for k, v in rows(out, "BenchSize")}
         if sizes["outputs"] >= 2_000_000 or sizes["pre_outputs"] >= 1_000_000:
             result.update(n=sizes, outcome="capped")

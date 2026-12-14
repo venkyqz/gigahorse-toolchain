@@ -1,0 +1,17 @@
+  // A variable can traverse a sequence of slots whose IR numbering
+  // differs from the physical one. Keep the original slice for that
+  // variable if strict transport loses any protected observation.
+  .decl SHLost(b:IRBlock, i:StackIndex, v:Variable)
+  SHLost(b,i,v) :- SHBaseIn(b,i,v), !SHStrongIn(b,i,v).
+
+  .decl SHLostRead(s:IRStatement, n:StackIndex, v:Variable)
+  SHLostRead(s,n,v) :-
+    SHLost(b,i,v), IRStatement_Block(s,b),
+    FunctionalStatement_Uses_Local(s,as(i,VariableOrStackIndex),n).
+
+  // Synthetic arguments, returns and unaligned reads are opaque.
+  .decl SHRawRead(s:IRStatement,n:StackIndex,p:Statement)
+  SHRawRead(s,n,p) :-
+    IRStatement_Uses_Local(s,_,n), Statement_IRStatement(original,_,s),
+    SHAligned(original,p), factReader.Statement_Opcode(p,op),
+    !postTrans.DUPN(op,_), !postTrans.SWAPN(op,_).
